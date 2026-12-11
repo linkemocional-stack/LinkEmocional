@@ -234,7 +234,11 @@
 <style id="pv-hide">
 /* vista previa: sin editor, sin pantalla de inicio */
 #pen,#ed,#go,#start-screen,.le-edit-toggle,.le-edit-hint,.le-editor-page,#leEditToggle,#coverScreen,#editorOverlay,#editorPage,#loadError{display:none !important}
-html,body{pointer-events:none !important;-webkit-user-select:none;user-select:none}
+html,body{pointer-events:none !important;-webkit-user-select:none;user-select:none;scrollbar-width:none}
+::-webkit-scrollbar{display:none !important;width:0 !important}
+.masthead h1{font-size:clamp(16px,6vw,30px) !important;letter-spacing:0 !important;white-space:nowrap;line-height:1.1}
+.masthead .edition,.masthead .meta-row{font-size:8.5px !important;letter-spacing:.6px !important}
+.headline{font-size:clamp(17px,5.6vw,21px) !important;overflow-wrap:anywhere}
 </style>
 <script src="../protection.js"></script>
 </head>
