@@ -848,7 +848,7 @@ var isThree = previewKindFor(p).indexOf('three-') === 0;
 var thumbInner = isThree
 ? '<canvas id="' + thumbId + '"></canvas>'
 : '<div class="thumb2d" id="' + thumbId + '"></div>';
-var priceHtml = isFree ? 'Gratis 🎁' : formatPrice(priceShown);
+var priceHtml = isFree ? 'Gratis' : formatPrice(priceShown);
 var pedirLabel = isFree ? 'Escríbenos' : 'Pedir';
 var waMsg = encodeURIComponent('Hola! Me interesa el diseño "' + p.name + '" 💗');
 var waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waMsg;
@@ -958,28 +958,66 @@ else if (sortMode === 'desc') out.sort(function(a,b){ return shownPrice(b) - sho
 renderCatFilters(out.length);
 return out;
 }
+var CF_CHEV='<svg class="cf-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var CF_CHECK='<svg class="cf-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function cfDropdown(id, label, opts, cur){
+var curOpt = opts.filter(function(o){ return o[0] === cur; })[0] || opts[0];
+var h = '<div class="cf-dd" data-dd="' + id + '"><button type="button" class="cf-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="cf-dd-l">' + label + '</span><b>' + curOpt[1] + '</b>' + CF_CHEV + '</button><ul class="cf-dd-list" role="listbox" hidden>';
+opts.forEach(function(o){
+h += '<li role="option" tabindex="0" data-v="' + o[0] + '" aria-selected="' + (o[0] === cur) + '" class="' + (o[0] === cur ? 'on' : '') + '"><span>' + o[1] + '</span>' + (o[2] != null ? '<small>' + o[2] + '</small>' : '') + CF_CHECK + '</li>';
+});
+return h + '</ul></div>';
+}
+function cfCloseAll(except){
+document.querySelectorAll('.cf-dd').forEach(function(d){
+if (d === except) return;
+var l = d.querySelector('.cf-dd-list'), b = d.querySelector('.cf-dd-btn');
+if (l) l.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); d.classList.remove('open');
+});
+}
+var cfBound = false;
 function renderCatFilters(count){
 var box = document.getElementById('catFilters'); if (!box) return;
 var base = baseListForFilters(), occ = {};
 base.forEach(function(p){ occ[p.tag] = (occ[p.tag] || 0) + 1; });
 var tags = Object.keys(occ).sort(function(a,b){ return occ[b] - occ[a]; });
-var h = '<div class="cf-row"><div class="cf-chips" role="group" aria-label="Ocasión">';
-h += '<button type="button" class="cf-chip' + (!occFilter ? ' on' : '') + '" data-occ="">Todas</button>';
-tags.forEach(function(t){ h += '<button type="button" class="cf-chip' + (occFilter === t ? ' on' : '') + '" data-occ="' + t + '">' + t + ' <small>' + occ[t] + '</small></button>'; });
-h += '</div></div><div class="cf-row cf-tools">';
-h += '<div class="cf-seg" role="group" aria-label="Tipo">';
+var occOpts = [['', 'Todas', base.length]];
+tags.forEach(function(t){ occOpts.push([t, t, occ[t]]); });
+var sortOpts = [['rec', 'Recomendados'], ['asc', 'Precio: menor a mayor'], ['desc', 'Precio: mayor a menor']];
+var h = '<div class="cf-bar">';
+h += cfDropdown('occ', 'Ocasión', occOpts, occFilter);
+h += '<div class="cf-seg" role="group" aria-label="Tipo de animación">';
 [['', 'Todos'], ['2D', '2D'], ['3D', '3D']].forEach(function(d){ h += '<button type="button" class="' + (dimFilter === d[0] ? 'on' : '') + '" data-dim="' + d[0] + '">' + d[1] + '</button>'; });
 h += '</div>';
 h += '<label class="cf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cfQ" placeholder="Buscar diseño" value="' + queryText.replace(/"/g, '&quot;') + '" autocomplete="off"></label>';
-h += '<label class="cf-sort"><span>Ordenar</span><select id="cfSort"><option value="rec"' + (sortMode === 'rec' ? ' selected' : '') + '>Recomendados</option><option value="asc"' + (sortMode === 'asc' ? ' selected' : '') + '>Precio: menor a mayor</option><option value="desc"' + (sortMode === 'desc' ? ' selected' : '') + '>Precio: mayor a menor</option></select></label>';
+h += cfDropdown('sort', 'Ordenar', sortOpts, sortMode);
 h += '<span class="cf-count" id="cfCount">' + count + (count === 1 ? ' diseño' : ' diseños') + '</span></div>';
 var active = document.activeElement && document.activeElement.id === 'cfQ';
 box.innerHTML = h;
 box.onclick = function(e){
-var o = e.target.closest('[data-occ]'); if (o) { occFilter = o.getAttribute('data-occ'); renderGrid(); return; }
-var d = e.target.closest('[data-dim]'); if (d) { dimFilter = d.getAttribute('data-dim'); renderGrid(); }
+var d = e.target.closest('[data-dim]'); if (d) { dimFilter = d.getAttribute('data-dim'); renderGrid(); return; }
+var btn = e.target.closest('.cf-dd-btn');
+if (btn) {
+var dd = btn.parentNode, list = dd.querySelector('.cf-dd-list'), willOpen = list.hidden;
+cfCloseAll(dd); list.hidden = !willOpen; btn.setAttribute('aria-expanded', String(willOpen)); dd.classList.toggle('open', willOpen);
+e.stopPropagation(); return;
+}
+var li = e.target.closest('.cf-dd-list li');
+if (li) {
+var kind = li.closest('.cf-dd').getAttribute('data-dd'), v = li.getAttribute('data-v');
+if (kind === 'occ') occFilter = v; else sortMode = v;
+renderGrid();
+}
 };
-var sel = document.getElementById('cfSort'); if (sel) sel.onchange = function(){ sortMode = sel.value; renderGrid(); };
+box.onkeydown = function(e){
+var li = e.target.closest && e.target.closest('.cf-dd-list li');
+if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); li.click(); }
+};
+if (!cfBound) {
+cfBound = true;
+document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.cf-dd')) cfCloseAll(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cfCloseAll(); });
+}
 var qi = document.getElementById('cfQ');
 if (qi) {
 var tm; qi.oninput = function(){ clearTimeout(tm); tm = setTimeout(function(){ queryText = qi.value; renderGrid(); var n = document.getElementById('cfQ'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
@@ -1147,13 +1185,13 @@ var isFree = catalogMode !== 'personalizado' && p.precioNoPersonalizado === 0;
 var c = detailsContentFor(p, isFree);
 var priceShown = (catalogMode === 'personalizado') ? p.precioPersonalizado : p.precioNoPersonalizado;
 document.getElementById('detalleTag').textContent = p.tag;
-document.getElementById('detalleDim').textContent = (p.dim === '2D' ? '🌼 ' : '🧊 ') + p.dim;
+document.getElementById('detalleDim').textContent = p.dim;
 document.getElementById('detalleTitulo').textContent = p.name;
 document.getElementById('detallePrice').innerHTML = isFree ? 'Gratis 🎁' : formatPrice(priceShown);
 document.getElementById('detallePrice').className = 'detalle-price' + (isFree ? ' gratis' : '');
 document.getElementById('detalleDesc').textContent = p.desc;
 document.getElementById('detalleIntro').textContent = c.intro;
-document.getElementById('detalleHeading').textContent = c.heading;
+document.getElementById('detalleHeading').textContent = c.heading.replace(/^[^A-Za-zÁÉÍÓÚÑ¿¡]+/,'');
 var list = document.getElementById('detalleList');
 list.innerHTML = '';
 c.items.forEach(function(f){
@@ -1165,7 +1203,7 @@ var closingEl = document.getElementById('detalleClosing');
 if (c.closing) { closingEl.style.display = 'block'; closingEl.textContent = c.closing; }
 else { closingEl.style.display = 'none'; }
 var noteEl = document.getElementById('detalleNote');
-if (c.note) { noteEl.style.display = 'block'; noteEl.textContent = c.note; }
+if (c.note) { noteEl.style.display = 'block'; noteEl.textContent = c.note.replace(/^[^A-Za-zÁÉÍÓÚÑ¿¡]+/,''); }
 else { noteEl.style.display = 'none'; }
 var waMsg = encodeURIComponent('Hola! Me interesa el diseño "' + p.name + '" 💗');
 var waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waMsg;
