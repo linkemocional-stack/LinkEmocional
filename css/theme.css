@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Link Emocional — sistema de diseño (tema claro cálido + oscuro)
+   Todo el color vive en estas variables. Para cambiar la marca, edita aquí.
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* tripletas RGB (las usa el CSS antiguo con transparencia) */
+  --t-v: 111 72 240;      /* violeta de marca */
+  --t-c: 8 145 178;       /* cian de marca */
+  --t-w: 30 27 58;        /* "blanco" de las capas = tinta */
+  --t-k: 70 45 20;        /* sombras cálidas */
+  --t-ka: .32;
+  --t-bg: 251 248 243;
+  --t-bad: 194 48 72;
+  --t-ok: 18 121 79;
+  --t-gold: 176 120 20;
+  --t-pk: 200 60 110;
+
+  /* superficies y texto */
+  --bg: #fbf8f3;
+  --bg-2: #f4eee5;
+  --surface: #ffffff;
+  --surface-2: #fdfaf6;
+  --ink: #1e1b3a;
+  --muted: #5e5a78;
+  --muted-2: #8b86a2;
+  --line: #e8e0d4;
+  --line-2: #d6cbb8;
+  --accent: #6f48f0;
+  --accent-2: #5a34d8;
+  --accent-soft: #efeaff;
+  --on-brand: #ffffff;
+  --cta-bg: #1e1b3a;
+  --cta-ink: #ffffff;
+  --cta-btn-bg: #ffffff;
+  --cta-btn-ink: #1e1b3a;
+
+  --ok-t: #12794f;
+  --bad-t: #c23048;
+  --gold-t: #8a5a06;
+  --on-ok: #ffffff;
+
+  /* nombres que usa el CSS antiguo */
+  --pink: #6f48f0;
+  --pink-soft: #6f48f0;
+  --blue: #0891b2;
+  --blue-light: #6f48f0;
+  --navy: #fbf8f3;
+  --navy-2: #f4eee5;
+  --wine: #efeaff;
+  --wine-soft: #6f48f0;
+  --blue-deep: #f4eee5;
+  --glass: #ffffff;
+  --glass-strong: #f6f1e9;
+  --border-soft: var(--line);
+  --border-soft-blue: var(--line);
+  --border: var(--line);
+  --border-blue: var(--line);
+  --grad-brand: linear-gradient(var(--ink), var(--ink));
+  --grad: linear-gradient(var(--ink), var(--ink));
+  --ok: #12794f;
+  --warn: #b7791f;
+  --bad: #c23048;
+  --r: 16px;
+
+  --shadow-sm: 0 1px 2px rgb(70 45 20 / .07), 0 1px 1px rgb(70 45 20 / .04);
+  --shadow-md: 0 10px 28px -10px rgb(70 45 20 / .18), 0 2px 6px rgb(70 45 20 / .05);
+  --shadow-lg: 0 28px 60px -22px rgb(70 45 20 / .32);
+
+  --f-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --t-v: 150 124 255;
+  --t-c: 111 214 232;
+  --t-w: 255 255 255;
+  --t-k: 0 0 0;
+  --t-ka: 1;
+  --t-bg: 12 10 29;
+  --t-bad: 255 107 122;
+  --t-ok: 80 220 160;
+  --t-gold: 226 192 125;
+  --t-pk: 240 98 146;
+
+  --bg: #0c0a1d;
+  --bg-2: #110e27;
+  --surface: #16132f;
+  --surface-2: #1b1738;
+  --ink: #f3f0fb;
+  --muted: #aca6c7;
+  --muted-2: #7d779a;
+  --line: rgb(255 255 255 / .10);
+  --line-2: rgb(255 255 255 / .18);
+  --accent: #a590ff;
+  --accent-2: #bcaaff;
+  --accent-soft: rgb(165 144 255 / .14);
+  --on-brand: #0c0a1d;
+  --cta-bg: #1b1738;
+  --cta-ink: #f3f0fb;
+  --cta-btn-bg: #f3f0fb;
+  --cta-btn-ink: #0c0a1d;
+
+  --ok-t: #6fe0b0;
+  --bad-t: #ff8c98;
+  --gold-t: #f0d49a;
+  --on-ok: #06281a;
+
+  --pink: #a590ff;
+  --pink-soft: #bcaaff;
+  --blue: #2a8fae;
+  --blue-light: #a590ff;
+  --navy: #0c0a1d;
+  --navy-2: #08061a;
+  --wine: #241a4a;
+  --wine-soft: #6f5bc0;
+  --blue-deep: #1c1440;
+  --glass: #16132f;
+  --glass-strong: #1d1940;
+  --ok: #2bc873;
+  --warn: #ffb24a;
+  --bad: #ff6b7a;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-md: 0 12px 30px -12px rgb(0 0 0 / .6);
+  --shadow-lg: 0 30px 70px -24px rgb(0 0 0 / .75);
+}
+
+/* ---------- base ---------- */
+html, body {
+  background: var(--bg) !important;
+  background-attachment: scroll !important;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body { transition: background-color .25s, color .25s; }
+::selection { background: rgb(var(--t-v) / .22); }
+a { color: var(--accent); }
+
+/* ---------- se quitan los efectos que "huelen" a plantilla ---------- */
+body::before, body::after, #stars, .lp-aur, .lp-float, .lp-stage::before,
+.pz::before, .pz::after, .cat-hero::before, #nosotros::before, #nosotros::after {
+  display: none !important;
+}
+.pill, .card, .bar, .modal, .pz-lvl {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+h1, .topbar .brand, .preview-disclaimer {
+  animation: none !important;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+h1 { color: var(--ink); background: none; }
+.topbar .brand { color: var(--ink); font-family: var(--f-serif); }
+.preview-disclaimer { color: var(--muted); font-weight: 600; }
+
+/* barras superiores */
+.top, .topbar, .lp-top {
+  background: rgb(var(--t-bg) / .88) !important;
+  -webkit-backdrop-filter: saturate(1.5) blur(14px);
+  backdrop-filter: saturate(1.5) blur(14px);
+  border-bottom: 1px solid var(--line) !important;
+}
+.top nav .cta { background: var(--ink); color: var(--on-brand); }
+
+/* tarjetas y paneles: planos, con borde fino */
+.card, .pz-card, .pz-card.b, .pz-t, .pz-teaser, .modal .sheet, .umenu, .pill, .pg-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-sm);
+}
+.pill.main, .pill.free { background: var(--surface) !important; }
+.pill:hover, .pz-t:hover, .card:hover { box-shadow: var(--shadow-md); }
+.modal .sheet, .umenu { box-shadow: var(--shadow-lg); }
+.pz-orb, .pz-ib { background: var(--accent-soft) !important; border: 0 !important; box-shadow: none !important; animation: none !important; }
+.pz-orb .ic, .pz-ib .ic { stroke: var(--accent); }
+.pz-free i, .pz-cur { animation: none !important; }
+
+/* títulos con tipografía editorial */
+h1.t, .hero h1, .cat-hero h1, .pz-head h2, .lp-sec h2, .lp-end h2, .detalle-heading, .lp-hero h1 {
+  font-family: var(--f-serif);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  font-optical-sizing: auto;
+}
+h1.t em, .lp-sec h2 em, .pz-head h2 em, .lp-hero h1 em, .cat-hero h1 em, .lp-end h2 em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  background: none !important;
+  -webkit-text-fill-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* iconos: trazo en el violeta de marca, sin degradado */
+.ic { stroke: var(--accent); }
+.ic.f { fill: var(--accent); stroke: none; }
+
+/* foco visible */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- selector de tema ---------- */
+.theme-btn {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; flex: none;
+  border-radius: 999px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink);
+  cursor: pointer; padding: 0;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .i-moon { display: none; }
+:root[data-theme="light"] .theme-btn .i-sun { display: none; }
+:root[data-theme="light"] .theme-btn .i-moon { display: block; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+/* logo (marca + palabra) */
+.le-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.le-logo img { height: 26px; width: auto; display: block; }
+.le-logo span { font-family: var(--f-serif); font-weight: 600; font-size: 20px; letter-spacing: -.01em; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ===== especificidad botones y h1 ===== */
+#viewHome .lp-btn.main,#viewPlanes .lp-btn.main{color:var(--on-brand)}
+#viewHome .lp-hero h1{font-size:clamp(38px,4.8vw,58px)}
+#viewHome .lp-end .lp-btn.main{background:var(--cta-btn-bg);color:var(--cta-btn-ink)}
+#viewHome .lp-end .lp-btn.main:hover{background:var(--accent);color:#fff}

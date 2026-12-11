@@ -1,0 +1,103 @@
+/* ===== Efectos Link Emocional (solo se activan si fx.js corre) ===== */
+.fx-prog{position:fixed;inset:0 0 auto 0;height:3px;z-index:200;pointer-events:none;background:transparent}
+.fx-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b6ff0,#22d3f8)}
+
+/* entrada de la página */
+html.fx-on body{animation:fxPage .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxPage{from{opacity:0}to{opacity:1}}
+
+/* aparecer al hacer scroll */
+html.fx-on .fx{opacity:0;transform:translateY(26px);filter:blur(4px);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;transition-delay:var(--d,0ms)}
+html.fx-on .fx.fx-in{opacity:1;transform:none;filter:none}
+html.fx-on .fx.fx-in.fx-done{transition-delay:0ms}
+
+/* titular del hero: sube palabra por palabra */
+.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx-w>span{display:inline-block;transform:translateY(105%);animation:fxUp .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 120ms)}
+@keyframes fxUp{to{transform:none}}
+
+/* subrayado que se dibuja bajo las palabras en cursiva */
+.lp-sec h2 em,.page h1 em{background:linear-gradient(currentColor,currentColor) 0 94%/0 .07em no-repeat;transition:background-size 1s .35s cubic-bezier(.2,.7,.2,1)}
+.fx.fx-in h2 em,.fx.fx-in em,h2.fx-in em,.page h1.fx-in em{background-size:100% .07em}
+
+/* menú que se compacta al bajar */
+.lp-top,.top{transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.lp-nav{transition:height .3s}
+.fx-scrolled .lp-top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.fx-scrolled .lp-nav{height:58px}
+
+/* hero: orbes suaves que se mueven con el scroll */
+.lp-hero{position:relative}
+.fx-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.55;z-index:0;transform:translate3d(0,var(--py,0),0)}
+.fx-orb.o1{width:340px;height:340px;right:-60px;top:20px;background:#d9ccff}
+.fx-orb.o2{width:260px;height:260px;right:240px;bottom:-40px;background:#ffd9c2}
+[data-theme=dark] .fx-orb{opacity:.28}
+[data-theme=dark] .fx-orb.o1{background:#5a3fd8}[data-theme=dark] .fx-orb.o2{background:#2a6fa8}
+.lp-hero>*{position:relative;z-index:1}
+.lp-hero>.fx-orb{position:absolute;z-index:0}
+
+/* teléfono inclinado en 3D + tarjetas flotantes */
+.lp-stage{position:relative;overflow:visible;perspective:1100px}
+.lp-phone{transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,4deg));transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.lp-phone.fx-live{transition:transform .08s linear}
+.lp-fc{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;padding:11px 15px 11px 11px;border-radius:16px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);box-shadow:0 14px 34px -12px rgb(30 27 58 / .28);
+  backdrop-filter:blur(8px);transform:translate3d(var(--tx,0),var(--ty,0),0);transition:transform .2s ease-out;animation:fxFloat 6s ease-in-out infinite}
+.lp-fc i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--bg-2);color:var(--accent);flex:none}
+.lp-fc .ic{width:18px;height:18px}
+.lp-fc span{display:block;line-height:1.2}.lp-fc b{display:block;font-size:13.5px;color:var(--ink)}.lp-fc small{font-size:12px;color:var(--muted)}
+.lp-fc.a{left:-64px;top:96px}.lp-fc.b{right:-58px;top:268px;animation-delay:-2s}.lp-fc.c{left:-40px;bottom:96px;animation-delay:-4s}
+@keyframes fxFloat{0%,100%{margin-top:0}50%{margin-top:-10px}}
+
+/* tarjetas: se levantan y brilla un foco que sigue al mouse */
+.lp-card,.lp-feat>div,.lp-step,.card,.pz-teaser,.lp-pill,.lp-sp{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.lp-card:hover,.lp-feat>div:hover,.lp-step:hover{transform:translateY(-6px);box-shadow:0 22px 44px -22px rgb(30 27 58 / .35);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.fx-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%)}
+.fx-spot:hover::after{opacity:1}
+.lp-card .lt{overflow:hidden}.lp-card .lt>*{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.lp-card:hover .lt>*{transform:scale(1.06)}
+
+/* botones */
+.lp-btn.main,.btn:not(.ghost):not(.wa):not(.danger):not(.google){position:relative;overflow:hidden}
+.lp-btn.main::after,.btn:not(.ghost):not(.wa):not(.danger):not(.google)::after{content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgb(255 255 255 / .28),transparent);transition:transform .7s}
+.lp-btn.main:hover::after,.btn:not(.ghost):not(.wa):not(.danger):not(.google):hover::after{transform:translateX(120%) skewX(-18deg)}
+.lp-btn{transition:transform .2s,background .2s,box-shadow .2s}.lp-btn:hover{transform:translateY(-2px)}.lp-btn:active{transform:scale(.97)}
+
+/* pasos: el número se pinta cuando entra */
+.lp-step.fx-in::before{animation:fxPop .7s .2s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes fxPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+/* formularios con más aire */
+.page .card{padding:28px 24px}
+.page .card .in{margin-bottom:6px}
+.page .card label.l{margin:18px 0 8px}
+.page .card #bGo,.page .card .btn:not(.google):not(.ghost){margin-top:22px}
+.page .card .sep{margin:20px 0}
+.page .card .btn.google{margin-bottom:0}
+.page .card .in:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+@media(max-width:900px){.lp-fc{display:none}.lp-phone{transform:none!important}.fx-orb{display:none}}
+@media(prefers-reduced-motion:reduce){
+  html.fx-on .fx{opacity:1;transform:none;filter:none;transition:none}
+  .fx-w>span{animation:none;transform:none}.lp-fc{animation:none}.lp-phone{transform:none!important}html.fx-on body{animation:none}
+}
+
+/* botón secundario del hero: sobrio */
+.lp-cta .lp-btn.ghost{background:var(--surface);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.lp-cta .lp-btn.ghost:hover{border-color:var(--ink)}
+@media(max-width:600px){
+  .lp-brand span{white-space:nowrap;font-size:15px}
+  .lp-nav{gap:8px}
+  .lp-nav .lp-login,.lp-nav a.lp-btn,.lp-nav>a:not(.lp-brand){white-space:nowrap;padding:9px 14px;font-size:13px}
+}
+@media(max-width:440px){
+  .lp-brand span{font-size:13.5px}.lp-brand img{height:22px!important}
+  .lp-nav>a:not(.lp-brand){padding:8px 11px;font-size:12px}
+  .lp-nav .theme-btn,.lp-nav .lp-burger{width:38px;height:38px;flex:none}
+}
+@media(max-width:440px){
+  #lpAuthBox a,#lpAuthBox button{padding:8px 11px!important;font-size:12px!important;white-space:nowrap}
+  .lp-links{gap:6px}
+}
