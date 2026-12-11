@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crear mi página | Link Emocional</title>
 <meta name="description" content="Elige un diseño, escribe tu mensaje y obtén tu enlace en minutos. 16 horas gratis.">
-<link rel="icon" type="image/jpeg" href="og-image.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF8F3">
+<script>try{var __t=localStorage.getItem("le-theme");document.documentElement.setAttribute("data-theme",__t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="thumbs.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/fx.css">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.148.0/build/three.min.js">
 <script src="protection.js"></script>
@@ -576,6 +582,8 @@
   }).catch(function () { $('grid').innerHTML = '<div class="alert bad">No se pudieron cargar los diseños. Recarga la página.</div>'; });
 })();
 </script>
+<script src="theme.js"></script>
+<script src="fx.js" defer></script>
 <script src="brand-icons.js"></script>
 </body>
 </html>

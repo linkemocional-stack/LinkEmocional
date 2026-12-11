@@ -755,6 +755,7 @@ toastTimer = setTimeout(function(){ toast.classList.remove('open'); }, 3600);
 }
 /* ===================== NAVEGACION ENTRE VISTAS ===================== */
 var tierFilter = null;
+var occFilter = "", dimFilter = "", sortMode = "rec", queryText = "";
 function tiersCfg(){ return (window.LE_CONFIG && LE_CONFIG.NIVELES) || []; }
 function tierIdOf(price){
 var N = tiersCfg(), prev = -1;
@@ -793,6 +794,7 @@ box.innerHTML = h; box.style.display = 'grid';
 box.onclick = function(e){ var b = e.target.closest('button[data-tier]'); if (b) setTier(b.getAttribute('data-tier')); };
 }
 function setCatalogMode(mode){
+if (mode !== catalogMode) { occFilter = ""; dimFilter = ""; sortMode = "rec"; queryText = ""; }
 catalogMode = mode;
 var tabs = document.getElementById('catTabs');
 var note = document.getElementById('catNote');
@@ -931,6 +933,60 @@ var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
 }
 return arr;
 }
+
+/* ===================== FILTROS DEL CATALOGO (ocasion, 2D/3D, orden, busqueda) ===================== */
+function shownPrice(p){ return catalogMode === 'personalizado' ? p.precioPersonalizado : p.precioNoPersonalizado; }
+function baseListForFilters(){
+if (catalogMode === 'personalizado') return PRODUCTS.filter(function(p){ return p.precioPersonalizado != null && (!tierFilter || tierIdOf(p.precioPersonalizado) === tierFilter); });
+return PRODUCTS.filter(function(p){
+if (p.precioNoPersonalizado == null) return false;
+if (subTab === 'sinEditor') return p.precioNoPersonalizado > 0;
+if (subTab === 'gratis') return p.precioNoPersonalizado === 0;
+return true;
+});
+}
+function applyCatFilters(list){
+var q = queryText.trim().toLowerCase();
+var out = list.filter(function(p){
+if (occFilter && p.tag !== occFilter) return false;
+if (dimFilter && p.dim !== dimFilter) return false;
+if (q && (p.name + ' ' + p.desc + ' ' + p.tag).toLowerCase().indexOf(q) < 0) return false;
+return true;
+});
+if (sortMode === 'asc') out.sort(function(a,b){ return shownPrice(a) - shownPrice(b); });
+else if (sortMode === 'desc') out.sort(function(a,b){ return shownPrice(b) - shownPrice(a); });
+renderCatFilters(out.length);
+return out;
+}
+function renderCatFilters(count){
+var box = document.getElementById('catFilters'); if (!box) return;
+var base = baseListForFilters(), occ = {};
+base.forEach(function(p){ occ[p.tag] = (occ[p.tag] || 0) + 1; });
+var tags = Object.keys(occ).sort(function(a,b){ return occ[b] - occ[a]; });
+var h = '<div class="cf-row"><div class="cf-chips" role="group" aria-label="Ocasión">';
+h += '<button type="button" class="cf-chip' + (!occFilter ? ' on' : '') + '" data-occ="">Todas</button>';
+tags.forEach(function(t){ h += '<button type="button" class="cf-chip' + (occFilter === t ? ' on' : '') + '" data-occ="' + t + '">' + t + ' <small>' + occ[t] + '</small></button>'; });
+h += '</div></div><div class="cf-row cf-tools">';
+h += '<div class="cf-seg" role="group" aria-label="Tipo">';
+[['', 'Todos'], ['2D', '2D'], ['3D', '3D']].forEach(function(d){ h += '<button type="button" class="' + (dimFilter === d[0] ? 'on' : '') + '" data-dim="' + d[0] + '">' + d[1] + '</button>'; });
+h += '</div>';
+h += '<label class="cf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cfQ" placeholder="Buscar diseño" value="' + queryText.replace(/"/g, '&quot;') + '" autocomplete="off"></label>';
+h += '<label class="cf-sort"><span>Ordenar</span><select id="cfSort"><option value="rec"' + (sortMode === 'rec' ? ' selected' : '') + '>Recomendados</option><option value="asc"' + (sortMode === 'asc' ? ' selected' : '') + '>Precio: menor a mayor</option><option value="desc"' + (sortMode === 'desc' ? ' selected' : '') + '>Precio: mayor a menor</option></select></label>';
+h += '<span class="cf-count" id="cfCount">' + count + (count === 1 ? ' diseño' : ' diseños') + '</span></div>';
+var active = document.activeElement && document.activeElement.id === 'cfQ';
+box.innerHTML = h;
+box.onclick = function(e){
+var o = e.target.closest('[data-occ]'); if (o) { occFilter = o.getAttribute('data-occ'); renderGrid(); return; }
+var d = e.target.closest('[data-dim]'); if (d) { dimFilter = d.getAttribute('data-dim'); renderGrid(); }
+};
+var sel = document.getElementById('cfSort'); if (sel) sel.onchange = function(){ sortMode = sel.value; renderGrid(); };
+var qi = document.getElementById('cfQ');
+if (qi) {
+var tm; qi.oninput = function(){ clearTimeout(tm); tm = setTimeout(function(){ queryText = qi.value; renderGrid(); var n = document.getElementById('cfQ'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
+if (active) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+}
+if (!count) { var g = document.getElementById('grid'); if (g) g.innerHTML = '<div class="cat-empty"><b>No encontramos diseños con esos filtros</b><span>Prueba con otra ocasión o quita la búsqueda.</span><button type="button" class="cf-reset" onclick="occFilter=\'\';dimFilter=\'\';queryText=\'\';renderGrid()">Quitar filtros</button></div>'; }
+}
 function renderGrid(){
 var container = document.getElementById('grid');
 container.innerHTML = '';
@@ -957,6 +1013,7 @@ list = base.filter(function(p){ return p.precioNoPersonalizado === 0; });
 list = base;
 }
 }
+list = applyCatFilters(list);
 appendGridSection(container, list);
 requestAnimationFrame(function(){
 initTooltips();

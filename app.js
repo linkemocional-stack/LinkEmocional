@@ -155,10 +155,10 @@
   LE.header = function (active) {
     var h = document.getElementById('top'); if (!h) return;
     h.className = 'top';
-    h.innerHTML = '<a class="brand" href="index.html"><img src="logo.jpg" alt=""><span>Link Emocional</span></a><nav>' +
+    h.innerHTML = '<a class="brand" href="index.html"><img src="img/logo-mark.svg" alt=""><span>Link Emocional</span></a><nav>' +
       '<a href="crear.html"' + (active === 'crear' ? ' class="on"' : '') + '>Crear</a>' +
       '<a href="mis-paginas.html"' + (active === 'mis' ? ' class="on"' : '') + '>Mis páginas</a>' +
-      '<span id="nAuthBox"><a id="nAuth" class="cta" href="login.html">Iniciar sesión</a></span></nav>';
+      '<button class="theme-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><span id="nAuthBox"><a id="nAuth" class="cta" href="login.html">Iniciar sesión</a></span></nav>';
     LE.session().then(function (s) {
       if (!s) return;
       var name = LE.userName(s), email = (s.user && s.user.email) || '';
