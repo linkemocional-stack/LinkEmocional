@@ -444,3 +444,11 @@ html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{backg
 @media (max-width:700px){
   #pzTiers .pz-t .lt{aspect-ratio:16/8!important;height:auto!important;min-height:0!important}
 }
+
+/* Perfil en el encabezado (celular): mismo tamaño y borde fino que luna y menú */
+@media(max-width:700px){
+  #viewHome .lp-nav .lu-btn{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%;box-shadow:none}
+  #viewHome .lp-nav .lu-av{width:28px;height:28px;min-width:28px;flex:none;font-size:13px}
+  html:not(.fx-scrolled) #viewHome .lp-nav .lu-btn{border-color:rgb(255 255 255 / .3);background:rgb(255 255 255 / .08)}
+}
+@media(max-width:430px){#viewHome .lp-nav .lu-btn{width:36px;height:36px}#viewHome .lp-nav .lu-av{width:26px;height:26px;min-width:26px}}
