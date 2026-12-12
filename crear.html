@@ -25,12 +25,11 @@
 <header id="top"></header>
 
 <main class="page wide">
-  <div id="qbanner" style="margin-top:18px"></div>
+  <div id="qbanner" style="margin-top:12px"></div>
   <!-- PASO 1: elegir diseño -->
   <section id="stepPick">
     <h1 class="t">Elige tu <em>diseño</em></h1>
-    <p class="sub">Escribe tu mensaje, sube tus fotos y recibe tu enlace en minutos. Es <b>gratis por 16 horas</b> y después la puedes hacer permanente.</p>
-    <ol class="cr-steps" aria-label="Pasos"><li class="on"><b>1</b><span>Elige un diseño</span></li><li><b>2</b><span>Personalízalo</span></li><li><b>3</b><span>Comparte tu enlace</span></li></ol>
+    <p class="sub">Gratis por 16 horas. Después la haces permanente.</p>
     <div class="grid" id="grid"><div class="spin"></div></div>
   </section>
 
@@ -551,7 +550,7 @@
       if (!q.loggedIn) {
         h = q.remaining > 0
           ? '<div class="banner">🎁 Sin cuenta puedes crear <b>' + q.limit + ' ' + pagsPrueba + '</b>. Con una cuenta gratis tienes ' + pagsCuenta + ' ' + cadaCuenta + '.<div class="r2">' + login + '</div></div>'
-          : '<div class="banner bad">Ya usaste tu página de prueba. <b>Inicia sesión</b> y tienes ' + pagsCuenta + ' ' + cadaCuenta + '.<div class="r2">' + login + '</div></div>';
+          : '<div class="banner bad">Ya usaste tu página de prueba. Con una cuenta gratis tienes ' + pagsCuenta + ' ' + cadaCuenta + '.<div class="r2">' + login + '</div></div>';
       } else {
         h = q.remaining > 0
           ? '<div class="banner">👤 Sesión iniciada. Tienes <b>' + q.remaining + (q.remaining === 1 ? ' página gratis</b> disponible' : ' páginas gratis</b> disponibles') + ' (' + q.limit + ' ' + cada + ').' + (q.resetAt ? '<br>⏳ Se te recarga <b>1 página</b> en ' + cd(q.resetAt) : '') + '</div>'
