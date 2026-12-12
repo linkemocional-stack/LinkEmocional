@@ -344,3 +344,62 @@ html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{backg
   #viewHome .lp-nav{padding-left:0;padding-right:0}
   #viewHome .lp-top .lp-in,#viewHome .lp-top .wrap{padding-left:16px;padding-right:16px}
 }
+
+/* ===== Crear: más diseños a la vista, menos texto ===== */
+#stepPick h1.t{font-size:clamp(28px,7vw,38px);margin:6px 0 4px}
+#stepPick .sub{font-size:15px;margin:0 0 14px;color:var(--muted)}
+#qbanner .banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.4;margin:0}
+#qbanner .banner b{color:inherit}
+#qbanner .banner .r2{margin:0;margin-left:auto}
+#qbanner .banner .r2 .btn,#qbanner .banner .r2 a{padding:8px 16px;font-size:13px;min-height:0;height:auto;margin:0;border-radius:999px}
+.cr-filters{margin:0 0 16px}
+@media (max-width:700px){
+  #qbanner .banner{font-size:13px;padding:10px 12px}
+  #qbanner .banner .r2{margin-left:0;width:100%}
+  #qbanner .banner .r2 .btn,#qbanner .banner .r2 a{width:100%;text-align:center}
+  .cr-filters .cf-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .cr-filters .cf-bar .cf-seg{grid-column:2/3;height:42px}
+  .cr-filters .cf-seg button{flex:none;padding:6px 11px}
+  .cr-filters .cf-dd-btn{height:42px}
+  .cr-filters .cf-bar .cf-search{grid-column:1/2;order:0;height:42px;max-width:none}
+  .cr-filters .cf-bar .cf-count{grid-column:2/3;flex-basis:auto;margin:0;text-align:right;font-size:12.5px;white-space:nowrap}
+}
+
+/* ===== Login: botón de Google con aspecto de botón ===== */
+.page .card .btn.google,#bGoogle{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:52px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);font:700 15px Figtree,system-ui,sans-serif;box-shadow:0 1px 2px rgba(30,27,58,.06);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+#bGoogle:hover{border-color:var(--ink);box-shadow:0 8px 20px -12px rgba(30,27,58,.35);transform:translateY(-1px)}
+#bGoogle:active{transform:none}
+#googleBox .sep{margin:18px 0 4px}
+@media (max-width:700px){
+  #qbanner .banner{margin-bottom:6px}
+  #qbanner .banner .r2{width:auto;margin-left:0}
+  #qbanner .banner .r2 .btn,#qbanner .banner .r2 a{width:auto;padding:7px 18px;font-size:12.5px}
+  #stepPick h1.t{margin-top:14px}
+  .cr-filters .cf-bar .cf-search{grid-column:1/-1}
+  .cr-filters .cf-bar .cf-count{display:none}
+  .cr-filters{margin-bottom:14px}
+}
+
+/* ===== Móvil: menos texto, más contenido ===== */
+@media (max-width:700px){
+  /* planes */
+  #planes .pz-kick,#planes .pz-orb{display:none}
+  #planes .pz-head h2{font-size:clamp(26px,7.4vw,34px);margin-top:0}
+  #planes .pz-head .lp-sub{font-size:15px;line-height:1.5;margin:8px 0 14px}
+  #planes .pz-steps{display:none}
+  #planes .pz-curhint{margin-top:8px;font-size:12.5px}
+  #viewPlanes .lp-sec.pz{padding-top:22px}
+  /* catálogo */
+  .cat-hero .ch-kick,#catPerks,#catNote{display:none}
+  .cat-hero{padding-top:18px;padding-bottom:6px}
+  .cat-hero h1{font-size:clamp(28px,7.6vw,36px);margin:0 0 6px}
+  .cat-hero p{font-size:15px;line-height:1.5;margin:0 0 12px}
+  #catFilters .cf-count{display:none}
+  #catFilters .cf-bar .cf-search{grid-column:1/-1}
+}
+@media (max-width:700px){
+  #viewCatalogo #catKick,#viewCatalogo #catPerks,#viewCatalogo #catNote,#viewCatalogo .ch-perks{display:none!important}
+  #viewCatalogo #catalogoTitulo{font-size:clamp(28px,7.6vw,36px)!important;margin:0 0 6px!important}
+  #viewCatalogo #catalogoSubtitulo{font-size:15px!important;line-height:1.5!important;margin:0 0 12px!important}
+  #viewCatalogo .cat-hero{padding-top:18px!important;padding-bottom:4px!important}
+}
