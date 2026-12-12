@@ -327,3 +327,20 @@ html:not(.fx-scrolled) #viewHome .lu-menu a:hover,html #viewHome .lu-menu a:acti
 .cat-empty[hidden],.cf-dd-list[hidden],.lu-menu[hidden]{display:none!important}
 html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login),html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{color:var(--p-ink)!important}
 html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{background:var(--p-soft)!important}
+
+/* cabecera en celulares angostos (fuentes reales más anchas que las de prueba) */
+@media (max-width:430px){
+  #viewHome .lp-nav{gap:6px}
+  #viewHome .lp-brand{gap:7px;min-width:0;flex:0 1 auto}
+  #viewHome .lp-brand span{font-size:15px;white-space:nowrap}
+  #viewHome .lp-brand img{width:24px;height:24px}
+  #viewHome .lp-nav .lp-login{padding:8px 12px;font-size:12.5px}
+  #viewHome .lp-nav .theme-btn,#viewHome .lp-nav .lp-burger{width:36px;height:36px}
+}
+@media (max-width:370px){#viewHome .lp-brand span{font-size:14px}#viewHome .lp-nav .lp-login{padding:8px 10px}}
+@media (max-width:430px){
+  #viewHome .lp-brand span{font-size:14px}
+  #viewHome .lp-nav .lp-login{padding:8px 10px;font-size:12px}
+  #viewHome .lp-nav{padding-left:0;padding-right:0}
+  #viewHome .lp-top .lp-in,#viewHome .lp-top .wrap{padding-left:16px;padding-right:16px}
+}
