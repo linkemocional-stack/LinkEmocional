@@ -403,3 +403,44 @@ html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{backg
   #viewCatalogo #catalogoSubtitulo{font-size:15px!important;line-height:1.5!important;margin:0 0 12px!important}
   #viewCatalogo .cat-hero{padding-top:18px!important;padding-bottom:4px!important}
 }
+
+/* ===== Planes: encabezado compacto, sin textos repetidos ===== */
+#viewPlanes .pz-head .lp-sub,#viewPlanes .pz-curhint,#viewPlanes .pz-steps,#viewPlanes .pz-kick,#viewPlanes .pz-orb{display:none!important}
+#viewPlanes .pz-head{margin-bottom:28px}
+#viewPlanes .pz-head h2{margin-bottom:0}
+#viewPlanes .pz-tools{margin-top:18px;gap:10px 12px;flex-wrap:nowrap}
+#viewPlanes .pz-cur{width:150px}
+#viewPlanes .pz-cur button{padding:9px 0}
+#viewPlanes .pz-free{padding:4px 4px 4px 14px;gap:10px;font-size:14px}
+#viewPlanes .pz-free a{padding:8px 16px;font-size:13px}
+@media (max-width:700px){
+  #viewPlanes .pz-head{margin-bottom:20px}
+  #viewPlanes .pz-head h2{font-size:clamp(25px,7vw,32px)}
+  #viewPlanes .pz-tools{margin-top:14px}
+  #viewPlanes .pz-cur{width:128px}
+  #viewPlanes .pz-free{width:auto;flex:1;min-width:0;justify-content:space-between}
+  #viewPlanes .pz-free i{display:none}
+  #viewPlanes .pz-free span{white-space:nowrap}
+}
+@media (max-width:700px){
+  #viewPlanes .pz-tools{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important}
+  #viewPlanes .pz-tools .pz-cur{width:128px!important;flex:none!important}
+  #viewPlanes .pz-tools .pz-free{width:auto!important;flex:1 1 0!important;min-width:0}
+}
+
+/* ===== Planes: selector de moneda integrado en la barra de niveles ===== */
+#viewPlanes .pz-head{margin-bottom:0}
+#viewPlanes .pz-rise{display:flex!important;align-items:center;gap:14px;margin:26px 0 18px;font-size:12px;letter-spacing:.14em}
+#viewPlanes .pz-rise span{white-space:nowrap}
+#viewPlanes .pz-rise::after{flex:1;height:1px;background:var(--line);order:0}
+#viewPlanes .pz-rise .pz-cur{order:1;width:112px!important;max-width:none;margin:0!important;padding:3px!important;flex:none;letter-spacing:0;text-transform:none}
+#viewPlanes .pz-rise .pz-cur button{padding:6px 0!important;min-width:0}
+#viewPlanes .pz-rise .pz-cur button b{font-size:13px!important}
+#viewPlanes .pz-rise .pz-th{top:3px;bottom:3px;left:3px;width:calc(50% - 3px)}
+@media (max-width:700px){
+  #viewPlanes .pz-head h2{margin-bottom:0}
+  #viewPlanes .pz-rise{margin:16px 0 14px;gap:10px;font-size:11px;letter-spacing:.1em}
+}
+@media (max-width:700px){
+  #pzTiers .pz-t .lt{aspect-ratio:16/8!important;height:auto!important;min-height:0!important}
+}

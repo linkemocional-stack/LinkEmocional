@@ -73,7 +73,9 @@ html.fx-on .fx.fx-in.fx-done{transition-delay:0ms}
 .page .card{padding:28px 24px}
 .page .card .in{margin-bottom:6px}
 .page .card label.l{margin:18px 0 8px}
-.page .card #bGo,.page .card .btn:not(.google):not(.ghost){margin-top:22px}
+.page .card #bGo,.page .card .btn:not(.google):not(.ghost):not(.sm):not(.danger){margin-top:22px}
+.page .card .linkrow .in,.page .card .row .in,.page .card .actions .btn{margin:0}
+.page .card .row>.btn,.page .card .linkrow>.btn{margin-top:0}
 .page .card .sep{margin:20px 0}
 .page .card .btn.google{margin-bottom:0}
 .page .card .in:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
@@ -101,3 +103,4 @@ html.fx-on .fx.fx-in.fx-done{transition-delay:0ms}
   #lpAuthBox a,#lpAuthBox button{padding:8px 11px!important;font-size:12px!important;white-space:nowrap}
   .lp-links{gap:6px}
 }
+.linkrow{align-items:stretch}.linkrow .btn.sm{padding:0 18px}
