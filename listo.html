@@ -58,10 +58,10 @@
     var customUrl = info.slug ? location.origin + '/s/' + info.slug : null;
     $('main').innerHTML =
       '<div class="hero-gift"><div class="g">🎁</div><h1>' + (exp ? 'Tu página <span style="color:var(--bad)">expiró</span>' : '¡Tu página está lista!') + '</h1></div>' +
-      '<p class="sub" style="margin-top:8px">' + (exp ? 'Reactivala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
+      '<p class="sub" style="margin-top:8px">' + (exp ? 'Reactívala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
 
       '<section class="card"><div class="qrbox"><div class="qr" id="qr"></div><div style="flex:1;min-width:0">' +
-        '<h2>Tu código QR</h2><p class="hint" style="margin-bottom:10px">Personalizalo y descargalo para imprimirlo o mandarlo.</p>' +
+        '<h2>Tu código QR</h2><p class="hint" style="margin-bottom:10px">Cambia los colores, descárgalo e imprímelo o mándalo.</p>' +
         '<div class="colors" id="pal"></div></div></div>' +
         '<div class="row" style="margin-top:14px"><select class="in" id="qrStyle"><option value="rounded">Puntos suaves</option><option value="dots">Círculos</option><option value="classy-rounded">Elegante</option><option value="square">Clásico</option></select>' +
         '<button class="btn ghost sm" id="bQr" style="flex:0 0 auto">⬇ Descargar QR</button></div></section>' +

@@ -201,7 +201,7 @@
     var html = '<h2>' + (o.expired ? '🔁 Reactiva tu página' : '💫 Haz tu página permanente') + '</h2>' +
       '<p class="muted" style="margin:0 0 12px">Se queda online para siempre, sin cuenta regresiva y sin la etiqueta de Link Emocional.</p>' +
       '<div class="price">' + P.usd + ' <small>· ' + P.bob + ' · pago único</small></div>' +
-      (o.name ? '<p class="hint" style="margin:-4px 0 0">Es el mismo precio de <b>' + LE.esc(o.name) + '</b> en el catálogo. Pagas una sola vez.</p>' : '') +
+      (o.name ? '<p class="hint" style="margin:-4px 0 0">Precio de <b>' + LE.esc(o.name) + '</b>, igual que en el catálogo.</p>' : '') +
       '<ul class="ticks"><li>Nunca expira</li><li>Puedes seguir editándola</li><li>Sin marca de Link Emocional</li><li>Activación en minutos por WhatsApp</li></ul>' +
       (C.QR_PAGO ? '<div class="card center" style="padding:14px"><img src="' + LE.esc(C.QR_PAGO) + '" alt="QR de pago" style="max-width:220px;width:100%;border-radius:14px;background:#fff"><p class="hint" style="margin:10px 0 0">Paga por QR y mándanos el comprobante con el ID <b>' + LE.esc(o.id) + '</b>.</p></div>' : '') +
       '<a class="btn wa" target="_blank" rel="noopener" href="' + LE.esc(wa) + '">Pedirla por WhatsApp</a>' +
