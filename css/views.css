@@ -318,3 +318,12 @@ html:not(.fx-scrolled) #viewHome .lp-links .lp-login{background:#fff!important;c
 .detalle-wrap>:not(.detalle-thumb){grid-column:2}
 }
 @media (max-width:600px){.detalle-wrap{padding:18px 16px 56px}.detalle-thumb{border-radius:18px}}
+
+/* menú de cuenta: texto siempre legible (también con el hero oscuro) */
+html:not(.fx-scrolled) #viewHome .lu-menu a,html #viewHome .lu-menu a{color:var(--p-ink)!important;background:transparent}
+html:not(.fx-scrolled) #viewHome .lu-menu a:hover,html #viewHome .lu-menu a:active{color:var(--p-ink)!important;background:var(--p-soft)!important}
+.lu-menu a,.lu-menu button{display:block;width:100%;text-align:left;padding:12px 16px;font:600 14px Figtree,system-ui,sans-serif}
+/* [hidden] debe ganar siempre */
+.cat-empty[hidden],.cf-dd-list[hidden],.lu-menu[hidden]{display:none!important}
+html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login),html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{color:var(--p-ink)!important}
+html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{background:var(--p-soft)!important}
