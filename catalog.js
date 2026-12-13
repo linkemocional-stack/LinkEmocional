@@ -793,47 +793,54 @@ h += '<button class="cat-tab' + (tierFilter === n.id ? ' active' : '') + '" data
 box.innerHTML = h; box.style.display = 'grid';
 box.onclick = function(e){ var b = e.target.closest('button[data-tier]'); if (b) setTier(b.getAttribute('data-tier')); };
 }
+function syncCatTabs(){
+var free = catalogMode === 'nopersonalizado' && subTab === 'gratis';
+var set = function(id, on){ var e = document.getElementById(id); if (e) { e.classList.toggle('active', on); e.setAttribute('aria-selected', String(on)); } };
+set('tabCon', catalogMode === 'personalizado');
+set('tabTodos', catalogMode === 'nopersonalizado' && !free);
+set('tabGratis', free);
+var n1 = PRODUCTS.filter(function(p){ return p.precioPersonalizado != null; }).length;
+var n2 = PRODUCTS.filter(function(p){ return p.precioNoPersonalizado != null; }).length;
+var n3 = PRODUCTS.filter(function(p){ return p.precioNoPersonalizado === 0; }).length;
+[['cntCon', n1], ['cntTodos', n2], ['cntSin', n2], ['cntGra', n3]].forEach(function(x){ var e = document.getElementById(x[0]); if (e) e.textContent = x[1]; });
+}
 function setCatalogMode(mode){
+var wantFree = mode === 'gratis';
+if (wantFree) mode = 'nopersonalizado';
 if (mode !== catalogMode) { occFilter = ""; dimFilter = ""; sortMode = "rec"; queryText = ""; }
 catalogMode = mode;
-var tabs = document.getElementById('catTabs');
 var note = document.getElementById('catNote');
+var sub = document.getElementById('catalogoSubtitulo');
+document.getElementById('catalogoTitulo').textContent = 'Catálogo';
+var kt = document.getElementById('catKickT'); if (kt) kt.textContent = 'Regalos animados';
 if (mode === 'personalizado') {
-tabs.style.display = 'none';
 var tcfg = tiersCfg().filter(function(n){ return n.id === tierFilter; })[0];
 if (tierFilter && !tcfg) tierFilter = null;
-document.getElementById('catalogoTitulo').textContent = tcfg ? 'Nivel ' + tcfg.nombre : 'Con Editor';
-document.getElementById('catalogoSubtitulo').textContent = tcfg ? 'Diseños con editor de este nivel. Elige uno, hazlo tuyo y pídelo por WhatsApp' : 'Elige un diseño, hazlo tuyo y pídelo por WhatsApp';
-var kt=document.getElementById('catKickT'); if(kt) kt.textContent = tcfg ? 'Con editor · Nivel ' + tcfg.nombre : 'Con editor · 16 h gratis';
-var pk=document.getElementById('catPerks'); if(pk) pk.style.display = 'flex';
-note.style.display = 'block';
-note.textContent = 'Todos vienen con editor: puedes cambiar frases, fotos, colores y más.';
+sub.textContent = tcfg ? 'Nivel ' + tcfg.nombre + ': elige un diseño y hazlo tuyo.' : 'Cambia frases, fotos, colores y música. Pruébalo 16 horas gratis.';
+var pk = document.getElementById('catPerks'); if (pk) pk.style.display = 'flex';
+note.style.display = 'none';
+syncCatTabs();
 renderTierTabs();
 renderGrid();
 } else {
 var tt = document.getElementById('tierTabs'); if (tt) tt.style.display = 'none';
-tabs.style.display = 'flex';
-document.getElementById('catalogoTitulo').textContent = 'Sin Editor';
-var kt2=document.getElementById('catKickT'); if(kt2) kt2.textContent = 'Listos para regalar';
-var pk2=document.getElementById('catPerks'); if(pk2) pk2.style.display = 'none';
-document.getElementById('catalogoSubtitulo').textContent = 'Diseños ya armados y bonitos, algunos gratis';
-setSubTab('todos');
+var pk2 = document.getElementById('catPerks'); if (pk2) pk2.style.display = 'none';
+setSubTab(wantFree ? 'gratis' : 'todos');
 }
 }
 function setSubTab(tab){
 subTab = tab;
-document.getElementById('tabTodos').classList.toggle('active', tab === 'todos');
-document.getElementById('tabSinEditor').classList.toggle('active', tab === 'sinEditor');
-document.getElementById('tabGratis').classList.toggle('active', tab === 'gratis');
 var note = document.getElementById('catNote');
-note.style.display = 'block';
-if (tab === 'todos') {
-note.textContent = 'Todos los diseños sin editor: gratis y con costo, listos tal como están.';
-} else if (tab === 'sinEditor') {
-note.textContent = 'Sin editor y a menor precio. Si un diseño te gusta pero quieres personalizarlo, mira el botón celeste de su tarjeta.';
+var sub = document.getElementById('catalogoSubtitulo');
+if (tab === 'gratis') {
+sub.textContent = 'Diseños gratis, listos para regalar.';
+note.style.display = 'block'; note.classList.add('note-on');
+note.textContent = 'Para llevártelo gratis, síguenos en TikTok, Instagram y Facebook y mándanos la captura.';
 } else {
-note.textContent = 'Gratis — escríbenos por WhatsApp para obtenerlo 💌';
+sub.textContent = 'Diseños ya armados, listos para regalar. Algunos son gratis.';
+note.style.display = 'none'; note.classList.remove('note-on');
 }
+syncCatTabs();
 renderGrid();
 }
 /* ===================== RENDER DEL GRID ===================== */
