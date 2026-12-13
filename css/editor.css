@@ -62,3 +62,12 @@
 @media(max-width:600px){.draft{flex-wrap:wrap}.dr-act{width:100%}.dr-act .btn{flex:1}}
 .cr-asp{flex-wrap:nowrap}
 .cr-asp button{flex:1;padding:0 6px;font-size:12.5px;white-space:nowrap}
+
+/* botón guardar borrador */
+#bDraft{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;width:auto;padding:0 18px}
+#bDraft svg{flex:none}
+#bDraft.saved{color:var(--ok,#2f9e63);border-color:currentColor}
+@media(max-width:600px){#bDraft{padding:0 14px}#bDraft i{display:none}#bBack{padding:0 14px}}
+.draft a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:0;width:auto}
+.bar .btn{white-space:nowrap}
+@media(max-width:600px){#bBack .lb{display:none}#bBack{padding:0 16px}#bCreate{font-size:14.5px}}
