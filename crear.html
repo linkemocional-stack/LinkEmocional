@@ -61,7 +61,7 @@
 <div class="bar hidden" id="bar">
   <button class="btn ghost" id="bBack">← Diseños</button>
   <button class="btn ghost" id="bDraft" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Guardar <i>borrador</i></span></button>
-  <button class="btn" id="bCreate">✨ Crear mi página</button>
+  <button class="btn" id="bCreate">✨ <span>Crear <span class="mi">mi </span>página</span></button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -700,7 +700,7 @@
       ? 'Los cambios se guardan en el mismo enlace.'
       : 'Completa tus datos y mira cómo queda. Es gratis por ' + (LE.cfg.FREE_HOURS || 16) + ' horas; para dejarla para siempre cuesta <b>' +
         LE.price(tpl.price).usd + ' · ' + LE.price(tpl.price).bob + '</b>, el mismo precio del catálogo.';
-    $('bCreate').textContent = editId ? '💾 Guardar cambios' : '✨ Crear mi página';
+    $('bCreate').innerHTML = editId ? '💾 Guardar cambios' : '✨ <span>Crear <span class="mi">mi </span>página</span>';
     $('bBack').innerHTML = '←<span class="lb"> ' + (editId ? 'Volver' : 'Diseños') + '</span>'; $('bBack').setAttribute('aria-label', editId ? 'Volver' : 'Diseños'); $('bDraft').hidden = !!editId;
     buildForm();
     var dx = $('draftBox'); dx.innerHTML = '';
@@ -714,7 +714,7 @@
   $('bDraft').onclick = function () {
     saveDraft(); dirty = false;
     var b = $('bDraft'), sp = b.querySelector('span'), old = sp.innerHTML;
-    b.classList.add('saved'); sp.textContent = 'Guardado ✓';
+    b.classList.add('saved'); sp.textContent = 'Guardado';
     LE.toast('Borrador guardado. Lo encuentras en Crear y en Mis páginas.');
     setTimeout(function () { b.classList.remove('saved'); sp.innerHTML = old; }, 2200);
   };
