@@ -31,6 +31,7 @@
   <section id="stepPick">
     <h1 class="t">Elige tu <em>diseño</em></h1>
     <p class="sub">Gratis por 16 horas. Después la haces permanente.</p>
+    <div id="draftPick"></div>
     <div class="grid" id="grid"><div class="spin"></div></div>
   </section>
 
@@ -42,7 +43,7 @@
       <button data-t="edit" class="on">✏️ Editar</button>
       <button data-t="prev">👁 Vista previa</button>
     </div>
-    <div class="edprog hidden" id="edProg"></div>
+    <div id="draftBox"></div>
     <div class="ed" id="ed">
       <div class="pane-edit" id="form"></div>
       <div class="pane-prev">
@@ -283,7 +284,9 @@
         obj[key].forEach(function (src, n) {
           var t = h('div', 'thumb'), im = h('img'); im.src = src; im.alt = '';
           var x = h('button', 'x', '✕'); x.type = 'button'; x.onclick = function () { obj[key].splice(n, 1); build(); changed(); };
-          t.appendChild(im); t.appendChild(x); g.appendChild(t);
+          t.appendChild(im); t.appendChild(x);
+          t.appendChild(cropBtn(function () { cropDialog(src).then(function (d) { if (d) { obj[key][n] = d; build(); changed(); } }); }));
+          g.appendChild(t);
         });
         if (obj[key].length) w.appendChild(g);
         if (obj[key].length < spec.max) {
@@ -314,7 +317,10 @@
         pc.appendChild(pic);
         var info = h('span', 'muted', obj[key] ? 'Toca la foto para cambiarla' : 'Toca el cuadro para subir una foto (opcional)');
         info.style.flex = '1'; pc.appendChild(info);
-        if (obj[key]) { var x = h('button', 'x', '✕'); x.type = 'button'; x.onclick = function () { obj[key] = ''; build(); changed(); }; pc.appendChild(x); }
+        if (obj[key]) {
+          pc.appendChild(cropBtn(function () { cropDialog(obj[key]).then(function (d) { if (d) { obj[key] = d; build(); changed(); } }); }));
+          var x = h('button', 'x', '✕'); x.type = 'button'; x.onclick = function () { obj[key] = ''; build(); changed(); }; pc.appendChild(x);
+        }
         w.appendChild(pc);
       })();
     }
@@ -374,7 +380,9 @@
           var cap = h('input', 'in'); cap.maxLength = 60; cap.placeholder = 'Descripción (opcional)'; cap.value = it.cap || '';
           cap.oninput = function () { it.cap = cap.value; changed(); };
           var x = h('button', 'x', '✕'); x.type = 'button'; x.onclick = function () { obj[key].splice(n, 1); build(); changed(); };
-          pc.appendChild(pic); pc.appendChild(cap); pc.appendChild(x); card.appendChild(pc); w.appendChild(card);
+          pc.appendChild(pic); pc.appendChild(cap);
+          if (it.src) pc.appendChild(cropBtn(function () { cropDialog(it.src).then(function (d) { if (d) { it.src = d; build(); changed(); } }); }));
+          pc.appendChild(x); card.appendChild(pc); w.appendChild(card);
         });
         if (obj[key].length < spec.max) {
           var a = h('button', 'btn ghost sm', '📷 ' + E(spec.addLabel || 'Agregar foto')); a.type = 'button';
@@ -426,6 +434,74 @@
     };
     w.appendChild(b);
   }
+
+  /* recorte / encuadre de fotos */
+  var IC_CROP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg>';
+  function cropBtn(fn) {
+    var b = h('button', 'x crop', IC_CROP); b.type = 'button'; b.title = 'Ajustar foto'; b.setAttribute('aria-label', 'Ajustar foto'); b.onclick = fn; return b;
+  }
+  function cropDialog(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onerror = function () { LE.toast('No se pudo abrir esa foto', true); resolve(null); };
+      img.onload = function () {
+        var W = img.naturalWidth, H = img.naturalHeight;
+        var asp = [['Original', W / H], ['Cuadrada', 1], ['Vertical', 3 / 4], ['Horizontal', 4 / 3]];
+        var ai = 0, z = 1, cx = W / 2, cy = H / 2, vw = 0, vh = 0;
+        var s = sheet('<div class="es-hd"><b>Ajustar foto</b>' + X_SVG + '</div><p class="es-sub">Arrastra para mover y usa el control para acercar.</p>' +
+          '<div class="cr-asp"></div><div class="cr-stage"><canvas class="cr-cv"></canvas></div>' +
+          '<label class="cr-zoom"><span>Zoom</span><input type="range" min="1" max="3" step="0.01" value="1"></label>' +
+          '<div class="es-act"><button class="btn cr-ok" type="button">Listo</button><button class="btn ghost cr-no" type="button">Cancelar</button></div>', function () { resolve(null); });
+        var box = s.el, cv = box.querySelector('.cr-cv'), ctx = cv.getContext('2d'), zr = box.querySelector('input[type=range]'), asEl = box.querySelector('.cr-asp'), done = false;
+        function layout() {
+          var maxW = Math.min(window.innerWidth - 56, 380), maxH = Math.max(180, Math.min(window.innerHeight * .46, 380)), a = asp[ai][1];
+          vw = maxW; vh = vw / a; if (vh > maxH) { vh = maxH; vw = vh * a; }
+          var dpr = window.devicePixelRatio || 1; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+          cv.style.width = vw + 'px'; cv.style.height = vh + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
+        }
+        function sc() { return Math.max(vw / W, vh / H) * z; }
+        function clamp() { var k = sc(); cx = Math.max(vw / (2 * k), Math.min(W - vw / (2 * k), cx)); cy = Math.max(vh / (2 * k), Math.min(H - vh / (2 * k), cy)); }
+        function draw() { clamp(); var k = sc(); ctx.clearRect(0, 0, vw, vh); ctx.drawImage(img, cx - vw / (2 * k), cy - vh / (2 * k), vw / k, vh / k, 0, 0, vw, vh); }
+        asp.forEach(function (a, i) {
+          var b = h('button', i === ai ? 'on' : '', a[0]); b.type = 'button';
+          b.onclick = function () { ai = i; z = 1; zr.value = 1; cx = W / 2; cy = H / 2; [].forEach.call(asEl.children, function (c, n) { c.classList.toggle('on', n === i); }); layout(); };
+          asEl.appendChild(b);
+        });
+        zr.oninput = function () { z = Number(zr.value); draw(); };
+        var pts = {}, last = null;
+        cv.onpointerdown = function (e) { cv.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY]; last = null; };
+        cv.onpointermove = function (e) {
+          if (!pts[e.pointerId]) return;
+          var ids = Object.keys(pts), k = sc();
+          if (ids.length === 1) { cx -= (e.clientX - pts[e.pointerId][0]) / k; cy -= (e.clientY - pts[e.pointerId][1]) / k; pts[e.pointerId] = [e.clientX, e.clientY]; draw(); }
+          else {
+            pts[e.pointerId] = [e.clientX, e.clientY];
+            var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+            if (last) { z = Math.max(1, Math.min(3, z * d / last)); zr.value = z; draw(); } last = d;
+          }
+        };
+        function up(e) { delete pts[e.pointerId]; last = null; }
+        cv.onpointerup = up; cv.onpointercancel = up;
+        cv.onwheel = function (e) { e.preventDefault(); z = Math.max(1, Math.min(3, z * (e.deltaY < 0 ? 1.08 : .93))); zr.value = z; draw(); };
+        box.querySelector('.cr-no').onclick = function () { s.close(); };
+        box.querySelector('.cr-ok').onclick = function () {
+          done = true; var k = sc(), sw = vw / k, sh = vh / k, sx = cx - sw / 2, sy = cy - sh / 2;
+          var ow = Math.min(1000, Math.round(sw)), oh = Math.round(ow * sh / sw);
+          if (oh > 1000) { oh = 1000; ow = Math.round(oh * sw / sh); }
+          var out = null;
+          for (var i = 0; i < 6; i++) {
+            var c = document.createElement('canvas'); c.width = Math.max(1, ow); c.height = Math.max(1, oh);
+            c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+            out = c.toDataURL('image/jpeg', Math.max(.5, .8 - i * .06));
+            if (out.length <= 430000) break; ow = Math.round(ow * .82); oh = Math.round(oh * .82);
+          }
+          s.el.remove(); document.body.style.overflow = ''; resolve(out);
+        };
+        layout();
+      };
+      img.src = src;
+    });
+  }
   function askSheet(title, sub, btns, cb) {
     var s = sheet('<div class="es-hd"><b>' + E(title) + '</b>' + X_SVG + '</div><p class="es-sub">' + E(sub) + '</p><div class="es-act"></div>');
     var box = s.el.querySelector('.es-act');
@@ -457,17 +533,15 @@
   var tProg = 0;
   function scheduleProgress() { clearTimeout(tProg); tProg = setTimeout(updateProgress, 250); }
   function updateProgress() {
-    var box = $('edProg'); if (!tpl || !box) return;
-    var st = progressState(), det = $('form').querySelectorAll('details.grp');
+    if (!tpl) return;
+    var det = $('form').querySelectorAll('details.grp');
     tpl.groups.forEach(function (g, i) {
       var b = det[i] && det[i].querySelector('.gst'); if (!b) return;
       var inf = groupInfo(g);
-      if (!inf.content || editId) { b.hidden = true; return; }
-      b.hidden = false; b.className = 'gst' + (inf.done ? ' ok' : ''); b.textContent = inf.done ? '✓ Editado' : 'Sin editar';
+      var rbt = det[i].querySelector('.restore'); if (rbt) rbt.hidden = !(inf.done && !editId);
+      if (!inf.content || editId || !inf.done) { b.hidden = true; return; }
+      b.hidden = false; b.className = 'gst ok'; b.textContent = '✓ Listo';
     });
-    if (editId || !st.total) { box.classList.add('hidden'); return; }
-    box.classList.remove('hidden');
-    box.innerHTML = '<p><span>' + (st.done === st.total ? '<b>Todo editado.</b> Revisa la vista previa y crea tu página.' : 'Has editado <b>' + st.done + ' de ' + st.total + '</b> secciones') + '</span></p><i><s style="width:' + Math.round(st.done / st.total * 100) + '%"></s></i>';
   }
   function syncFab() {
     var f = $('fabPrev'); if (!f) return;
@@ -478,13 +552,28 @@
   $('fabPrev').onclick = function () { setTab('prev'); };
   addEventListener('resize', syncFab);
 
-  function buildForm() {
-    var f = $('form'); f.innerHTML = '';
+  function buildForm(keep) {
+    var f = $('form');
+    var was = keep ? [].map.call(f.querySelectorAll('details.grp'), function (x) { return x.open; }) : null;
+    f.innerHTML = '';
     tpl.groups.forEach(function (g, gi) {
-      var d = h('details', 'grp'); if (gi === 0) d.open = true;
+      var d = h('details', 'grp'); d.open = was ? !!was[gi] : gi === 0;
       d.appendChild(h('summary', '', E(g.title) + '<span class="gst" hidden></span>'));
       var body = h('div', 'body');
       g.fields.forEach(function (sp) { body.appendChild(field(sp, sp.obj && cfg[sp.obj] && typeof cfg[sp.obj] === 'object' ? cfg[sp.obj] : cfg, sp.key)); });
+      var rb = h('button', 'restore', 'Restaurar esta sección'); rb.type = 'button'; rb.hidden = true;
+      rb.onclick = function () {
+        askSheet('¿Restaurar esta sección?', 'Los textos y las fotos de esta sección vuelven al ejemplo original. No se puede deshacer.', [['Restaurar', true], ['Cancelar', false]], function (yes) {
+          if (!yes) return;
+          g.fields.forEach(function (sp) {
+            var c = sp.obj && cfg[sp.obj] && typeof cfg[sp.obj] === 'object' ? cfg[sp.obj] : cfg;
+            var dd = sp.obj && tpl.defaults[sp.obj] && typeof tpl.defaults[sp.obj] === 'object' ? tpl.defaults[sp.obj] : tpl.defaults;
+            c[sp.key] = clone(dd[sp.key]); if (sp.nameKey) c[sp.nameKey] = clone(dd[sp.nameKey]);
+          });
+          buildForm(true); changed();
+        });
+      };
+      body.appendChild(rb);
       d.appendChild(body); f.appendChild(d);
     });
     updateProgress();
@@ -545,18 +634,45 @@
   $('bFull').onclick = function () { fullscreen(null); };
 
   /* ======================= borrador ======================= */
+  window.addEventListener('pagehide', function () { if (dirty) saveDraft(); });
   function scheduleDraft() {
     if (editId) return;
     clearTimeout(tDraft);
     tDraft = setTimeout(saveDraft, 800);
   }
-  function saveDraft() { try { if (tpl && !editId) localStorage.setItem('le_draft', JSON.stringify({ slug: tpl.slug, config: cfg })); } catch (e) { } }
+  function saveDraft() { try { if (tpl && !editId) localStorage.setItem('le_draft', JSON.stringify({ slug: tpl.slug, config: cfg, ts: Date.now() })); } catch (e) { } }
+  function clearDraft() { try { localStorage.removeItem('le_draft'); } catch (e) { } }
+  /* borrador válido: de una plantilla que existe y distinto del ejemplo */
+  function liveDraft() {
+    var d = loadDraft(); if (!d || !d.config) return null;
+    var t = TPLS.filter(function (x) { return x.slug === d.slug; })[0];
+    if (!t || same(d.config, t.defaults)) return null;
+    d.tpl = t; return d;
+  }
+  function ago(ts) {
+    if (!ts) return 'guardado en este dispositivo';
+    var m = Math.round((Date.now() - ts) / 60000);
+    if (m < 1) return 'guardado ahora mismo'; if (m < 60) return 'guardado hace ' + m + ' min';
+    var hh = Math.round(m / 60); if (hh < 24) return 'guardado hace ' + hh + (hh === 1 ? ' hora' : ' horas');
+    var dd = Math.round(hh / 24); return 'guardado hace ' + dd + (dd === 1 ? ' día' : ' días');
+  }
+  function draftCard(box, d, inEditor) {
+    box.innerHTML = '';
+    var c = h('div', 'draft', '<span class="dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>' +
+      '<div class="dr-tx"><b>Tienes una página sin terminar</b><small>' + E(d.tpl.name) + ' · ' + ago(d.ts) + '</small></div>' +
+      '<div class="dr-act"><button class="btn sm" type="button">' + (inEditor ? 'Recuperar' : 'Continuar') + '</button><button class="btn sm ghost" type="button">' + (inEditor ? 'Empezar de cero' : 'Descartar') + '</button></div>');
+    var b = c.querySelectorAll('button');
+    b[0].onclick = function () { box.innerHTML = ''; openEditor(d.slug, d.config, null, true); };
+    b[1].onclick = function () { clearDraft(); box.innerHTML = ''; };
+    box.appendChild(c);
+  }
   function loadDraft() { try { return JSON.parse(localStorage.getItem('le_draft') || 'null'); } catch (e) { return null; } }
 
   /* ======================= pasos ======================= */
   function showPick() {
     tpl = null; editId = null; syncFab();
     $('stepEdit').classList.add('hidden'); $('bar').classList.add('hidden'); $('stepPick').classList.remove('hidden');
+    var dk = liveDraft(); if (dk) draftCard($('draftPick'), dk, false); else $('draftPick').innerHTML = '';
     var g = $('grid'); g.innerHTML = '';
     TPLS.forEach(function (t) {
       var w = h('div', 'tpw');
@@ -570,7 +686,7 @@
     history.replaceState(null, '', 'crear.html'); window.scrollTo(0, 0);
   }
 
-  function openEditor(slug, config, existingId) {
+  function openEditor(slug, config, existingId, fromDraft) {
     tpl = TPLS.filter(function (t) { return t.slug === slug; })[0];
     if (!tpl) return showPick();
     cfg = clone(tpl.defaults);
@@ -586,6 +702,8 @@
     $('bCreate').textContent = editId ? '💾 Guardar cambios' : '✨ Crear mi página';
     $('bBack').textContent = editId ? '← Volver' : '← Diseños';
     buildForm();
+    var dx = $('draftBox'); dx.innerHTML = '';
+    if (!editId && !config) { var dl = liveDraft(); if (dl && dl.slug === slug) draftCard(dx, dl, true); }
     if (!editId) history.replaceState(null, '', 'crear.html?t=' + slug);
     window.scrollTo(0, 0);
     if (desktop()) buildPreview();
