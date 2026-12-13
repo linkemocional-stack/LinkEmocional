@@ -64,10 +64,21 @@
 .cr-asp button{flex:1;padding:0 6px;font-size:12.5px;white-space:nowrap}
 
 /* botón guardar borrador */
-#bDraft{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;width:auto;padding:0 18px}
+#bDraft{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;width:auto;padding:15px 18px}
 #bDraft svg{flex:none}
 #bDraft.saved{color:var(--ok,#2f9e63);border-color:currentColor}
-@media(max-width:600px){#bDraft{padding:0 14px}#bDraft i{display:none}#bBack{padding:0 14px}}
+@media(max-width:600px){#bDraft{padding:15px 14px}#bDraft i{display:none}}
 .draft a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:0;width:auto}
 .bar .btn{white-space:nowrap}
-@media(max-width:600px){#bBack .lb{display:none}#bBack{padding:0 16px}#bCreate{font-size:14.5px}}
+@media(max-width:600px){#bBack .lb{display:none}#bBack{padding:15px 16px}}
+
+/* barra inferior: alineada al contenido y sin cortes */
+#bDraft i{font-style:normal}
+#bCreate{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px){.bar{padding-left:max(16px,calc((100% - 1044px)/2));padding-right:max(16px,calc((100% - 1044px)/2))}}
+@media(max-width:520px){
+  #bDraft{min-width:96px;padding:15px 12px;gap:6px}
+  #bBack{padding:15px 14px}
+  #bCreate{padding:15px 10px;font-size:14px}
+  #bCreate .mi{display:none}
+}
