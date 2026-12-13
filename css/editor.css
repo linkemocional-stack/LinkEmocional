@@ -1,0 +1,42 @@
+/* Editor: ayudas para el cliente (ideas de frases, avance, vista previa rápida) */
+.fld{position:relative}
+.fld .idea{position:absolute;top:-6px;right:0;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 11px;border-radius:99px;border:1px solid var(--line-2,var(--border));background:var(--surface,transparent);color:var(--accent,#6F48F0);font:700 12.5px Figtree,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,transform .15s}
+.fld .idea:hover{border-color:var(--accent)}
+.fld .idea:active{transform:scale(.96)}
+.fld .idea svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fld .undo{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.fld .undo button{border:0;background:none;padding:0;color:var(--accent);font:700 12.5px Figtree,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* avance */
+.edprog{display:grid;gap:7px;margin:0 0 14px}
+.edprog.hidden{display:none}
+.edprog p{margin:0;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.edprog p b{color:var(--ink);font-weight:800}
+.edprog i{display:block;height:5px;border-radius:99px;background:rgb(var(--t-w) / .1);overflow:hidden}
+.edprog i s{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent,#6F48F0);transition:width .35s ease}
+.gst{margin:0 12px 0 auto;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgb(var(--t-w) / .08);color:var(--muted)}
+.gst.ok{background:color-mix(in srgb,var(--ok,#2f9e63) 16%,transparent);color:var(--ok,#2f9e63)}
+
+/* botón flotante: vista previa */
+.fab-prev{position:fixed;right:14px;bottom:calc(var(--barh,82px) + 12px);z-index:29;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px 0 13px;border-radius:99px;border:1px solid var(--line-2,var(--border));background:var(--surface);color:var(--ink);font:800 13.5px Figtree,system-ui,sans-serif;box-shadow:0 6px 20px rgb(20 16 40 / .16);cursor:pointer}
+.fab-prev svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab-prev[hidden]{display:none}
+@media(min-width:900px){.fab-prev{display:none}}
+
+/* hojas (ideas / aviso) */
+.ed-sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.ed-sheet[hidden]{display:none}
+.es-back{position:absolute;inset:0;background:rgb(20 16 40 / .5);backdrop-filter:blur(3px)}
+.es-box{position:relative;width:100%;max-width:480px;max-height:86vh;overflow:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--surface);border:1px solid var(--line-2,var(--border));animation:esUp .22s ease-out}
+@keyframes esUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.es-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.es-hd b{font-size:17px}
+.es-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2,var(--border));background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.es-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.es-sub{margin:6px 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.es-list{display:grid;gap:8px}
+.es-list button{text-align:left;padding:13px 14px;border-radius:14px;border:1px solid var(--line-2,var(--border));background:rgb(var(--t-w) / .04);color:var(--ink);font:500 14.5px/1.45 Figtree,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}
+.es-list button:hover{border-color:var(--accent)}
+.es-act{display:grid;gap:8px;margin-top:6px}
+.es-act .btn{width:100%;margin:0}
+@media(min-width:700px){.ed-sheet{align-items:center}.es-box{border-radius:22px}}
