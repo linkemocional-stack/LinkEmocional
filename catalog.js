@@ -1,5 +1,5 @@
 /* ===== Link Emocional: sistema de paginas (crear.html) ===== */
-window.LE_TEMPLATE_SLUGS = ["anniversary-times", "arbol-amor", "buzon-cartas", "caja", "capsula-tiempo", "cielo-farolillos", "constelacion", "constelacion-amor-pro", "corazon-cristal-pro", "corazon-galactico-pro", "cosmos-pro", "cumple-soplar", "fenix", "flores", "flores-amarillas-pro", "frasco-razones", "galaxia-rosa-roja", "girasol-eterno-pro", "linternas-deseo-pro", "luciernagas", "maquina-amor", "mariposa-infinita-pro", "medusa-bio", "nuestra-historia", "nuestro-aniversario", "nuestro-cielo", "regalo-caja-carrusel", "rosa", "rosa-cristal-pro", "rosa-eterna-pro", "rosa-eterna-ultra", "rosa-imperial", "saturno", "tendedero-recuerdos", "ventana-lluvia", "ventana-magica"];
+window.LE_TEMPLATE_SLUGS = ["anniversary-times", "arbol-amor", "buzon-cartas", "caja", "capsula-tiempo", "cielo-farolillos", "constelacion", "constelacion-amor-pro", "corazon-cristal-pro", "corazon-galactico-pro", "cosmos-pro", "cumple-soplar", "fenix", "flores", "flores-amarillas-pro", "frasco-razones", "galaxia-rosa-roja", "girasol-eterno-pro", "linternas-deseo-pro", "luciernagas", "maquina-amor", "mariposa-infinita-pro", "medusa-bio", "nuestra-historia", "nuestro-aniversario", "nuestro-cielo", "regalo-caja-carrusel", "rosa", "rosa-cristal-pro", "rosa-eterna-pro", "rosa-eterna-ultra", "rosa-imperial", "saturno", "tendedero-recuerdos", "teleferico-hasta-ti", "avion-de-papel", "mi-faro", "llueve-pienso-en-ti", "atrapa-mi-corazon", "amanecer-en-la-colina", "contigo-amanece", "ventana-lluvia", "ventana-magica"];
 (function(){var st=document.createElement('style');st.textContent='.le-crear{display:block;width:100%;box-sizing:border-box;text-align:center;margin-bottom:12px;padding:15px 18px;border-radius:16px;font-weight:800;font-size:15px;text-decoration:none;color:#0d0a1e;background:linear-gradient(120deg,#6fd6e8 0%,#8b6ff0 55%,#6f5bc0 100%);box-shadow:0 10px 26px rgba(139,111,240,.28)}.le-crear:active{transform:scale(.97)}';document.head.appendChild(st);})();
 /* ===================== DATOS DE PRODUCTOS ===================== */
 var WHATSAPP_NUMBER = "59178550176";
@@ -557,6 +557,125 @@ videoUrl: null,
 isPro: true,
 features: ["Color principal editable", "6 tipografías", "Frases que orbitan ilimitadas", "Fotos flotando (hasta 10)", "Música de fondo opcional", "Ráfaga y rastro al tocar (4 formas)", "Carta con mensaje personalizado", "Figura que se transforma (6 figuras a elegir)", "Medusas ajustables", "Cardumen de peces de luz", "Agua y luz ajustables"],
 preview: "frame-medusa-bio"
+},
+{
+id: "mi-faro",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "mi-faro" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "mi-faro" cuando lo tengas
+name: "Mi Faro",
+tag: "Amor",
+dim: "3D",
+desc: "Un faro en medio de la tormenta, botellas con mensajes, una ballena que pasa y un amanecer que revela su nombre. Termina con una carta.",
+precioPersonalizado: 3.99,
+precioNoPersonalizado: 2.99,
+ordenPersonalizado: -0.9,
+ordenNoPersonalizado: -0.9,
+videoUrl: null,
+isPro: true,
+features: ["Faro 3D en una noche de tormenta", "Botellas con mensaje, foto y recuerdo", "Ballena, nombre en partículas y amanecer", "Carta final con foto", "Colores y efectos editables", "Música de fondo opcional"],
+preview: "frame-mi-faro"
+},
+{
+id: "llueve-pienso-en-ti",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "llueve-pienso-en-ti" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "llueve-pienso-en-ti" cuando lo tengas
+name: "Llueve y pienso en ti",
+tag: "Amor",
+dim: "2D",
+desc: "Una ventana empañada por la lluvia: limpia el vaho, dibuja un corazón, toca las gotas con sus razones y enciende las luces de la ciudad hasta que amanece.",
+precioPersonalizado: 2.99,
+precioNoPersonalizado: 1.99,
+ordenPersonalizado: -0.7,
+ordenNoPersonalizado: -0.7,
+videoUrl: null,
+isPro: false,
+features: ["Ventana empañada que se limpia con el dedo", "Corazón dibujado y gotas con razones", "Ciudad que se enciende y amanecer", "Recuerdos con foto y carta final", "Temas, colores y candado opcional", "Música de fondo opcional"],
+preview: "frame-llueve-pienso-en-ti"
+},
+{
+id: "atrapa-mi-corazon",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "atrapa-mi-corazon" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "atrapa-mi-corazon" cuando lo tengas
+name: "Atrapa mi Corazón",
+tag: "Amor",
+dim: "2D",
+desc: "Una máquina de peluches donde cada premio guarda un mensaje. Al final se descubre su corazón y una carta.",
+precioPersonalizado: 2.99,
+precioNoPersonalizado: 1.99,
+ordenPersonalizado: -0.6,
+ordenNoPersonalizado: -0.6,
+videoUrl: null,
+isPro: false,
+features: ["Máquina de garra con peluches", "Un peluche con su cara", "Mensajes y carta final", "Colores editables", "Candado con código opcional", "Música de fondo opcional"],
+preview: "frame-atrapa-mi-corazon"
+},
+{
+id: "amanecer-en-la-colina",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "amanecer-en-la-colina" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "amanecer-en-la-colina" cuando lo tengas
+name: "Amanecer en la Colina",
+tag: "Amor",
+dim: "2D",
+desc: "Una noche junto al lago que se convierte en amanecer. Mantén presionado para llamar a la luz, toca las flores y mira cómo su nombre se forma con partículas.",
+precioPersonalizado: 2.49,
+precioNoPersonalizado: 1.49,
+ordenPersonalizado: -0.4,
+ordenNoPersonalizado: -0.4,
+videoUrl: null,
+isPro: false,
+features: ["Amanecer animado junto a un lago", "Flores que brotan al tocar", "Nombre escrito con partículas", "Carta final", "Colores editables", "Música de fondo opcional"],
+preview: "frame-amanecer-en-la-colina"
+},
+{
+id: "contigo-amanece",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "contigo-amanece" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "contigo-amanece" cuando lo tengas
+name: "Contigo Amanece",
+tag: "Amor",
+dim: "2D",
+desc: "Una rosa que crece capítulo a capítulo, desde la noche hasta el amanecer, con recuerdos, razones y una carta final.",
+precioPersonalizado: 1.99,
+precioNoPersonalizado: 1.0,
+ordenPersonalizado: -0.3,
+ordenNoPersonalizado: -0.3,
+videoUrl: null,
+isPro: false,
+features: ["Rosa que florece en seis capítulos", "Recuerdos con foto", "Razones y carta final", "Colores editables", "Música de fondo opcional"],
+preview: "frame-contigo-amanece"
+},
+{
+id: "teleferico-hasta-ti",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "teleferico-hasta-ti" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "teleferico-hasta-ti" cuando lo tengas
+name: "Teleférico hasta Ti",
+tag: "Amor",
+dim: "3D",
+desc: "Un viaje en teleférico sobre una ciudad de montaña que se enciende al caer la noche: cada estación guarda un recuerdo, las luces escriben su nombre y al final llega una carta.",
+precioPersonalizado: 3.99,
+precioNoPersonalizado: 2.99,
+ordenPersonalizado: -0.8,
+ordenNoPersonalizado: -0.8,
+videoUrl: null,
+isPro: true,
+features: ["Boleto personalizable: origen, destino y precio","Viaje en teleférico sobre una ciudad de montaña","Hasta 6 estaciones con foto y mensaje","Letrero de neón y nombre escrito con luces","Fuegos artificiales opcionales","Carta final con foto","Color de la cabina y de las luces editables","Música de fondo opcional"],
+preview: "frame-teleferico-hasta-ti"
+},
+{
+id: "avion-de-papel",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "avion-de-papel" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "avion-de-papel" cuando lo tengas
+name: "Avión de Papel",
+tag: "Amor",
+dim: "2D",
+desc: "Un avión de papel que se dobla con tus dedos y cruza el cielo del atardecer a la noche: atrapa luces para abrir recuerdos, cruza una tormenta y escribe su nombre en el cielo.",
+precioPersonalizado: 2.49,
+precioNoPersonalizado: 1.49,
+ordenPersonalizado: -0.5,
+ordenNoPersonalizado: -0.5,
+videoUrl: null,
+isPro: false,
+features: ["Doblas el avión y lo lanzas con tu dedo","Hasta 8 recuerdos con foto","Retos: atrapar luces y cruzar una tormenta","Fuegos artificiales y nombre en el cielo","Carta final que se escribe sola","Colores del avión y la cinta editables","Música de fondo opcional"],
+preview: "frame-avion-de-papel"
 },
 {
 id: "rosa-eterna-pro",

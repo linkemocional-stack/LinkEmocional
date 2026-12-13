@@ -6890,6 +6890,1913 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "teleferico-hasta-ti",
+   "name": "Teleférico hasta Ti",
+   "emoji": "🎡",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un viaje en teleférico sobre una ciudad de montaña que se enciende al caer la noche: cada estación guarda un recuerdo, las luces escriben su nombre y al final llega una carta.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "title": "Un viaje hasta ti",
+    "subtitle": "Un boleto de ida, sin regreso.",
+    "name": "Mi amor",
+    "from": "El día que te vi",
+    "to": "Toda la vida",
+    "price": "Un beso",
+    "button": "Abordar",
+    "startPhrase": "Sube. Quiero mostrarte algo.",
+    "ridePhrases": [
+     "Abajo, miles de historias. Yo solo miro la nuestra.",
+     "Cada estación guarda algo de nosotros.",
+     "Mira cómo se enciende todo.",
+     "Contigo no me da miedo la altura.",
+     "Ya casi llegamos."
+    ],
+    "memories": [
+     {
+      "title": "El día que te conocí",
+      "text": "No sabía que ibas a cambiarme los planes. Qué bueno que lo hiciste.",
+      "photo": ""
+     },
+     {
+      "title": "Nuestra primera salida",
+      "text": "Fingí estar tranquilo. No lo estaba ni un poco.",
+      "photo": ""
+     },
+     {
+      "title": "Hoy",
+      "text": "Te volvería a elegir, con los ojos cerrados.",
+      "photo": ""
+     }
+    ],
+    "billboard": "TE QUIERO",
+    "topPhrase": "Desde aquí arriba se ve todo.",
+    "namePhrase": "Y toda la ciudad dice tu nombre.",
+    "letterTitle": "Para ti, mi amor",
+    "letter": "Pensé en regalarte algo que se pudiera envolver, pero nada alcanzaba. Así que te traje hasta aquí arriba.\nDesde esta altura los problemas se ven chiquitos y las luces parecen promesas. La mía es sencilla: en las subidas y en las bajadas, me quedo en tu misma cabina.\nGracias por viajar conmigo.",
+    "sign": "Tu persona favorita",
+    "letterPhoto": "",
+    "cabin": "#c8202f",
+    "lights": "#ff4d7d",
+    "fireworks": true,
+    "music": "",
+    "musicName": ""
+   },
+   "groups": [
+    {
+     "title": "El boleto",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "from",
+       "label": "Desde (origen del viaje)",
+       "type": "text",
+       "max": 28
+      },
+      {
+       "key": "to",
+       "label": "Hasta (destino)",
+       "type": "text",
+       "max": 28
+      },
+      {
+       "key": "price",
+       "label": "Precio del boleto",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "button",
+       "label": "Texto del talón",
+       "type": "text",
+       "max": 14
+      }
+     ]
+    },
+    {
+     "title": "El viaje",
+     "fields": [
+      {
+       "key": "startPhrase",
+       "label": "Frase al salir",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "billboard",
+       "label": "Letrero de neón en la ciudad (vacío para quitarlo)",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "ridePhrases",
+       "label": "Frases del camino",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 60
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "memories",
+       "label": "Estaciones",
+       "type": "cards",
+       "of": [
+        {
+         "key": "title",
+         "label": "Momento o fecha",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "text",
+         "label": "Lo que quieres decirle",
+         "type": "textarea",
+         "max": 120,
+         "rows": 2
+        },
+        {
+         "key": "photo",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 6,
+       "min": 1,
+       "itemLabel": "Estación",
+       "addLabel": "Agregar estación"
+      }
+     ]
+    },
+    {
+     "title": "Final y carta",
+     "fields": [
+      {
+       "key": "topPhrase",
+       "label": "Frase al llegar a la cima",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "namePhrase",
+       "label": "Frase sobre las luces",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "letterTitle",
+       "label": "Encabezado de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letterPhoto",
+       "label": "Foto de la carta (opcional)",
+       "type": "photo"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "cabin",
+       "label": "Color de la cabina",
+       "type": "color"
+      },
+      {
+       "key": "lights",
+       "label": "Color de las luces del nombre",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Efectos",
+     "fields": [
+      {
+       "key": "fireworks",
+       "label": "Fuegos artificiales",
+       "type": "switch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "avion-de-papel",
+   "name": "Avión de Papel",
+   "emoji": "✈️",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Un avión de papel que se dobla con tus dedos y cruza el cielo del atardecer a la noche: atrapa luces para abrir recuerdos, cruza una tormenta y escribe su nombre en el cielo.",
+   "price": 2.49,
+   "kind": "st",
+   "defaults": {
+    "titulo": "Un vuelo hasta ti",
+    "sub": "Doblé algo que no me animaba a decirte.",
+    "nombre": "Mi amor",
+    "cinta": "#ff5c7a",
+    "papel": "#fff8ea",
+    "audio": "",
+    "mem": [
+     {
+      "f": "El día que te conocí",
+      "t": "Todo cambió de rumbo.",
+      "img": ""
+     },
+     {
+      "f": "Nuestra primera cita",
+      "t": "Yo fingía estar tranquilo.",
+      "img": ""
+     },
+     {
+      "f": "Hoy",
+      "t": "Sigo volando hacia ti.",
+      "img": ""
+     },
+     {
+      "f": "Aquella risa",
+      "t": "No podíamos parar.",
+      "img": ""
+     },
+     {
+      "f": "Lo que viene",
+      "t": "Todo, si es contigo.",
+      "img": ""
+     }
+    ],
+    "seg": 18,
+    "razones": "Por tu forma de reírte.\nPor cómo dices mi nombre.\nPorque contigo estoy en casa.\nPor quedarte cuando fue difícil.\nPor tus abrazos largos.\nPorque me haces querer ser mejor.\nPor tus mensajes de buenas noches.\nPorque eres tú.",
+    "carta": "Hice este avión con todo lo que siento y lo lancé sin mapa.\nPasó por cada recuerdo nuestro y no quiso aterrizar en otro lugar que no fueras tú.\nGuárdalo. Es tuyo.",
+    "firma": "Tu persona favorita",
+    "frases": "Lo doblé con cuidado y lo solté.\nCruzó la noche entera buscándote.\nNi el viento pudo cambiarle el rumbo.\nYa casi llega.",
+    "anom": ""
+   },
+   "groups": [
+    {
+     "title": "Textos",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "sub",
+       "label": "Frase de inicio",
+       "type": "text",
+       "max": 80
+      },
+      {
+       "key": "nombre",
+       "label": "Nombre escrito en el cielo",
+       "type": "text",
+       "max": 22
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "mem",
+       "label": "Recuerdos",
+       "type": "cards",
+       "of": [
+        {
+         "key": "f",
+         "label": "Fecha o momento",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "text",
+         "max": 60
+        },
+        {
+         "key": "img",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 8,
+       "min": 1,
+       "itemLabel": "Recuerdo",
+       "addLabel": "Agregar recuerdo"
+      }
+     ]
+    },
+    {
+     "title": "Carta y frases",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 6
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "razones",
+       "label": "Razones que aparecen al atrapar luces (una por línea)",
+       "type": "textarea",
+       "max": 800,
+       "rows": 6
+      },
+      {
+       "key": "frases",
+       "label": "Frases de la película (una por línea)",
+       "type": "textarea",
+       "max": 600,
+       "rows": 5
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "anom"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "cinta",
+       "label": "Color de la cinta",
+       "type": "color"
+      },
+      {
+       "key": "papel",
+       "label": "Color del avión",
+       "type": "color"
+      },
+      {
+       "key": "seg",
+       "label": "Segundos por recuerdo",
+       "type": "range",
+       "min": 10,
+       "max": 30,
+       "step": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mi-faro",
+   "name": "Mi Faro",
+   "emoji": "🌊",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Una tormenta en el mar y botellas con recuerdos: cada una que encuentras calma el cielo, hasta que sale una ballena, el mar escribe su nombre y llega el amanecer.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "title": "Mi faro",
+    "subtitle": "Hay una tormenta, y unas botellas que escribí para ti.",
+    "name": "Mi amor",
+    "button": "Mantén presionado para encender",
+    "startPhrase": "Yo era ese barco, perdido en la tormenta.",
+    "seekPhrase": "Busca mis botellas en el mar.",
+    "calmPhrases": [
+     "El mar ya se está calmando.",
+     "Cada recuerdo apaga un trueno.",
+     "Mira, ya casi no llueve.",
+     "Contigo todo se ve más claro."
+    ],
+    "lastPhrase": "Queda una. La más importante.",
+    "memories": [
+     {
+      "title": "Antes de ti",
+      "text": "Iba sin rumbo y decía que así estaba bien. No era cierto.",
+      "photo": ""
+     },
+     {
+      "title": "El día que te conocí",
+      "text": "Fue como ver una luz a lo lejos. No pude dejar de mirarla.",
+      "photo": ""
+     },
+     {
+      "title": "Nuestra primera salida",
+      "text": "Fingí estar tranquilo. No lo estaba ni un poco.",
+      "photo": ""
+     },
+     {
+      "title": "Lo que más me gusta",
+      "text": "Tu risa cuando intentas no reírte.",
+      "photo": ""
+     },
+     {
+      "title": "Los días difíciles",
+      "text": "Te quedaste. Eso no se me olvida.",
+      "photo": ""
+     },
+     {
+      "title": "Hoy",
+      "text": "Sigo eligiendo volver a ti, todas las veces.",
+      "photo": ""
+     }
+    ],
+    "whalePhrase": "Y entonces el mar se calmó.",
+    "namePhrase": "Hasta el mar aprendió tu nombre.",
+    "dawnPhrase": "Gracias por traerme de vuelta.",
+    "letterTitle": "Para mi faro",
+    "letter": "No siempre sé decirlo, así que lo metí en botellas y lo tiré al mar.\nTú no apagaste la tormenta. Hiciste algo mejor: te quedaste encendida hasta que yo supe por dónde volver.\nSi alguna vez la noche es tuya, me toca a mí ser la luz.",
+    "sign": "Tu persona favorita",
+    "letterPhoto": "",
+    "tower": "#b5232f",
+    "beam": "#ffd58a",
+    "glow": "#2ee6d6",
+    "rain": true,
+    "lightning": true,
+    "music": "",
+    "musicName": ""
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "button",
+       "label": "Texto bajo el botón",
+       "type": "text",
+       "max": 40
+      }
+     ]
+    },
+    {
+     "title": "Frases de la tormenta",
+     "fields": [
+      {
+       "key": "startPhrase",
+       "label": "Al empezar",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "seekPhrase",
+       "label": "Al buscar la primera botella",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "calmPhrases",
+       "label": "Mientras se calma el mar",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 60
+      },
+      {
+       "key": "lastPhrase",
+       "label": "Antes de la última botella",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    },
+    {
+     "title": "Botellas",
+     "fields": [
+      {
+       "key": "memories",
+       "label": "Botellas con recuerdos",
+       "type": "cards",
+       "of": [
+        {
+         "key": "title",
+         "label": "Momento o fecha",
+         "type": "text",
+         "max": 24
+        },
+        {
+         "key": "text",
+         "label": "Lo que quieres decirle",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        },
+        {
+         "key": "photo",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 10,
+       "min": 1,
+       "itemLabel": "Botella",
+       "addLabel": "Agregar otra botella",
+       "def_item": {
+        "title": "Otro momento",
+        "text": "Escribe aquí lo que quieres decirle.",
+        "photo": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final y carta",
+     "fields": [
+      {
+       "key": "whalePhrase",
+       "label": "Frase con la ballena",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "namePhrase",
+       "label": "Frase sobre el nombre",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "dawnPhrase",
+       "label": "Frase del amanecer",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "letterTitle",
+       "label": "Encabezado de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letterPhoto",
+       "label": "Foto de la carta (opcional)",
+       "type": "photo"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "tower",
+       "label": "Color del faro",
+       "type": "color"
+      },
+      {
+       "key": "beam",
+       "label": "Color de la luz",
+       "type": "color"
+      },
+      {
+       "key": "glow",
+       "label": "Color del nombre en el mar",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Efectos",
+     "fields": [
+      {
+       "key": "rain",
+       "label": "Lluvia",
+       "type": "switch"
+      },
+      {
+       "key": "lightning",
+       "label": "Relámpagos",
+       "type": "switch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "llueve-pienso-en-ti",
+   "name": "Llueve y pienso en ti",
+   "emoji": "🌧️",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Una ventana empañada en una noche de lluvia: limpia el vidrio, dibuja un corazón, atrapa gotas con razones y enciende las ventanas de la ciudad hasta que amanece.",
+   "price": 2.99,
+   "kind": "st",
+   "defaults": {
+    "kicker": "Para ti",
+    "title": "Llueve, y pienso en ti",
+    "sub": "Sube el volumen. Lo demás se hace con el dedo.",
+    "button": "Entrar",
+    "name": "Mi amor",
+    "pFog": "Se empañó la ventana. Límpiala.",
+    "pFogDone": "Ahí afuera sigue lloviendo. Acá adentro estás tú.",
+    "pHeart": "Ahora dibújame algo en el vidrio.",
+    "pHeartDone": "Sabía que te iba a salir bonito.",
+    "pDrops": "Cada gota guarda una razón.",
+    "pDropsDone": "Y me faltó vidrio para las demás.",
+    "pWin": "Hay luces que son nuestras. Enciéndelas.",
+    "pWinDone": "Todas quedaron prendidas.",
+    "pName": "Mira el cielo.",
+    "pDawn": "Ya paró de llover.",
+    "reasons": [
+     "Porque te ríes antes de terminar el chiste.",
+     "Porque me preguntas si ya comí.",
+     "Porque contigo el silencio no incomoda.",
+     "Porque te acuerdas de cosas que yo ya olvidé.",
+     "Porque tu abrazo me arregla el día.",
+     "Porque sigues aquí."
+    ],
+    "mems": [
+     {
+      "d": "El día que te conocí",
+      "t": "No pensé que ibas a importarme tanto.",
+      "i": ""
+     },
+     {
+      "d": "Nuestra primera salida",
+      "t": "Hablé de más por los nervios. Perdón, no me arrepiento.",
+      "i": ""
+     },
+     {
+      "d": "Hoy",
+      "t": "Te volvería a elegir, sin pensarlo.",
+      "i": ""
+     }
+    ],
+    "lTitle": "Para Mi amor",
+    "lText": "No soy de decir estas cosas en voz alta, por eso preparé esto.\nQuería que supieras que los días normales contigo me gustan más que los días especiales sin ti.\nSi alguna vez lo dudas, vuelve a abrir esta ventana.",
+    "sign": "Tu persona favorita",
+    "date": "2025-02-14",
+    "dateLabel": "Llevamos juntos",
+    "coupon": "una tarde de lluvia, película y lo que quieras comer",
+    "couponOn": true,
+    "wa": "",
+    "waMsg": "Ya vi tu ventana 🥹",
+    "theme": "noche",
+    "accent": "",
+    "land": "montana",
+    "font": "'Cormorant Garamond', serif",
+    "rain": 60,
+    "lightning": true,
+    "cat": true,
+    "candle": true,
+    "music": "",
+    "musicName": "",
+    "musicStart": 0,
+    "sndRain": false,
+    "sndFx": false,
+    "couple": true,
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial"
+   },
+   "groups": [
+    {
+     "title": "Inicio",
+     "fields": [
+      {
+       "key": "kicker",
+       "label": "Texto pequeño de arriba",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "title",
+       "label": "Título grande",
+       "type": "text",
+       "max": 50
+      },
+      {
+       "key": "sub",
+       "label": "Subtítulo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "name",
+       "label": "Nombre o apodo de la persona",
+       "type": "text",
+       "max": 18
+      }
+     ]
+    },
+    {
+     "title": "Escenas",
+     "fields": [
+      {
+       "key": "pFog",
+       "label": "Vidrio empañado · al empezar",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pFogDone",
+       "label": "Vidrio empañado · al lograrlo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pHeart",
+       "label": "Corazón · al empezar",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pHeartDone",
+       "label": "Corazón · al lograrlo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pDrops",
+       "label": "Gotas · al empezar",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pDropsDone",
+       "label": "Gotas · al lograrlo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pWin",
+       "label": "Ventanas · al empezar",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pWinDone",
+       "label": "Ventanas · al lograrlo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pName",
+       "label": "Frase del cielo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "pDawn",
+       "label": "Frase del amanecer",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "reasons",
+       "label": "Razones dentro de las gotas",
+       "type": "list",
+       "max": 12,
+       "itemMax": 90,
+       "addLabel": "Agregar razón"
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "mems",
+       "label": "Ventanas con recuerdos",
+       "type": "cards",
+       "of": [
+        {
+         "key": "d",
+         "label": "Fecha o momento",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "t",
+         "label": "Frase del recuerdo",
+         "type": "text",
+         "max": 110
+        },
+        {
+         "key": "i",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 8,
+       "min": 1,
+       "itemLabel": "Ventana",
+       "addLabel": "Agregar otra ventana",
+       "def_item": {
+        "d": "Otro momento",
+        "t": "Escribe aquí.",
+        "i": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta",
+     "fields": [
+      {
+       "key": "lTitle",
+       "label": "Título de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "lText",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "date",
+       "label": "Fecha especial (contador)",
+       "type": "date"
+      },
+      {
+       "key": "dateLabel",
+       "label": "Texto del contador",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "couponOn",
+       "label": "Regalar un vale al final",
+       "type": "switch"
+      },
+      {
+       "key": "coupon",
+       "label": "El vale es por…",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp para que te responda (con código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      },
+      {
+       "key": "musicStart",
+       "label": "Empezar desde el segundo",
+       "type": "range",
+       "min": 0,
+       "max": 180,
+       "step": 1
+      },
+      {
+       "key": "sndRain",
+       "label": "Sonido de lluvia y truenos",
+       "type": "switch"
+      },
+      {
+       "key": "sndFx",
+       "label": "Sonidos al tocar y maullido",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "theme",
+       "label": "Color de la noche",
+       "type": "select",
+       "options": [
+        {
+         "v": "noche",
+         "l": "Noche azul"
+        },
+        {
+         "v": "vino",
+         "l": "Vino y rosa"
+        },
+        {
+         "v": "bosque",
+         "l": "Verde sereno"
+        },
+        {
+         "v": "ocaso",
+         "l": "Ocaso lila"
+        }
+       ]
+      },
+      {
+       "key": "land",
+       "label": "Paisaje",
+       "type": "select",
+       "options": [
+        {
+         "v": "montana",
+         "l": "Ciudad con montañas nevadas"
+        },
+        {
+         "v": "ciudad",
+         "l": "Solo ciudad"
+        }
+       ]
+      },
+      {
+       "key": "font",
+       "label": "Letra de las frases",
+       "type": "select",
+       "options": [
+        {
+         "v": "'Cormorant Garamond', serif",
+         "l": "Elegante"
+        },
+        {
+         "v": "'Dancing Script', cursive",
+         "l": "Romántica"
+        },
+        {
+         "v": "Caveat, cursive",
+         "l": "A mano"
+        },
+        {
+         "v": "Jost, sans-serif",
+         "l": "Moderna"
+        }
+       ]
+      },
+      {
+       "key": "rain",
+       "label": "Cuánta lluvia",
+       "type": "range",
+       "min": 0,
+       "max": 100,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "title": "Efectos",
+     "fields": [
+      {
+       "key": "lightning",
+       "label": "Relámpagos y truenos",
+       "type": "switch"
+      },
+      {
+       "key": "cat",
+       "label": "Gato en la ventana (se puede tocar)",
+       "type": "switch"
+      },
+      {
+       "key": "candle",
+       "label": "Vela y taza de café",
+       "type": "switch"
+      },
+      {
+       "key": "couple",
+       "label": "Pareja con paraguas en la calle",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Candado (opcional)",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "atrapa-mi-corazon",
+   "name": "Atrapa mi Corazón",
+   "emoji": "🧸",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Una máquina de peluches: mueve la garra, atrapa cada premio y descubre un mensaje en cada uno, hasta que cae el premio mayor: un corazón y una carta.",
+   "price": 2.99,
+   "kind": "st",
+   "defaults": {
+    "title": "Tengo premios para ti",
+    "sub": "Una ficha, una palanca y mucha puntería.",
+    "button": "Meter la ficha",
+    "sign": "Para mi amor",
+    "prizes": [
+     {
+      "k": "oso",
+      "h": "Premio abrazo",
+      "t": "Vale por todos los abrazos que te debo, con intereses.",
+      "i": ""
+     },
+     {
+      "k": "gato",
+      "h": "Lo que me gusta de ti",
+      "t": "Que te enojas cinco minutos y luego me buscas.",
+      "i": ""
+     },
+     {
+      "k": "conejo",
+      "h": "Un recuerdo",
+      "t": "La primera vez que te reíste conmigo sin disimular.",
+      "i": ""
+     },
+     {
+      "k": "rana",
+      "h": "Confesión",
+      "t": "Reviso el celular esperando que seas tú.",
+      "i": ""
+     },
+     {
+      "k": "pinguino",
+      "h": "Promesa",
+      "t": "Aunque haga frío, me quedo a tu lado.",
+      "i": ""
+     },
+     {
+      "k": "pollito",
+      "h": "Plan pendiente",
+      "t": "Tú y yo, un helado y ninguna prisa.",
+      "i": ""
+     }
+    ],
+    "lTitle": "Te ganaste el premio mayor",
+    "lText": "Aunque en realidad el que ganó fui yo.\nPodía decirte todo esto de frente, pero quería verte jugar, poner esa cara de concentración y sonreír con cada peluche.\nGracias por estar.",
+    "signature": "Tu persona favorita",
+    "tickets": "Una cena donde tú elijas\nUn masaje sin mirar el reloj\nGanar una discusión sin pelear",
+    "wa": "",
+    "waMsg": "Ya gané el premio mayor 🧸",
+    "accent": "#ffd36e",
+    "body": "#c2356a",
+    "faceImg": "",
+    "faceZoom": 1.2,
+    "faceY": 0,
+    "faceTitle": "Edición limitada",
+    "faceMsg": "El peluche más difícil de conseguir. Solo existe uno y me lo quedo yo.",
+    "bedTitle": "Tu colección",
+    "suspense": true,
+    "susMsg": "¡Uy, uy, uy!",
+    "reliefMsg": "¡Uf! Se salvó.",
+    "slip": true,
+    "slipMsg": "¡Casi! Se puso nervioso.",
+    "missMsg": "Un poquito más a un lado.",
+    "heartMsg": "Cayó el premio mayor. Atrápalo.",
+    "music": "",
+    "musicName": "",
+    "sndFx": false,
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial"
+   },
+   "groups": [
+    {
+     "title": "Inicio",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "sub",
+       "label": "Subtítulo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "sign",
+       "label": "Letrero de la máquina",
+       "type": "text",
+       "max": 18
+      }
+     ]
+    },
+    {
+     "title": "Peluches",
+     "fields": [
+      {
+       "key": "prizes",
+       "label": "Peluches y sus premios",
+       "type": "cards",
+       "of": [
+        {
+         "key": "k",
+         "label": "Muñeco",
+         "type": "select",
+         "options": [
+          {
+           "v": "oso",
+           "l": "Osito"
+          },
+          {
+           "v": "conejo",
+           "l": "Conejo"
+          },
+          {
+           "v": "gato",
+           "l": "Gatito"
+          },
+          {
+           "v": "rana",
+           "l": "Ranita"
+          },
+          {
+           "v": "pollito",
+           "l": "Pollito"
+          },
+          {
+           "v": "panda",
+           "l": "Panda"
+          },
+          {
+           "v": "perro",
+           "l": "Perrito"
+          },
+          {
+           "v": "pinguino",
+           "l": "Pingüino"
+          }
+         ]
+        },
+        {
+         "key": "h",
+         "label": "Título del premio",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "t",
+         "label": "Mensaje",
+         "type": "textarea",
+         "max": 160,
+         "rows": 2
+        },
+        {
+         "key": "i",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 8,
+       "min": 1,
+       "itemLabel": "Peluche",
+       "addLabel": "Agregar peluche",
+       "def_item": {
+        "k": "oso",
+        "h": "Otro premio",
+        "t": "Escribe aquí.",
+        "i": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Peluche con su cara",
+     "fields": [
+      {
+       "key": "faceImg",
+       "label": "Foto de su carita (sale como premio sorpresa)",
+       "type": "photo"
+      },
+      {
+       "key": "faceZoom",
+       "label": "Acercar la cara",
+       "type": "range",
+       "min": 1,
+       "max": 3,
+       "step": 0.05
+      },
+      {
+       "key": "faceY",
+       "label": "Subir o bajar",
+       "type": "range",
+       "min": -60,
+       "max": 60,
+       "step": 1
+      },
+      {
+       "key": "faceTitle",
+       "label": "Título del premio",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "faceMsg",
+       "label": "Mensaje",
+       "type": "textarea",
+       "max": 160,
+       "rows": 2
+      }
+     ]
+    },
+    {
+     "title": "Carta final",
+     "fields": [
+      {
+       "key": "lTitle",
+       "label": "Título de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "lText",
+       "label": "Carta final",
+       "type": "textarea",
+       "max": 900,
+       "rows": 6
+      },
+      {
+       "key": "signature",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "tickets",
+       "label": "Vales (uno por renglón)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 4
+      },
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp para que te responda (con código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Frases del juego",
+     "fields": [
+      {
+       "key": "suspense",
+       "label": "Suspenso: el peluche se tambalea en el camino",
+       "type": "switch"
+      },
+      {
+       "key": "susMsg",
+       "label": "Frase mientras se tambalea",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "reliefMsg",
+       "label": "Frase cuando se salva",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "slip",
+       "label": "El primer peluche se resbala (broma)",
+       "type": "switch"
+      },
+      {
+       "key": "slipMsg",
+       "label": "Frase cuando se resbala",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "missMsg",
+       "label": "Frase cuando no agarra nada",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "heartMsg",
+       "label": "Frase del premio final",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "bedTitle",
+       "label": "Título del cuarto de peluches",
+       "type": "text",
+       "max": 24
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      },
+      {
+       "key": "sndFx",
+       "label": "Sonidos del juego",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color principal",
+       "type": "color"
+      },
+      {
+       "key": "body",
+       "label": "Color de la máquina",
+       "type": "select",
+       "options": [
+        {
+         "v": "#c2356a",
+         "l": "Frambuesa"
+        },
+        {
+         "v": "#5b3fb5",
+         "l": "Morado"
+        },
+        {
+         "v": "#1f7a8c",
+         "l": "Turquesa"
+        },
+        {
+         "v": "#b23a3a",
+         "l": "Rojo clásico"
+        },
+        {
+         "v": "#2d2a3e",
+         "l": "Negro"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Candado (opcional)",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "amanecer-en-la-colina",
+   "name": "Amanecer en la Colina",
+   "emoji": "🌅",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Mantén pulsado para llamar al amanecer: el sol sale sobre una colina, florecen las flores con frases, las luces escriben su nombre en el cielo y llega una carta.",
+   "price": 2.49,
+   "kind": "st",
+   "defaults": {
+    "titulo": "Amanecer para ti",
+    "sub": "Hay luces que solo se encienden contigo.",
+    "boton": "Comenzar",
+    "f1": "Hay noches que parecen no acabar…",
+    "f2": "Pero siempre llega la luz.",
+    "f3": "Y contigo, cada amanecer es nuevo.",
+    "frases": "Por cómo me miras cuando crees que no me doy cuenta.\nPorque a tu lado el tiempo se vuelve suave.\nPor tus abrazos que arreglan cualquier día.\nPorque contigo hasta lo simple es especial.\nPor tu risa, mi sonido favorito.\nPor todos los amaneceres que aún nos faltan.\nPorque eres mi lugar favorito.",
+    "nombre": "Mi amor",
+    "para": "Mi amor",
+    "carta": "Dicen que el amanecer llega para todos, pero yo sé que el mío tiene tu nombre.\nContigo aprendí que la luz no siempre viene del cielo: a veces viene de una sonrisa.\nGracias por ser mi mañana favorita. Te quiero hoy, mañana y en cada amanecer que venga.",
+    "firma": "Tu persona favorita",
+    "pal": "rosado",
+    "cielo2": "Eres mi amanecer favorito.\nCada día contigo es un regalo.\nGracias por existir en mi vida.",
+    "fecha": "",
+    "flores": "mix",
+    "pareja": "si",
+    "vel": "normal",
+    "musica": "",
+    "fotos": [],
+    "anom": ""
+   },
+   "groups": [
+    {
+     "title": "Portada",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "sub",
+       "label": "Frase de inicio",
+       "type": "text",
+       "max": 80
+      },
+      {
+       "key": "boton",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 20
+      }
+     ]
+    },
+    {
+     "title": "Frases",
+     "fields": [
+      {
+       "key": "f1",
+       "label": "Frase 1 (la noche)",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "f2",
+       "label": "Frase 2 (sale el sol)",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "f3",
+       "label": "Frase 3 (las flores)",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "cielo2",
+       "label": "Frases que aparecen en el cielo (una por línea)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 4
+      },
+      {
+       "key": "frases",
+       "label": "Frases de las flores (una por línea)",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      }
+     ]
+    },
+    {
+     "title": "Nombre y carta",
+     "fields": [
+      {
+       "key": "nombre",
+       "label": "Nombre que escriben las luces en el cielo",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "para",
+       "label": "Carta: «Para…»",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "carta",
+       "label": "Carta (cada línea es un párrafo)",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "fotos",
+       "label": "Fotos de la carta (salen como polaroids)",
+       "type": "photos",
+       "max": 3
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha especial (cuenta los días juntos)",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "anom"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "pal",
+       "label": "Colores del cielo",
+       "type": "select",
+       "options": [
+        {
+         "v": "rosado",
+         "l": "Rosado"
+        },
+        {
+         "v": "dorado",
+         "l": "Dorado"
+        },
+        {
+         "v": "violeta",
+         "l": "Violeta"
+        }
+       ]
+      },
+      {
+       "key": "flores",
+       "label": "Colores de las flores",
+       "type": "select",
+       "options": [
+        {
+         "v": "mix",
+         "l": "Variadas"
+        },
+        {
+         "v": "rosas",
+         "l": "Rosas"
+        },
+        {
+         "v": "doradas",
+         "l": "Doradas"
+        },
+        {
+         "v": "lilas",
+         "l": "Lilas"
+        }
+       ]
+      },
+      {
+       "key": "pareja",
+       "label": "Pareja en la colina",
+       "type": "select",
+       "options": [
+        {
+         "v": "si",
+         "l": "Sí"
+        },
+        {
+         "v": "no",
+         "l": "No"
+        }
+       ]
+      },
+      {
+       "key": "vel",
+       "label": "Velocidad del amanecer",
+       "type": "select",
+       "options": [
+        {
+         "v": "lenta",
+         "l": "Lenta"
+        },
+        {
+         "v": "normal",
+         "l": "Normal"
+        },
+        {
+         "v": "rapida",
+         "l": "Rápida"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "contigo-amanece",
+   "name": "Contigo Amanece",
+   "emoji": "🌹",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Una rosa que florece con el amanecer: desliza para traer la luz, riega con una nube, atrapa corazones con razones, abre la flor y lee los recuerdos y la carta.",
+   "price": 1.99,
+   "kind": "st",
+   "defaults": {
+    "titulo": "Contigo amanece",
+    "para": "Mi Amor",
+    "de": "Quien te quiere",
+    "color": "roja",
+    "mem": [
+     {
+      "d": "El día que te conocí",
+      "t": "Ahí empezó todo",
+      "i": ""
+     },
+     {
+      "d": "Nuestra primera cita",
+      "t": "No quería que terminara",
+      "i": ""
+     },
+     {
+      "d": "Aquella risa",
+      "t": "Todavía me acuerdo",
+      "i": ""
+     },
+     {
+      "d": "Un día cualquiera",
+      "t": "Contigo fue especial",
+      "i": ""
+     },
+     {
+      "d": "Hoy",
+      "t": "Te vuelvo a elegir",
+      "i": ""
+     }
+    ],
+    "razones": "Por tu risa, que me arregla el día.\nPor cómo me miras sin darte cuenta.\nPorque contigo puedo ser yo.\nPor quedarte en los días grises.\nPorque eres mi lugar favorito.",
+    "mensaje": "Hay personas que llegan como el amanecer: sin hacer ruido, y de pronto todo se ve distinto.\n\nContigo aprendí que los días buenos no son los que brillan más, sino los que empiezan a tu lado.\n\nGracias por ser mi luz de cada mañana. Te quiero hoy, mañana y en todos los amaneceres que vengan.",
+    "audio": "",
+    "anom": ""
+   },
+   "groups": [
+    {
+     "title": "Textos",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "para",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "de",
+       "label": "De parte de",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "mem",
+       "label": "Recuerdos",
+       "type": "cards",
+       "of": [
+        {
+         "key": "d",
+         "label": "Fecha o momento",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "text",
+         "max": 70
+        },
+        {
+         "key": "i",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 6,
+       "min": 1,
+       "itemLabel": "Recuerdo",
+       "addLabel": "Agregar recuerdo",
+       "def_item": {
+        "d": "Otro momento",
+        "t": "Escribe aquí.",
+        "i": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta y razones",
+     "fields": [
+      {
+       "key": "mensaje",
+       "label": "Carta (deja una línea en blanco entre párrafos)",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "razones",
+       "label": "5 razones (una por línea)",
+       "type": "textarea",
+       "max": 500,
+       "rows": 5
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "anom"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "color",
+       "label": "Color de la rosa",
+       "type": "select",
+       "options": [
+        {
+         "v": "roja",
+         "l": "Roja"
+        },
+        {
+         "v": "rosa",
+         "l": "Rosa"
+        },
+        {
+         "v": "violeta",
+         "l": "Violeta"
+        },
+        {
+         "v": "dorada",
+         "l": "Dorada"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
