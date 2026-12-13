@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/editor.css">
 <script src="protection.js"></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
   <h1 class="t">Mis <em>páginas</em></h1>
   <p class="sub" id="sub">Todas tus dedicatorias en un solo lugar.</p>
   <div id="msg"></div>
+  <div id="draftBox"></div>
   <div id="list"><div class="spin"></div></div>
   <a class="btn" href="crear.html" style="margin-top:6px">＋ Crear una página nueva</a>
 </main>
@@ -128,6 +130,20 @@
       });
     }).catch(function (e) { $('list').innerHTML = '<div class="alert bad">' + E(e.message) + '</div>'; });
   }
+  /* borrador guardado en este dispositivo */
+  (function () {
+    var d; try { d = JSON.parse(localStorage.getItem('le_draft') || 'null'); } catch (e) { }
+    if (!d || !d.config) return;
+    fetch('templates.json').then(function (r) { return r.json(); }).then(function (j) {
+      var t = j.templates.filter(function (x) { return x.slug === d.slug; })[0];
+      if (!t || JSON.stringify(t.defaults) === JSON.stringify(d.config)) return;
+      var mm = d.ts ? Math.round((Date.now() - d.ts) / 60000) : -1, hh = Math.round(mm / 60), dd = Math.round(hh / 24);
+      var when = mm < 0 ? 'guardado en este dispositivo' : mm < 1 ? 'guardado ahora mismo' : mm < 60 ? 'guardado hace ' + mm + ' min' : hh < 24 ? 'guardado hace ' + hh + (hh === 1 ? ' hora' : ' horas') : 'guardado hace ' + dd + (dd === 1 ? ' día' : ' días');
+      var box = $('draftBox');
+      box.innerHTML = '<div class="draft"><span class="dr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div class="dr-tx"><b>Borrador sin terminar</b><small>' + E(t.name) + ' · ' + when + '</small></div><div class="dr-act"><a class="btn sm" href="crear.html?resume=1">Continuar</a><button class="btn sm ghost" type="button">Descartar</button></div></div>';
+      box.querySelector('button').onclick = function () { try { localStorage.removeItem('le_draft'); } catch (e) { } box.innerHTML = ''; };
+    }).catch(function () { });
+  })();
   boot();
 })();
 </script>
