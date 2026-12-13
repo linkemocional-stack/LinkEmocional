@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/fx.css">
 <link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/editor.css">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.148.0/build/three.min.js">
 <script src="protection.js"></script>
@@ -41,6 +42,7 @@
       <button data-t="edit" class="on">✏️ Editar</button>
       <button data-t="prev">👁 Vista previa</button>
     </div>
+    <div class="edprog hidden" id="edProg"></div>
     <div class="ed" id="ed">
       <div class="pane-edit" id="form"></div>
       <div class="pane-prev">
@@ -54,6 +56,7 @@
   </section>
 </main>
 
+<button class="fab-prev" id="fabPrev" type="button" hidden><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>Vista previa</button>
 <div class="bar hidden" id="bar">
   <button class="btn ghost" id="bBack">← Diseños</button>
   <button class="btn" id="bCreate">✨ Crear mi página</button>
@@ -64,6 +67,7 @@
 <script src="thumbs.js"></script>
 <script src="app.js"></script>
 <script src="render-core.js"></script>
+<script src="ideas.js"></script>
 <script>
 (function () {
   LE.header('crear');
@@ -163,7 +167,7 @@
   }
 
   /* ======================= campos del editor ======================= */
-  function changed() { dirty = true; schedulePreview(); scheduleDraft(); }
+  function changed() { dirty = true; schedulePreview(); scheduleDraft(); scheduleProgress(); }
 
   function field(spec, obj, key) {
     var w = h('div', 'fld'), type = spec.type;
@@ -179,8 +183,9 @@
       w.innerHTML = '<label class="l">' + E(spec.label) + '</label>';
       var t = h('textarea', 'in'); if (spec.max) t.maxLength = spec.max; if (spec.rows) t.rows = spec.rows;
       t.value = obj[key] || '';
-      t.oninput = function () { obj[key] = t.value; changed(); };
+      t.oninput = function () { obj[key] = t.value; var u = w.querySelector('.undo'); if (u) u.remove(); changed(); };
       w.appendChild(t);
+      attachIdeas(w, t, spec, obj, key);
     }
     else if (type === 'color') {
       w.innerHTML = '<label class="l">' + E(spec.label) + '</label>';
@@ -381,15 +386,108 @@
     return w;
   }
 
+  /* ======================= ayudas del editor ======================= */
+  var IC_SPARK = '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></svg>';
+  function sheet(inner, onClose) {
+    var o = h('div', 'ed-sheet', '<div class="es-back"></div><div class="es-box" role="dialog" aria-modal="true">' + inner + '</div>');
+    function close() { o.remove(); document.removeEventListener('keydown', esc); document.body.style.overflow = ''; if (onClose) onClose(); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    o.querySelector('.es-back').onclick = close;
+    var x = o.querySelector('.es-x'); if (x) x.onclick = close;
+    document.addEventListener('keydown', esc); document.body.style.overflow = 'hidden';
+    document.body.appendChild(o);
+    return { el: o, close: close };
+  }
+  var X_SVG = '<button class="es-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  function ideasFor(spec) {
+    if (!/mensaje|carta|párrafo/i.test(spec.label || '') || !window.LE_IDEAS) return [];
+    var all = LE_IDEAS[tpl && tpl.tag] || LE_IDEAS['Amor'], max = spec.max || 600;
+    return all.filter(function (t) { return t.length <= max; }).slice(0, 8);
+  }
+  function attachIdeas(w, t, spec, obj, key) {
+    var list = ideasFor(spec); if (!list.length) return;
+    var b = h('button', 'idea', IC_SPARK + 'Ideas'); b.type = 'button';
+    b.onclick = function () {
+      var s = sheet('<div class="es-hd"><b>Ideas para tu mensaje</b>' + X_SVG + '</div><p class="es-sub">Toca una para usarla. Después la puedes cambiar a tu manera.</p><div class="es-list"></div>');
+      var box = s.el.querySelector('.es-list');
+      list.forEach(function (txt) {
+        var it = h('button', '', E(txt)); it.type = 'button';
+        it.onclick = function () {
+          var prev = t.value; t.value = txt; obj[spec.key] = txt; changed(); s.close();
+          var old = w.querySelector('.undo'); if (old) old.remove();
+          if (prev && prev !== txt) {
+            var u = h('div', 'undo', 'Mensaje cambiado · '), ub = h('button', '', 'Deshacer'); ub.type = 'button';
+            ub.onclick = function () { t.value = prev; obj[spec.key] = prev; u.remove(); changed(); };
+            u.appendChild(ub); w.appendChild(u); setTimeout(function () { if (u.parentNode) u.remove(); }, 12000);
+          }
+        };
+        box.appendChild(it);
+      });
+    };
+    w.appendChild(b);
+  }
+  function askSheet(title, sub, btns, cb) {
+    var s = sheet('<div class="es-hd"><b>' + E(title) + '</b>' + X_SVG + '</div><p class="es-sub">' + E(sub) + '</p><div class="es-act"></div>');
+    var box = s.el.querySelector('.es-act');
+    btns.forEach(function (b, i) {
+      var e = h('button', 'btn' + (i ? ' ghost' : ''), E(b[0])); e.type = 'button';
+      e.onclick = function () { s.close(); cb(b[1]); };
+      box.appendChild(e);
+    });
+  }
+
+  /* avance: cuántas secciones con contenido ya no son el ejemplo */
+  var CONTENT = { text: 1, textarea: 1, list: 1, cards: 1, photos: 1, photocards: 1, photo: 1, date: 1 };
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function groupInfo(g) {
+    var content = false, changedAny = false;
+    g.fields.forEach(function (sp) {
+      if (CONTENT[sp.type]) content = true;
+      var c = sp.obj && cfg[sp.obj] && typeof cfg[sp.obj] === 'object' ? cfg[sp.obj] : cfg;
+      var d = sp.obj && tpl.defaults[sp.obj] && typeof tpl.defaults[sp.obj] === 'object' ? tpl.defaults[sp.obj] : tpl.defaults;
+      if (!same(c[sp.key], d[sp.key])) changedAny = true;
+    });
+    return { content: content, done: changedAny };
+  }
+  function progressState() {
+    var total = 0, done = 0;
+    if (tpl) tpl.groups.forEach(function (g) { var i = groupInfo(g); if (i.content) { total++; if (i.done) done++; } });
+    return { total: total, done: done };
+  }
+  var tProg = 0;
+  function scheduleProgress() { clearTimeout(tProg); tProg = setTimeout(updateProgress, 250); }
+  function updateProgress() {
+    var box = $('edProg'); if (!tpl || !box) return;
+    var st = progressState(), det = $('form').querySelectorAll('details.grp');
+    tpl.groups.forEach(function (g, i) {
+      var b = det[i] && det[i].querySelector('.gst'); if (!b) return;
+      var inf = groupInfo(g);
+      if (!inf.content || editId) { b.hidden = true; return; }
+      b.hidden = false; b.className = 'gst' + (inf.done ? ' ok' : ''); b.textContent = inf.done ? '✓ Listo' : 'Ejemplo';
+    });
+    if (editId || !st.total) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    box.innerHTML = '<p><span>' + (st.done === st.total ? '<b>Todo personalizado.</b> Revisa la vista previa y crea tu página.' : 'Secciones personalizadas: <b>' + st.done + ' de ' + st.total + '</b>') + '</span></p><i><s style="width:' + Math.round(st.done / st.total * 100) + '%"></s></i>';
+  }
+  function syncFab() {
+    var f = $('fabPrev'); if (!f) return;
+    var show = !!tpl && !desktop() && tab === 'edit' && !$('stepEdit').classList.contains('hidden');
+    f.hidden = !show;
+    var bar = $('bar'); if (bar && bar.offsetHeight) document.documentElement.style.setProperty('--barh', bar.offsetHeight + 'px');
+  }
+  $('fabPrev').onclick = function () { setTab('prev'); };
+  addEventListener('resize', syncFab);
+
   function buildForm() {
     var f = $('form'); f.innerHTML = '';
     tpl.groups.forEach(function (g, gi) {
       var d = h('details', 'grp'); if (gi === 0) d.open = true;
-      d.appendChild(h('summary', '', E(g.title)));
+      d.appendChild(h('summary', '', E(g.title) + '<span class="gst" hidden></span>'));
       var body = h('div', 'body');
       g.fields.forEach(function (sp) { body.appendChild(field(sp, sp.obj && cfg[sp.obj] && typeof cfg[sp.obj] === 'object' ? cfg[sp.obj] : cfg, sp.key)); });
       d.appendChild(body); f.appendChild(d);
     });
+    updateProgress();
   }
 
   /* ======================= vista previa ======================= */
@@ -418,13 +516,16 @@
     if (!previewVisible()) return;
     tPrev = setTimeout(buildPreview, 1100);
   }
+  var editY = 0;
   function setTab(t) {
+    if (tab === 'edit' && t === 'prev') editY = window.scrollY || 0;
     tab = t;
     $('ed').classList.toggle('show-prev', t === 'prev');
     Array.prototype.forEach.call($('tabs').children, function (b) { b.classList.toggle('on', b.dataset.t === t); });
     if (t === 'prev') { if (dirty || !$('phone').querySelector('iframe')) buildPreview(); }
     else if (!desktop()) { $('phone').innerHTML = '<div class="ph">La vista previa aparece aquí</div>'; dirty = true; }
-    window.scrollTo(0, 0);
+    window.scrollTo(0, t === 'edit' ? editY : 0);
+    syncFab();
   }
   $('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) setTab(b.dataset.t); };
   addEventListener('resize', function () { if (desktop()) { $('ed').classList.remove('show-prev'); if (dirty) schedulePreview(); } });
@@ -454,7 +555,7 @@
 
   /* ======================= pasos ======================= */
   function showPick() {
-    tpl = null; editId = null;
+    tpl = null; editId = null; syncFab();
     $('stepEdit').classList.add('hidden'); $('bar').classList.add('hidden'); $('stepPick').classList.remove('hidden');
     var g = $('grid'); g.innerHTML = '';
     TPLS.forEach(function (t) {
@@ -474,7 +575,7 @@
     if (!tpl) return showPick();
     cfg = clone(tpl.defaults);
     if (config) Object.keys(config).forEach(function (k) { if (k in cfg) cfg[k] = config[k]; });
-    editId = existingId || null; dirty = true; tab = 'edit';
+    editId = existingId || null; dirty = true; tab = 'edit'; editY = 0;
     $('stepPick').classList.add('hidden'); $('stepEdit').classList.remove('hidden'); $('bar').classList.remove('hidden');
     $('ed').classList.remove('show-prev'); setTab('edit');
     $('edTitle').innerHTML = (editId ? 'Edita tu <em>página</em>' : tpl.emoji + ' ' + E(tpl.name));
@@ -488,13 +589,14 @@
     if (!editId) history.replaceState(null, '', 'crear.html?t=' + slug);
     window.scrollTo(0, 0);
     if (desktop()) buildPreview();
+    syncFab();
   }
 
   $('bBack').onclick = function () {
     if (editId) location.href = 'listo.html?id=' + editId; else showPick();
   };
 
-  $('bCreate').onclick = function () {
+  function doCreate() {
     var b = $('bCreate'), txt = b.textContent;
     b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Creando…';
     var req = editId
@@ -512,6 +614,11 @@
       LE.toast(e.message || 'No se pudo crear. Prueba de nuevo.', true);
       b.disabled = false; b.textContent = txt;
     });
+  }
+  $('bCreate').onclick = function () {
+    var st = progressState();
+    if (!editId && st.total && !st.done) return askSheet('Tu página aún tiene los textos de ejemplo', 'Cambia al menos el mensaje y los nombres para que sea tuya. ¿Quieres crearla así de todos modos?', [['Seguir editando', true], ['Crear así', false]], function (keep) { if (!keep) doCreate(); });
+    doCreate();
   };
 
   /* ======================= cupo de paginas gratis ======================= */
