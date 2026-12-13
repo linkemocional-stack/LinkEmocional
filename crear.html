@@ -463,11 +463,11 @@
       var b = det[i] && det[i].querySelector('.gst'); if (!b) return;
       var inf = groupInfo(g);
       if (!inf.content || editId) { b.hidden = true; return; }
-      b.hidden = false; b.className = 'gst' + (inf.done ? ' ok' : ''); b.textContent = inf.done ? '✓ Listo' : 'Ejemplo';
+      b.hidden = false; b.className = 'gst' + (inf.done ? ' ok' : ''); b.textContent = inf.done ? '✓ Editado' : 'Sin editar';
     });
     if (editId || !st.total) { box.classList.add('hidden'); return; }
     box.classList.remove('hidden');
-    box.innerHTML = '<p><span>' + (st.done === st.total ? '<b>Todo personalizado.</b> Revisa la vista previa y crea tu página.' : 'Secciones personalizadas: <b>' + st.done + ' de ' + st.total + '</b>') + '</span></p><i><s style="width:' + Math.round(st.done / st.total * 100) + '%"></s></i>';
+    box.innerHTML = '<p><span>' + (st.done === st.total ? '<b>Todo editado.</b> Revisa la vista previa y crea tu página.' : 'Has editado <b>' + st.done + ' de ' + st.total + '</b> secciones') + '</span></p><i><s style="width:' + Math.round(st.done / st.total * 100) + '%"></s></i>';
   }
   function syncFab() {
     var f = $('fabPrev'); if (!f) return;
@@ -617,7 +617,7 @@
   }
   $('bCreate').onclick = function () {
     var st = progressState();
-    if (!editId && st.total && !st.done) return askSheet('Tu página aún tiene los textos de ejemplo', 'Cambia al menos el mensaje y los nombres para que sea tuya. ¿Quieres crearla así de todos modos?', [['Seguir editando', true], ['Crear así', false]], function (keep) { if (!keep) doCreate(); });
+    if (!editId && st.total && !st.done) return askSheet('Todavía no editaste nada', 'Cambia al menos el mensaje y los nombres para que sea tuya. ¿Quieres crearla así de todos modos?', [['Seguir editando', true], ['Crear así', false]], function (keep) { if (!keep) doCreate(); });
     doCreate();
   };
 
