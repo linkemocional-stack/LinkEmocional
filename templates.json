@@ -938,6 +938,321 @@
    ]
   },
   {
+   "slug": "te-dibuje-el-cielo",
+   "name": "Te dibujé el cielo",
+   "emoji": "🌌",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un cielo lleno de estrellas que se unen con el dedo y dibujan figuras de su historia —una taza, un avión, una casita—. Cada figura cobra vida con un recuerdo y al final se escribe su nombre con estrellas.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "title": "Te dibujé el cielo",
+    "subtitle": "Une las estrellas. Cada figura es algo nuestro.",
+    "name": "Mi amor",
+    "button": "Mirar el cielo",
+    "startPhrase": "Desliza el dedo de estrella en estrella.",
+    "between": [
+     "Hay otra escondida ahí.",
+     "Mira bien, esta la conoces.",
+     "Se ve que te gusta dibujar.",
+     "Esta es mi favorita.",
+     "Una más antes del deseo."
+    ],
+    "wishPhrase": "Falta una estrella. Pídele un deseo.",
+    "memories": [
+     {
+      "shape": "taza",
+      "title": "El primer café",
+      "text": "Pedí lo mismo que tú solo para tener de qué hablar.",
+      "photo": ""
+     },
+     {
+      "shape": "nota",
+      "title": "Esa canción",
+      "text": "La escuché cuarenta veces ese día. Todas pensando en ti.",
+      "photo": ""
+     },
+     {
+      "shape": "avion",
+      "title": "El viaje que soñamos",
+      "text": "No importa el destino, quiero la ventana a tu lado.",
+      "photo": ""
+     },
+     {
+      "shape": "gato",
+      "title": "Tu lado tierno",
+      "text": "Cuando te pones así, se me olvida por qué estaba serio.",
+      "photo": ""
+     },
+     {
+      "shape": "casa",
+      "title": "Donde quiero llegar",
+      "text": "Una casa chiquita, con ruido, con comida y contigo.",
+      "photo": ""
+     },
+     {
+      "shape": "corazon",
+      "title": "Lo que siento",
+      "text": "No sé explicarlo bien, así que lo puse en el cielo.",
+      "photo": ""
+     }
+    ],
+    "finalPhrase": "Mi deseo ya se cumplió. Eres tú.",
+    "letterTitle": "Para mi persona",
+    "letter": "No puedo bajarte las estrellas, pero sí puedo enseñarte cómo las veo desde que estás.\nEn cada una encontré algo nuestro.\nY si mañana el cielo amanece nublado, no te preocupes: esto ya lo tengo guardado aquí.",
+    "sign": "Tu persona favorita",
+    "letterPhoto": "",
+    "line": "#ff6fa8",
+    "music": "",
+    "musicName": "",
+    "skyP": "noche"
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 24
+      }
+     ]
+    },
+    {
+     "title": "Frases del cielo",
+     "fields": [
+      {
+       "key": "startPhrase",
+       "label": "Primera constelación",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "between",
+       "label": "Entre una constelación y otra",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 60
+      },
+      {
+       "key": "wishPhrase",
+       "label": "Antes del deseo",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    },
+    {
+     "title": "Constelaciones",
+     "fields": [
+      {
+       "key": "memories",
+       "label": "Figuras que se dibujan",
+       "type": "cards",
+       "of": [
+        {
+         "key": "shape",
+         "label": "¿Qué figura se dibuja?",
+         "type": "select",
+         "options": [
+          {
+           "v": "corazon",
+           "l": "Corazón"
+          },
+          {
+           "v": "taza",
+           "l": "Taza de café"
+          },
+          {
+           "v": "avion",
+           "l": "Avión"
+          },
+          {
+           "v": "casa",
+           "l": "Casita"
+          },
+          {
+           "v": "nota",
+           "l": "Nota musical"
+          },
+          {
+           "v": "anillo",
+           "l": "Anillo"
+          },
+          {
+           "v": "flor",
+           "l": "Flor"
+          },
+          {
+           "v": "gato",
+           "l": "Gatito"
+          },
+          {
+           "v": "luna",
+           "l": "Luna"
+          },
+          {
+           "v": "regalo",
+           "l": "Regalo"
+          }
+         ]
+        },
+        {
+         "key": "title",
+         "label": "Momento o fecha",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "text",
+         "label": "Lo que quieres decirle",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        },
+        {
+         "key": "photo",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 10,
+       "min": 1,
+       "itemLabel": "Constelación",
+       "addLabel": "Agregar otra constelación",
+       "def_item": {
+        "shape": "corazon",
+        "title": "Otro momento",
+        "text": "Escribe aquí lo que recuerdas.",
+        "photo": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final y carta",
+     "fields": [
+      {
+       "key": "finalPhrase",
+       "label": "Frase del final",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "letterTitle",
+       "label": "Encabezado de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letterPhoto",
+       "label": "Foto de la carta (opcional)",
+       "type": "photo"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Colores",
+     "fields": [
+      {
+       "key": "skyP",
+       "label": "Color del cielo",
+       "type": "select",
+       "options": [
+        {
+         "v": "noche",
+         "l": "Noche azul"
+        },
+        {
+         "v": "violeta",
+         "l": "Violeta"
+        },
+        {
+         "v": "turquesa",
+         "l": "Turquesa"
+        },
+        {
+         "v": "atardecer",
+         "l": "Atardecer"
+        }
+       ]
+      },
+      {
+       "key": "line",
+       "label": "Color de los trazos",
+       "type": "select",
+       "options": [
+        {
+         "v": "#ff6fa8",
+         "l": "Rosa"
+        },
+        {
+         "v": "#5cc8ff",
+         "l": "Celeste"
+        },
+        {
+         "v": "#ffc24a",
+         "l": "Dorado"
+        },
+        {
+         "v": "#b47cff",
+         "l": "Lila"
+        },
+        {
+         "v": "#5fe8c0",
+         "l": "Menta"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "teleferico-hasta-ti",
    "name": "Teleférico hasta Ti",
    "emoji": "🎡",
@@ -1172,6 +1487,243 @@
        "key": "fireworks",
        "label": "Fuegos artificiales",
        "type": "switch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hecho-de-nosotros",
+   "name": "Hecho de nosotros",
+   "emoji": "✨",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Miles de puntitos de luz que flotan como polvo y, con tus dedos, se juntan para armar cada foto de su historia. Al final los dos ponen un dedo y se arma el recuerdo más grande.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "title": "Hecho de nosotros",
+    "subtitle": "Miles de pedacitos. Solo tus manos pueden juntarlos.",
+    "name": "Mi amor",
+    "from": "Yo",
+    "button": "Tocar para empezar",
+    "between": [
+     "Vuelve a ser polvo… vamos por otro.",
+     "Cada pedacito lo guardé.",
+     "Este me encanta.",
+     "Sigue, tus manos saben.",
+     "Falta poquito."
+    ],
+    "memories": [
+     {
+      "title": "Aquel atardecer",
+      "text": "No miraba el sol. Te miraba a ti mirando el sol.",
+      "photo": ""
+     },
+     {
+      "title": "Nuestra luna",
+      "text": "Desde esa noche, cada vez que la veo pienso en ti.",
+      "photo": ""
+     },
+     {
+      "title": "El día de lluvia",
+      "text": "Me mojé medio cuerpo para que tú no. Lo volvería a hacer.",
+      "photo": ""
+     },
+     {
+      "title": "Lo que me haces sentir",
+      "text": "Así, como si el piso quedara muy abajo.",
+      "photo": ""
+     },
+     {
+      "title": "Todas las flores",
+      "text": "No me alcanzaba para tantas, así que las hice de luz.",
+      "photo": ""
+     },
+     {
+      "title": "Nuestro baile",
+      "text": "Sin saber bailar. Sin querer que terminara.",
+      "photo": ""
+     }
+    ],
+    "duoPhrase": "Pongan un dedo cada uno",
+    "finalPhrase": "Hechos el uno del otro.",
+    "letterTitle": "Cada pedacito",
+    "letter": "Si me desarmaras en miles de puntos, en casi todos estarías tú.\nEn mi forma de reír, en las canciones que ahora escucho, en las ganas de llegar.\nNo sé en qué momento pasó. Solo sé que no quiero volver a armarme sin ti.",
+    "sign": "Tu persona favorita",
+    "letterPhoto": "",
+    "accent": "#ff4f86",
+    "music": "",
+    "musicName": ""
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "from",
+       "label": "De parte de",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 24
+      }
+     ]
+    },
+    {
+     "title": "Frases entre recuerdos",
+     "fields": [
+      {
+       "key": "between",
+       "label": "Frase entre un recuerdo y otro",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 60
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "memories",
+       "label": "Fotos que se arman con puntos",
+       "type": "cards",
+       "of": [
+        {
+         "key": "photo",
+         "label": "Foto (se ve mejor vertical y con la cara cerca)",
+         "type": "photo"
+        },
+        {
+         "key": "title",
+         "label": "Momento o fecha",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "text",
+         "label": "Lo que quieres decirle",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        }
+       ],
+       "max": 8,
+       "min": 1,
+       "itemLabel": "Recuerdo",
+       "addLabel": "Agregar otro recuerdo",
+       "def_item": {
+        "title": "Otro momento",
+        "text": "Escribe aquí lo que recuerdas.",
+        "photo": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final y carta",
+     "fields": [
+      {
+       "key": "duoPhrase",
+       "label": "Antes de poner los dedos",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "finalPhrase",
+       "label": "Frase del final",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "letterTitle",
+       "label": "Encabezado de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letterPhoto",
+       "label": "Foto de la carta (opcional)",
+       "type": "photo"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Colores",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color del regalo",
+       "type": "select",
+       "options": [
+        {
+         "v": "#ff4f86",
+         "l": "Rosa"
+        },
+        {
+         "v": "#ff3048",
+         "l": "Rojo"
+        },
+        {
+         "v": "#a46bff",
+         "l": "Lila"
+        },
+        {
+         "v": "#3fb8ff",
+         "l": "Celeste"
+        },
+        {
+         "v": "#ffab2e",
+         "l": "Dorado"
+        }
+       ]
       }
      ]
     }
@@ -1437,6 +1989,160 @@
          "l": "Lila"
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "la-feria-de-nosotros",
+   "name": "La feria de nosotros",
+   "emoji": "🎡",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Una feria nocturna en 3D con luces y guirnaldas: atrapan peluches en la máquina, revientan globos con razones, recorren la montaña rusa de sus recuerdos y suben a la rueda hasta lo más alto. Cierra con drones y fuegos artificiales.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "edit": false,
+    "titulo": "La feria de nosotros",
+    "nombre": "Mi amor",
+    "audio": "",
+    "mem": [
+     {
+      "n": "Cuando nos conocimos",
+      "t": "Ahí empezó la mejor parte.",
+      "img": ""
+     },
+     {
+      "n": "Nuestra primera salida",
+      "t": "No quería que terminara.",
+      "img": ""
+     },
+     {
+      "n": "Ese día que reímos",
+      "t": "Me dolía la panza de tanto reír.",
+      "img": ""
+     },
+     {
+      "n": "Un abrazo",
+      "t": "El lugar más seguro que conozco.",
+      "img": ""
+     },
+     {
+      "n": "Hoy",
+      "t": "Y sigo eligiéndote.",
+      "img": ""
+     }
+    ],
+    "razones": "Tu risa\nCómo me miras\nTu forma de cuidarme\nQue contigo soy yo\nTus abrazos\nTus mensajes\nTu paciencia\nQue eres tú",
+    "promesa": "Prometo seguir subiendo contigo, incluso cuando dé un poco de miedo.",
+    "carta": "Armé una feria entera porque contigo hasta los días normales se sienten como una.\nHay luces, vueltas, premios y algún susto.\nY al final del recorrido, siempre quiero salir de tu mano.",
+    "firma": "Tu persona favorita",
+    "audioName": ""
+   },
+   "groups": [
+    {
+     "title": "La feria",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Nombre de la feria",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 18
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "mem",
+       "label": "Premios y carteles de la montaña rusa",
+       "type": "cards",
+       "of": [
+        {
+         "key": "n",
+         "label": "Título",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "textarea",
+         "max": 120,
+         "rows": 2
+        },
+        {
+         "key": "img",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 8,
+       "min": 3,
+       "itemLabel": "Recuerdo",
+       "addLabel": "Agregar recuerdo",
+       "def_item": {
+        "n": "Nuevo recuerdo",
+        "t": "Escribe aquí tu frase",
+        "img": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Razones y promesa",
+     "fields": [
+      {
+       "key": "razones",
+       "label": "Razones (una por renglón, salen al reventar globos)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 6
+      },
+      {
+       "key": "promesa",
+       "label": "Promesa en lo alto de la rueda",
+       "type": "textarea",
+       "max": 200,
+       "rows": 3
+      }
+     ]
+    },
+    {
+     "title": "Carta",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 700,
+       "rows": 7
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "audioName"
       }
      ]
     }
@@ -1737,6 +2443,351 @@
        "key": "grain",
        "label": "Efecto de película antigua",
        "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Candado",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "la-pocion",
+   "name": "La Poción",
+   "emoji": "🧪",
+   "tag": "Sorpresa",
+   "dim": "2D",
+   "desc": "Un libro de pociones mágico: arrastras frascos a un caldero, lo revuelves, explota en chispas y al beberla se revela lo que siente por ti. Con gato, búho, mariposas de luz y fuegos artificiales.",
+   "price": 2.99,
+   "kind": "st",
+   "defaults": {
+    "editor": false,
+    "title": "Recetario secreto",
+    "sub": "Página 14: la única poción que nunca me falló. Ayúdame a prepararla.",
+    "button": "Abrir el libro",
+    "name": "Mi amor",
+    "ings": [
+     {
+      "n": "Tu risa",
+      "r": "¡Chispas de risa!",
+      "w": "ja ja",
+      "k": "estrella",
+      "c": "#ffd34d",
+      "t": "Se agrega primero porque arregla cualquier mal día.",
+      "i": ""
+     },
+     {
+      "n": "Paciencia",
+      "r": "Suerte la mía",
+      "w": "",
+      "k": "trebol",
+      "c": "#63d98a",
+      "t": "Tres cucharadas. Las que me tienes cuando me pongo terco.",
+      "i": ""
+     },
+     {
+      "n": "Primer beso",
+      "r": "Huele a rosas",
+      "w": "",
+      "k": "rosa",
+      "c": "#ff5d86",
+      "t": "Solo una gota. Más que eso y se me olvida hablar.",
+      "i": ""
+     },
+     {
+      "n": "Madrugadas",
+      "r": "Se hizo de noche",
+      "w": "",
+      "k": "luna",
+      "c": "#8b7bff",
+      "t": "Las conversaciones que terminaban con «ya duerme» y nadie dormía.",
+      "i": ""
+     },
+     {
+      "n": "Antojos",
+      "r": "Quedó dulcecito",
+      "w": "",
+      "k": "miel",
+      "c": "#ff9f43",
+      "t": "Comida compartida. Incluye las papas que me robas.",
+      "i": ""
+     },
+     {
+      "n": "Calma",
+      "r": "Qué ligerito",
+      "w": "",
+      "k": "pluma",
+      "c": "#5fd3f0",
+      "t": "La que siento cuando llegas.",
+      "i": ""
+     }
+    ],
+    "face": "",
+    "potion": "Poción de quererte",
+    "eTitle": "Ya hizo efecto",
+    "letter": "No tiene antídoto. Lo sé porque me la tomé hace tiempo y sigo igual: pensando en ti a cualquier hora.",
+    "effects": "Antojo de abrazos cada hora\nSonreír mirando el celular\nDerecho a una cita cuando quieras",
+    "sips": "Cosquillas en la panza\nLas mejillas calientes\nSonrisa que no se quita\nYa no hay vuelta atrás",
+    "fly": true,
+    "fire": true,
+    "owl": true,
+    "wa": "",
+    "waMsg": "Ya me tomé la poción 🧪💘",
+    "accent": "#ffb3f0",
+    "cat": true,
+    "shake": true,
+    "music": "",
+    "musicName": "",
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial"
+   },
+   "groups": [
+    {
+     "title": "El libro",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título del libro",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "sub",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 90
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "name",
+       "label": "Nombre de la persona",
+       "type": "text",
+       "max": 18
+      }
+     ]
+    },
+    {
+     "title": "Ingredientes",
+     "fields": [
+      {
+       "key": "ings",
+       "label": "Frascos con mensaje",
+       "type": "cards",
+       "of": [
+        {
+         "key": "n",
+         "label": "Nombre del frasco",
+         "type": "text",
+         "max": 20
+        },
+        {
+         "key": "k",
+         "label": "Dibujo y efecto",
+         "type": "select",
+         "options": [
+          {
+           "v": "estrella",
+           "l": "Estrella · chispas"
+          },
+          {
+           "v": "rosa",
+           "l": "Rosa · lluvia de pétalos"
+          },
+          {
+           "v": "luna",
+           "l": "Luna · se hace de noche"
+          },
+          {
+           "v": "trebol",
+           "l": "Trébol · tréboles"
+          },
+          {
+           "v": "miel",
+           "l": "Gota · miel"
+          },
+          {
+           "v": "pluma",
+           "l": "Pluma · plumas cayendo"
+          },
+          {
+           "v": "fuego",
+           "l": "Fuego · llamarada"
+          },
+          {
+           "v": "corazon",
+           "l": "Corazón · corazones"
+          }
+         ]
+        },
+        {
+         "key": "c",
+         "label": "Color del líquido",
+         "type": "color"
+        },
+        {
+         "key": "r",
+         "label": "Frase que salta al caer",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "w",
+         "label": "Palabritas que vuelan (opcional)",
+         "type": "text",
+         "max": 14
+        },
+        {
+         "key": "t",
+         "label": "Mensaje que revela",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        },
+        {
+         "key": "i",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 8,
+       "min": 2,
+       "itemLabel": "Ingrediente",
+       "addLabel": "Agregar ingrediente",
+       "def_item": {
+        "r": "",
+        "w": "",
+        "n": "Nuevo",
+        "k": "estrella",
+        "c": "#7ee0ff",
+        "t": "Escribe aquí.",
+        "i": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "face",
+       "label": "Foto que aparece en el humo",
+       "type": "photo"
+      },
+      {
+       "key": "potion",
+       "label": "Nombre de la poción",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "eTitle",
+       "label": "Título final",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 600,
+       "rows": 5
+      },
+      {
+       "key": "effects",
+       "label": "Efectos o vales (uno por renglón)",
+       "type": "textarea",
+       "max": 300,
+       "rows": 4
+      },
+      {
+       "key": "sips",
+       "label": "Lo que va sintiendo al beber (uno por renglón)",
+       "type": "textarea",
+       "max": 300,
+       "rows": 4
+      },
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp (código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Estilo",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color principal",
+       "type": "color"
+      },
+      {
+       "key": "cat",
+       "label": "Gato ayudante",
+       "type": "switch"
+      },
+      {
+       "key": "owl",
+       "label": "Búho sabio",
+       "type": "switch"
+      },
+      {
+       "key": "fly",
+       "label": "Mariposas de luz",
+       "type": "switch"
+      },
+      {
+       "key": "fire",
+       "label": "Fuegos artificiales al final",
+       "type": "switch"
+      },
+      {
+       "key": "shake",
+       "label": "Temblor de pantalla",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
       }
      ]
     },
@@ -2067,6 +3118,212 @@
          "l": "Lila"
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "el-libro-que-cobra-vida",
+   "name": "El libro que cobra vida",
+   "emoji": "📖",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un libro con tapa de cuero que se abre y levanta escenas pop-up en 3D: un café, un parque de diversiones, un campamento, su casa. Pasan las páginas con sus fotos y al final soplan las velas del pastel.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "edit": false,
+    "titulo": "Nuestro cuento",
+    "nombre": "Mi amor",
+    "tapa": "#7a1f3d",
+    "audio": "",
+    "pag": [
+     {
+      "esc": "0",
+      "n": "Donde empezó",
+      "t": "Había una vez un café, una mesa y tú.",
+      "img": ""
+     },
+     {
+      "esc": "1",
+      "n": "La primera cita",
+      "t": "La rueda giraba y yo solo miraba tu sonrisa.",
+      "img": ""
+     },
+     {
+      "esc": "2",
+      "n": "La aventura",
+      "t": "Nos perdimos, y fue lo mejor que nos pasó.",
+      "img": ""
+     },
+     {
+      "esc": "3",
+      "n": "Nuestro hogar",
+      "t": "Donde estés tú, ahí quiero volver.",
+      "img": ""
+     },
+     {
+      "esc": "4",
+      "n": "Pide un deseo",
+      "t": "Sopla las velas. El mío ya se cumplió.",
+      "img": ""
+     }
+    ],
+    "carta": "Si nuestra historia fuera un libro, no querría saber el final.\nQuiero seguir pasando páginas contigo, despacio, leyendo cada una dos veces.\nLas que faltan todavía están en blanco. ¿Las escribimos?",
+    "firma": "Tu persona favorita",
+    "audioName": ""
+   },
+   "groups": [
+    {
+     "title": "La tapa",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título de la tapa",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "tapa",
+       "label": "Color de la tapa",
+       "type": "select",
+       "options": [
+        {
+         "v": "#7a1f3d",
+         "l": "Vino"
+        },
+        {
+         "v": "#1f3a6e",
+         "l": "Azul noche"
+        },
+        {
+         "v": "#2a5a3e",
+         "l": "Verde bosque"
+        },
+        {
+         "v": "#5a2a7a",
+         "l": "Morado"
+        },
+        {
+         "v": "#3a2a22",
+         "l": "Café"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Las 5 páginas",
+     "fields": [
+      {
+       "key": "pag",
+       "label": "Páginas del libro (la 5.ª es el pastel)",
+       "type": "cards",
+       "of": [
+        {
+         "key": "esc",
+         "label": "Escena 3D",
+         "type": "select",
+         "options": [
+          {
+           "v": "0",
+           "l": "Café"
+          },
+          {
+           "v": "1",
+           "l": "Parque de diversiones"
+          },
+          {
+           "v": "2",
+           "l": "Campamento y montañas"
+          },
+          {
+           "v": "3",
+           "l": "Casa y hogar"
+          },
+          {
+           "v": "4",
+           "l": "Cumpleaños con pastel"
+          },
+          {
+           "v": "5",
+           "l": "Playa"
+          },
+          {
+           "v": "6",
+           "l": "Cine"
+          },
+          {
+           "v": "7",
+           "l": "Concierto / baile"
+          }
+         ]
+        },
+        {
+         "key": "n",
+         "label": "Título del capítulo",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "textarea",
+         "max": 80,
+         "rows": 2
+        },
+        {
+         "key": "img",
+         "label": "Foto del marco",
+         "type": "photo"
+        }
+       ],
+       "max": 5,
+       "min": 5,
+       "itemLabel": "Página",
+       "addLabel": "Agregar página",
+       "def_item": {
+        "esc": "0",
+        "n": "Nueva página",
+        "t": "Escribe aquí tu recuerdo.",
+        "img": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 700,
+       "rows": 7
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "audioName"
       }
      ]
     }
@@ -10823,6 +12080,172 @@
        "min": 1,
        "max": 9,
        "step": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nuestra-constelacion",
+   "name": "Nuestra Constelación",
+   "emoji": "🌠",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Dos estrellas que se buscan en un cielo enorme y, al unirlas con el dedo, forman un corazón de estrellas con su nombre. Tocan cada estrella para leer una frase y al final aparece la carta.",
+   "price": 1.99,
+   "kind": "st",
+   "defaults": {
+    "titulo": "Nuestra constelación",
+    "sub": "De entre millones de estrellas, te encontré.",
+    "boton": "Comenzar",
+    "f1": "Entre millones de estrellas…",
+    "f2": "…encontré la tuya.",
+    "f3": "Y juntas, brillan para siempre.",
+    "frases": "Por cómo me miras cuando crees que no me doy cuenta.\nPorque a tu lado el tiempo se vuelve suave.\nPor tus abrazos que arreglan cualquier día.\nPorque contigo hasta lo simple es especial.\nPor tu risa, mi sonido favorito.\nPor todo lo que aún nos falta vivir.\nPorque eres mi lugar favorito.",
+    "nombre": "Mi amor",
+    "para": "Mi amor",
+    "carta": "Dicen que cada persona tiene una estrella que la espera. La mía tardó en aparecer, pero cuando llegaste todo el cielo se acomodó.\nContigo aprendí que el universo es enorme, pero mi lugar favorito es a tu lado.\nGracias por ser mi constelación. Te quiero hoy, mañana y mientras existan las estrellas.",
+    "firma": "Tu persona favorita",
+    "pal": "violeta",
+    "fecha": "",
+    "musica": "",
+    "fotos": [],
+    "edit": false,
+    "musicaName": ""
+   },
+   "groups": [
+    {
+     "title": "Inicio",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "sub",
+       "label": "Subtítulo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "boton",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "nombre",
+       "label": "Nombre dentro del corazón de estrellas",
+       "type": "text",
+       "max": 22
+      }
+     ]
+    },
+    {
+     "title": "Frases",
+     "fields": [
+      {
+       "key": "f1",
+       "label": "Frase 1",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "f2",
+       "label": "Frase 2",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "f3",
+       "label": "Frase 3 (cuando se unen)",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "frases",
+       "label": "Frases de las estrellas (una por renglón)",
+       "type": "textarea",
+       "max": 700,
+       "rows": 6
+      }
+     ]
+    },
+    {
+     "title": "La carta",
+     "fields": [
+      {
+       "key": "para",
+       "label": "Para…",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "carta",
+       "label": "Carta (cada renglón es un párrafo)",
+       "type": "textarea",
+       "max": 700,
+       "rows": 7
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "fotos",
+       "label": "Fotos de la carta (hasta 3)",
+       "type": "photos",
+       "max": 3,
+       "addLabel": "Subir fotos"
+      }
+     ]
+    },
+    {
+     "title": "Fecha especial",
+     "fields": [
+      {
+       "key": "fecha",
+       "label": "Cuenta los días juntos desde…",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "title": "Colores",
+     "fields": [
+      {
+       "key": "pal",
+       "label": "Colores del universo",
+       "type": "select",
+       "options": [
+        {
+         "v": "violeta",
+         "l": "Violeta"
+        },
+        {
+         "v": "azul",
+         "l": "Azul"
+        },
+        {
+         "v": "rosa",
+         "l": "Rosa"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicaName"
       }
      ]
     }
