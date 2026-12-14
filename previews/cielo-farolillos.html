@@ -874,7 +874,7 @@ function scanStar(stopId,n,after){ /* busca estrellas tocando puntos hasta que s
   var iv=setInterval(function(){ var o=q('#noteOverlay'); if(o&&o.classList.contains('show')){ if(!o._w){o._w=1; found++; setTimeout(function(){var c=q('#noteClose'); if(c)c.click(); o._w=0; if(found>=n){clearInterval(iv); if(after)after();}},2300);} return;}
     if(o&&o._w) return; var p=pts[k++%pts.length],x=p[0]*innerWidth,y=p[1]*innerHeight; mouse('mousedown',x,y); mouse('mouseup',x,y); },110);
 }
-at(1200,function(){clk('#lanternField > *',2)}); at(3800,function(){clk('#noteClose')}); at(5200,function(){clk('#lanternField > *',5)}); at(7800,function(){clk('#noteClose')}); again(10000);
+at(1200,function(){clk('#lanternField > *',2)}); at(3800,function(){clk('#noteClose')}); at(5200,function(){clk('#lanternField > *',5)}); at(7800,function(){clk('#noteClose')}); again(30000);
 }
 if(document.readyState==="complete") setTimeout(run,60); else addEventListener("load",function(){setTimeout(run,60)});
 })();

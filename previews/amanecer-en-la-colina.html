@@ -240,7 +240,7 @@ function boot(){
  setInterval(function(){
   if(S==3&&!done){var f=FL.filter(function(q){return !q.tb})[0];if(f&&Date.now()-bl>1300){bl=Date.now();pe('pointerdown',f.dx,f.dy);pe('pointerup',f.dx,f.dy)}}
   if(S==3&&nb>=3&&!done){done=1;setTimeout(function(){document.getElementById('bm').click()},800)}
-  if(S==4&&t4>24){location.reload()}
+  if(S==4&&t4>40){location.reload()}
  },250);
 }
 if(document.readyState==='complete')setTimeout(boot,300);else addEventListener('load',function(){setTimeout(boot,300)});

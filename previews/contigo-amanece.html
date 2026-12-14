@@ -237,7 +237,7 @@ function boot(){
   if(ch==2){held=0;pe('pointerup',0,0);hearts.forEach(function(h){if(h.y>H*.15){pe('pointerdown',h.x,h.y);pe('pointerup',h.x,h.y)}})}
   if(ch==3&&now-tp>650&&got<8){tp=now;pe('pointerdown',W*.5,H*.5);pe('pointerup',W*.5,H*.5)}
   if(ch==4&&!busy){next(1)}
-  if(ch==5&&ct>11)location.reload();
+  if(ch==5&&ct>25)location.reload();
  },250);
 }
 if(document.readyState==='complete')setTimeout(boot,300);else addEventListener('load',function(){setTimeout(boot,300)});

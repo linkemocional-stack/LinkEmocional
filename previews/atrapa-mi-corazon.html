@@ -409,7 +409,7 @@ function boot(){
  setTimeout(function(){var g=document.getElementById('go');if(g)g.click()},1800);
  setInterval(function(){
   var p=document.getElementById('mPrize');if(p&&p.classList.contains('on')){var o=document.getElementById('pzOk');if(o)o.click()}
-  if(plays>=3&&!busy&&M.claw.st==='idle'){plays=-99;M.jump('heart');setTimeout(function(){M.jump('bed')},6500);setTimeout(function(){location.reload()},14000);return}
+  if(plays>=3&&!busy&&M.claw.st==='idle'){plays=-99;M.jump('heart');setTimeout(function(){M.jump('bed')},6500);setTimeout(function(){location.reload()},30000);return}
   if(plays>=0)play()},600);
 }
 if(document.readyState==='complete')boot();else addEventListener('load',boot);
