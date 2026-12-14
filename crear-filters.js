@@ -2,8 +2,8 @@
 (function () {
   var grid = document.getElementById('grid'); if (!grid) return;
   var st = { occ: '', dim: '', q: '' }, bar = null, built = false;
-  var PAGE = 12, page = 1, sig = '', cols = 2, pager = null;
-  try { if (localStorage.getItem('le_cols') === '1') cols = 1; } catch (e) {}
+  var PAGE = 12, page = 1, sig = '', cols = 1, pager = null;
+  try { if (localStorage.getItem('le_cols2') === '2') cols = 2; } catch (e) {}
   var ICO2 = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>';
   var ICO1 = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.6"/><rect x="4" y="13" width="16" height="7" rx="1.6"/></svg>';
   function colsTxt() { return cols === 1 ? 'Ver de a dos columnas' : 'Ver de a una columna'; }
@@ -59,7 +59,7 @@
     var empty = document.createElement('div'); empty.id = 'crEmpty'; empty.hidden = true; empty.className = 'cat-empty';
     empty.innerHTML = '<b>No encontramos diseños con esos filtros</b><span>Prueba con otra ocasión o quita la búsqueda.</span>'; grid.parentNode.insertBefore(empty, grid.nextSibling);
     bar.addEventListener('click', function (e) {
-      if (e.target.closest('#crCols')) { e.preventDefault(); cols = cols === 1 ? 2 : 1; try { localStorage.setItem('le_cols', String(cols)); } catch (er) {} applyCols(); return; }
+      if (e.target.closest('#crCols')) { e.preventDefault(); cols = cols === 1 ? 2 : 1; try { localStorage.setItem('le_cols2', String(cols)); } catch (er) {} applyCols(); return; }
       var d = e.target.closest('[data-dim]');
       if (d) { st.dim = d.getAttribute('data-dim'); [].forEach.call(bar.querySelectorAll('.cf-seg button'), function (x) { x.classList.toggle('on', x === d); }); apply(); return; }
       var btn = e.target.closest('.cf-dd-btn');

@@ -1,371 +1,6 @@
 {
  "templates": [
   {
-   "slug": "rosa-imperial",
-   "name": "Rosa Eterna IMPERIAL",
-   "emoji": "👑",
-   "tag": "Amor",
-   "dim": "3D",
-   "desc": "La versión de cine: una rosa 3D bajo una cúpula de cristal con auroras, reflejo en el suelo de luz, luciérnagas doradas e intro de película.",
-   "price": 4.99,
-   "kind": "le",
-   "defaults": {
-    "titulo": "Eterna como tú 🌹",
-    "tapTexto": "Toca para florecer",
-    "mensaje": "Hay flores que duran una estación, y hay personas que florecen para siempre en la memoria de quien las ama. Tú eres de las segundas.\n\nGracias por cada pétalo de este camino: los días fáciles, los difíciles y todos los que aún nos faltan por vivir.\n\nSi pudiera regalarte algo eterno, sería esta rosa. Pero como no existe flor que dure tanto como lo que siento por ti, te la regalo hecha de luz. 🌹\n\nTe quiero. Hoy, mañana y siempre.",
-    "frases": [
-     "Eres mi rosa favorita 🌹",
-     "Contigo todo florece",
-     "Mi jardín eres tú",
-     "Cada día te quiero más",
-     "Mi flor eterna",
-     "Tu amor me hace florecer",
-     "Contigo es primavera siempre",
-     "Eres mi rincón de paz",
-     "Para siempre contigo",
-     "Te elijo hoy y siempre",
-     "Mi corazón late por ti ❤️",
-     "Eres mi mejor regalo",
-     "Nunca dejes de florecer",
-     "Mi historia favorita eres tú",
-     "Gracias por quedarte",
-     "Amor del que es de verdad",
-     "Mi lugar seguro",
-     "Contigo, siempre",
-     "Eterna como lo que siento",
-     "Te quiero, hoy y siempre 🌹"
-    ],
-    "fotos": [],
-    "musica": "",
-    "color": "#ff3b6b",
-    "figuraA": "rosa",
-    "figuraB": "corazon",
-    "aleteo": 1.6,
-    "aleteoAmp": 0.42,
-    "fugaces": true,
-    "font": "dancing",
-    "shape": "heart",
-    "burst": true,
-    "trail": true,
-    "burstCount": 80,
-    "petalos": true,
-    "contador": {
-     "on": false,
-     "modo": "juntos",
-     "fecha": "",
-     "et": ""
-    }
-   },
-   "groups": [
-    {
-     "title": "Textos",
-     "fields": [
-      {
-       "key": "titulo",
-       "label": "Título",
-       "type": "text",
-       "max": 80
-      },
-      {
-       "key": "tapTexto",
-       "label": "Texto de la pantalla de inicio",
-       "type": "text",
-       "max": 80
-      },
-      {
-       "key": "mensaje",
-       "label": "Mensaje",
-       "type": "textarea",
-       "max": 1500,
-       "rows": 6
-      }
-     ]
-    },
-    {
-     "title": "Frases",
-     "fields": [
-      {
-       "key": "frases",
-       "label": "Frases",
-       "type": "list",
-       "max": 20,
-       "itemMax": 70,
-       "addLabel": "Agregar frase"
-      }
-     ]
-    },
-    {
-     "title": "Fotos",
-     "fields": [
-      {
-       "key": "fotos",
-       "label": "Fotos",
-       "type": "photos",
-       "max": 10,
-       "addLabel": "Subir fotos"
-      }
-     ]
-    },
-    {
-     "title": "Contador de tiempo",
-     "fields": [
-      {
-       "key": "on",
-       "label": "Mostrar contador en la página",
-       "type": "switch",
-       "obj": "contador"
-      },
-      {
-       "key": "modo",
-       "label": "Tipo de contador",
-       "type": "select",
-       "obj": "contador",
-       "options": [
-        {
-         "v": "juntos",
-         "l": "Tiempo que llevamos juntos"
-        },
-        {
-         "v": "faltan",
-         "l": "Cuenta regresiva hacia la fecha"
-        }
-       ]
-      },
-      {
-       "key": "fecha",
-       "label": "Fecha (desde que son novios, o la fecha especial)",
-       "type": "date",
-       "obj": "contador"
-      },
-      {
-       "key": "et",
-       "label": "Texto sobre el contador (opcional, ej: Juntos desde hace)",
-       "type": "text",
-       "max": 40,
-       "obj": "contador"
-      }
-     ]
-    },
-    {
-     "title": "Música",
-     "fields": [
-      {
-       "key": "musica",
-       "label": "Música de fondo",
-       "type": "audio"
-      }
-     ]
-    },
-    {
-     "title": "Colores y estilo",
-     "fields": [
-      {
-       "key": "color",
-       "label": "Color principal",
-       "type": "color"
-      },
-      {
-       "key": "figuraA",
-       "label": "Primera figura",
-       "type": "select",
-       "options": [
-        {
-         "v": "rosa",
-         "l": "Rosa"
-        },
-        {
-         "v": "corazon",
-         "l": "Corazón"
-        },
-        {
-         "v": "anillo",
-         "l": "Anillo"
-        },
-        {
-         "v": "saturno",
-         "l": "Saturno"
-        },
-        {
-         "v": "texto",
-         "l": "Texto 3D"
-        },
-        {
-         "v": "foto",
-         "l": "Tu foto"
-        },
-        {
-         "v": "infinito",
-         "l": "Infinito"
-        },
-        {
-         "v": "flor",
-         "l": "Flor"
-        },
-        {
-         "v": "estrella",
-         "l": "Estrella"
-        },
-        {
-         "v": "luna",
-         "l": "Luna"
-        }
-       ]
-      },
-      {
-       "key": "figuraB",
-       "label": "Segunda figura",
-       "type": "select",
-       "options": [
-        {
-         "v": "rosa",
-         "l": "Rosa"
-        },
-        {
-         "v": "corazon",
-         "l": "Corazón"
-        },
-        {
-         "v": "anillo",
-         "l": "Anillo"
-        },
-        {
-         "v": "saturno",
-         "l": "Saturno"
-        },
-        {
-         "v": "texto",
-         "l": "Texto 3D"
-        },
-        {
-         "v": "foto",
-         "l": "Tu foto"
-        },
-        {
-         "v": "infinito",
-         "l": "Infinito"
-        },
-        {
-         "v": "flor",
-         "l": "Flor"
-        },
-        {
-         "v": "estrella",
-         "l": "Estrella"
-        },
-        {
-         "v": "luna",
-         "l": "Luna"
-        }
-       ]
-      },
-      {
-       "key": "font",
-       "label": "Tipografía",
-       "type": "select",
-       "options": [
-        {
-         "v": "indie",
-         "l": "Manuscrita"
-        },
-        {
-         "v": "playfair",
-         "l": "Elegante"
-        },
-        {
-         "v": "dancing",
-         "l": "Romántica"
-        },
-        {
-         "v": "pacifico",
-         "l": "Divertida"
-        },
-        {
-         "v": "quicksand",
-         "l": "Redonda"
-        },
-        {
-         "v": "montserrat",
-         "l": "Bold"
-        }
-       ]
-      },
-      {
-       "key": "shape",
-       "label": "Forma de la ráfaga al tocar",
-       "type": "select",
-       "options": [
-        {
-         "v": "heart",
-         "l": "Corazón"
-        },
-        {
-         "v": "star",
-         "l": "Estrella"
-        },
-        {
-         "v": "flower",
-         "l": "Flor"
-        },
-        {
-         "v": "burst",
-         "l": "Explosión"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Efectos",
-     "fields": [
-      {
-       "key": "aleteo",
-       "label": "Velocidad del aleteo",
-       "type": "range",
-       "min": 0.5,
-       "max": 3,
-       "step": 0.1
-      },
-      {
-       "key": "aleteoAmp",
-       "label": "Amplitud del aleteo",
-       "type": "range",
-       "min": 0.1,
-       "max": 0.8,
-       "step": 0.01
-      },
-      {
-       "key": "fugaces",
-       "label": "Estrellas fugaces",
-       "type": "switch"
-      },
-      {
-       "key": "burst",
-       "label": "Ráfaga al tocar",
-       "type": "switch"
-      },
-      {
-       "key": "trail",
-       "label": "Rastro al tocar",
-       "type": "switch"
-      },
-      {
-       "key": "burstCount",
-       "label": "Partículas de la ráfaga",
-       "type": "range",
-       "min": 20,
-       "max": 150,
-       "step": 5
-      },
-      {
-       "key": "petalos",
-       "label": "Pétalos flotando",
-       "type": "switch"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "nuestro-mundo",
    "name": "Nuestro Mundo",
    "emoji": "🌍",
@@ -938,6 +573,611 @@
    ]
   },
   {
+   "slug": "rosa-imperial",
+   "name": "Rosa Eterna IMPERIAL",
+   "emoji": "👑",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "La versión de cine: una rosa 3D bajo una cúpula de cristal con auroras, reflejo en el suelo de luz, luciérnagas doradas e intro de película.",
+   "price": 4.99,
+   "kind": "le",
+   "defaults": {
+    "titulo": "Eterna como tú 🌹",
+    "tapTexto": "Toca para florecer",
+    "mensaje": "Hay flores que duran una estación, y hay personas que florecen para siempre en la memoria de quien las ama. Tú eres de las segundas.\n\nGracias por cada pétalo de este camino: los días fáciles, los difíciles y todos los que aún nos faltan por vivir.\n\nSi pudiera regalarte algo eterno, sería esta rosa. Pero como no existe flor que dure tanto como lo que siento por ti, te la regalo hecha de luz. 🌹\n\nTe quiero. Hoy, mañana y siempre.",
+    "frases": [
+     "Eres mi rosa favorita 🌹",
+     "Contigo todo florece",
+     "Mi jardín eres tú",
+     "Cada día te quiero más",
+     "Mi flor eterna",
+     "Tu amor me hace florecer",
+     "Contigo es primavera siempre",
+     "Eres mi rincón de paz",
+     "Para siempre contigo",
+     "Te elijo hoy y siempre",
+     "Mi corazón late por ti ❤️",
+     "Eres mi mejor regalo",
+     "Nunca dejes de florecer",
+     "Mi historia favorita eres tú",
+     "Gracias por quedarte",
+     "Amor del que es de verdad",
+     "Mi lugar seguro",
+     "Contigo, siempre",
+     "Eterna como lo que siento",
+     "Te quiero, hoy y siempre 🌹"
+    ],
+    "fotos": [],
+    "musica": "",
+    "color": "#ff3b6b",
+    "figuraA": "rosa",
+    "figuraB": "corazon",
+    "aleteo": 1.6,
+    "aleteoAmp": 0.42,
+    "fugaces": true,
+    "font": "dancing",
+    "shape": "heart",
+    "burst": true,
+    "trail": true,
+    "burstCount": 80,
+    "petalos": true,
+    "contador": {
+     "on": false,
+     "modo": "juntos",
+     "fecha": "",
+     "et": ""
+    }
+   },
+   "groups": [
+    {
+     "title": "Textos",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 80
+      },
+      {
+       "key": "tapTexto",
+       "label": "Texto de la pantalla de inicio",
+       "type": "text",
+       "max": 80
+      },
+      {
+       "key": "mensaje",
+       "label": "Mensaje",
+       "type": "textarea",
+       "max": 1500,
+       "rows": 6
+      }
+     ]
+    },
+    {
+     "title": "Frases",
+     "fields": [
+      {
+       "key": "frases",
+       "label": "Frases",
+       "type": "list",
+       "max": 20,
+       "itemMax": 70,
+       "addLabel": "Agregar frase"
+      }
+     ]
+    },
+    {
+     "title": "Fotos",
+     "fields": [
+      {
+       "key": "fotos",
+       "label": "Fotos",
+       "type": "photos",
+       "max": 10,
+       "addLabel": "Subir fotos"
+      }
+     ]
+    },
+    {
+     "title": "Contador de tiempo",
+     "fields": [
+      {
+       "key": "on",
+       "label": "Mostrar contador en la página",
+       "type": "switch",
+       "obj": "contador"
+      },
+      {
+       "key": "modo",
+       "label": "Tipo de contador",
+       "type": "select",
+       "obj": "contador",
+       "options": [
+        {
+         "v": "juntos",
+         "l": "Tiempo que llevamos juntos"
+        },
+        {
+         "v": "faltan",
+         "l": "Cuenta regresiva hacia la fecha"
+        }
+       ]
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha (desde que son novios, o la fecha especial)",
+       "type": "date",
+       "obj": "contador"
+      },
+      {
+       "key": "et",
+       "label": "Texto sobre el contador (opcional, ej: Juntos desde hace)",
+       "type": "text",
+       "max": 40,
+       "obj": "contador"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "color",
+       "label": "Color principal",
+       "type": "color"
+      },
+      {
+       "key": "figuraA",
+       "label": "Primera figura",
+       "type": "select",
+       "options": [
+        {
+         "v": "rosa",
+         "l": "Rosa"
+        },
+        {
+         "v": "corazon",
+         "l": "Corazón"
+        },
+        {
+         "v": "anillo",
+         "l": "Anillo"
+        },
+        {
+         "v": "saturno",
+         "l": "Saturno"
+        },
+        {
+         "v": "texto",
+         "l": "Texto 3D"
+        },
+        {
+         "v": "foto",
+         "l": "Tu foto"
+        },
+        {
+         "v": "infinito",
+         "l": "Infinito"
+        },
+        {
+         "v": "flor",
+         "l": "Flor"
+        },
+        {
+         "v": "estrella",
+         "l": "Estrella"
+        },
+        {
+         "v": "luna",
+         "l": "Luna"
+        }
+       ]
+      },
+      {
+       "key": "figuraB",
+       "label": "Segunda figura",
+       "type": "select",
+       "options": [
+        {
+         "v": "rosa",
+         "l": "Rosa"
+        },
+        {
+         "v": "corazon",
+         "l": "Corazón"
+        },
+        {
+         "v": "anillo",
+         "l": "Anillo"
+        },
+        {
+         "v": "saturno",
+         "l": "Saturno"
+        },
+        {
+         "v": "texto",
+         "l": "Texto 3D"
+        },
+        {
+         "v": "foto",
+         "l": "Tu foto"
+        },
+        {
+         "v": "infinito",
+         "l": "Infinito"
+        },
+        {
+         "v": "flor",
+         "l": "Flor"
+        },
+        {
+         "v": "estrella",
+         "l": "Estrella"
+        },
+        {
+         "v": "luna",
+         "l": "Luna"
+        }
+       ]
+      },
+      {
+       "key": "font",
+       "label": "Tipografía",
+       "type": "select",
+       "options": [
+        {
+         "v": "indie",
+         "l": "Manuscrita"
+        },
+        {
+         "v": "playfair",
+         "l": "Elegante"
+        },
+        {
+         "v": "dancing",
+         "l": "Romántica"
+        },
+        {
+         "v": "pacifico",
+         "l": "Divertida"
+        },
+        {
+         "v": "quicksand",
+         "l": "Redonda"
+        },
+        {
+         "v": "montserrat",
+         "l": "Bold"
+        }
+       ]
+      },
+      {
+       "key": "shape",
+       "label": "Forma de la ráfaga al tocar",
+       "type": "select",
+       "options": [
+        {
+         "v": "heart",
+         "l": "Corazón"
+        },
+        {
+         "v": "star",
+         "l": "Estrella"
+        },
+        {
+         "v": "flower",
+         "l": "Flor"
+        },
+        {
+         "v": "burst",
+         "l": "Explosión"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Efectos",
+     "fields": [
+      {
+       "key": "aleteo",
+       "label": "Velocidad del aleteo",
+       "type": "range",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.1
+      },
+      {
+       "key": "aleteoAmp",
+       "label": "Amplitud del aleteo",
+       "type": "range",
+       "min": 0.1,
+       "max": 0.8,
+       "step": 0.01
+      },
+      {
+       "key": "fugaces",
+       "label": "Estrellas fugaces",
+       "type": "switch"
+      },
+      {
+       "key": "burst",
+       "label": "Ráfaga al tocar",
+       "type": "switch"
+      },
+      {
+       "key": "trail",
+       "label": "Rastro al tocar",
+       "type": "switch"
+      },
+      {
+       "key": "burstCount",
+       "label": "Partículas de la ráfaga",
+       "type": "range",
+       "min": 20,
+       "max": 150,
+       "step": 5
+      },
+      {
+       "key": "petalos",
+       "label": "Pétalos flotando",
+       "type": "switch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "teleferico-hasta-ti",
+   "name": "Teleférico hasta Ti",
+   "emoji": "🎡",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un viaje en teleférico sobre una ciudad de montaña que se enciende al caer la noche: cada estación guarda un recuerdo, las luces escriben su nombre y al final llega una carta.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "title": "Un viaje hasta ti",
+    "subtitle": "Un boleto de ida, sin regreso.",
+    "name": "Mi amor",
+    "from": "El día que te vi",
+    "to": "Toda la vida",
+    "price": "Un beso",
+    "button": "Abordar",
+    "startPhrase": "Sube. Quiero mostrarte algo.",
+    "ridePhrases": [
+     "Abajo, miles de historias. Yo solo miro la nuestra.",
+     "Cada estación guarda algo de nosotros.",
+     "Mira cómo se enciende todo.",
+     "Contigo no me da miedo la altura.",
+     "Ya casi llegamos."
+    ],
+    "memories": [
+     {
+      "title": "El día que te conocí",
+      "text": "No sabía que ibas a cambiarme los planes. Qué bueno que lo hiciste.",
+      "photo": ""
+     },
+     {
+      "title": "Nuestra primera salida",
+      "text": "Fingí estar tranquilo. No lo estaba ni un poco.",
+      "photo": ""
+     },
+     {
+      "title": "Hoy",
+      "text": "Te volvería a elegir, con los ojos cerrados.",
+      "photo": ""
+     }
+    ],
+    "billboard": "TE QUIERO",
+    "topPhrase": "Desde aquí arriba se ve todo.",
+    "namePhrase": "Y toda la ciudad dice tu nombre.",
+    "letterTitle": "Para ti, mi amor",
+    "letter": "Pensé en regalarte algo que se pudiera envolver, pero nada alcanzaba. Así que te traje hasta aquí arriba.\nDesde esta altura los problemas se ven chiquitos y las luces parecen promesas. La mía es sencilla: en las subidas y en las bajadas, me quedo en tu misma cabina.\nGracias por viajar conmigo.",
+    "sign": "Tu persona favorita",
+    "letterPhoto": "",
+    "cabin": "#c8202f",
+    "lights": "#ff4d7d",
+    "fireworks": true,
+    "music": "",
+    "musicName": ""
+   },
+   "groups": [
+    {
+     "title": "El boleto",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "from",
+       "label": "Desde (origen del viaje)",
+       "type": "text",
+       "max": 28
+      },
+      {
+       "key": "to",
+       "label": "Hasta (destino)",
+       "type": "text",
+       "max": 28
+      },
+      {
+       "key": "price",
+       "label": "Precio del boleto",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "button",
+       "label": "Texto del talón",
+       "type": "text",
+       "max": 14
+      }
+     ]
+    },
+    {
+     "title": "El viaje",
+     "fields": [
+      {
+       "key": "startPhrase",
+       "label": "Frase al salir",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "billboard",
+       "label": "Letrero de neón en la ciudad (vacío para quitarlo)",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "ridePhrases",
+       "label": "Frases del camino",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 60
+      }
+     ]
+    },
+    {
+     "title": "Recuerdos",
+     "fields": [
+      {
+       "key": "memories",
+       "label": "Estaciones",
+       "type": "cards",
+       "of": [
+        {
+         "key": "title",
+         "label": "Momento o fecha",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "text",
+         "label": "Lo que quieres decirle",
+         "type": "textarea",
+         "max": 120,
+         "rows": 2
+        },
+        {
+         "key": "photo",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 6,
+       "min": 1,
+       "itemLabel": "Estación",
+       "addLabel": "Agregar estación"
+      }
+     ]
+    },
+    {
+     "title": "Final y carta",
+     "fields": [
+      {
+       "key": "topPhrase",
+       "label": "Frase al llegar a la cima",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "namePhrase",
+       "label": "Frase sobre las luces",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "letterTitle",
+       "label": "Encabezado de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letterPhoto",
+       "label": "Foto de la carta (opcional)",
+       "type": "photo"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "cabin",
+       "label": "Color de la cabina",
+       "type": "color"
+      },
+      {
+       "key": "lights",
+       "label": "Color de las luces del nombre",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Efectos",
+     "fields": [
+      {
+       "key": "fireworks",
+       "label": "Fuegos artificiales",
+       "type": "switch"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "todo-me-lleva-a-ti",
    "name": "Todo me lleva a ti",
    "emoji": "🎡",
@@ -1197,6 +1437,328 @@
          "l": "Lila"
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "el-estreno",
+   "name": "El Estreno",
+   "emoji": "🎬",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Su historia convertida en película: una entrada de cine que se corta, una sala con cortinas, escenas con sus fotos, créditos finales, escena poscréditos y un póster para guardar.",
+   "price": 2.99,
+   "kind": "st",
+   "defaults": {
+    "editor": false,
+    "title": "Nosotros",
+    "tagline": "Basada en una historia que todavía no termina.",
+    "me": "Yo",
+    "you": "Mi amor",
+    "date": "2025-02-14",
+    "seat": "Fila A · a mi lado",
+    "scenes": [
+     {
+      "h": "El primer encuentro",
+      "d": "Donde empezó todo",
+      "t": "Nadie me avisó que ese día iba a ser importante.",
+      "i": "",
+      "f": "",
+      "art": 0
+     },
+     {
+      "h": "La primera cita",
+      "d": "Un café y muchos nervios",
+      "t": "Fingí estar tranquilo. Actuación digna de premio.",
+      "i": "",
+      "f": "",
+      "art": 1
+     },
+     {
+      "h": "El giro de la trama",
+      "d": "Cuando me di cuenta",
+      "t": "De pronto, todos mis planes te incluían.",
+      "i": "",
+      "f": "",
+      "art": 2
+     },
+     {
+      "h": "Hoy",
+      "d": "Continuará",
+      "t": "Y si me preguntan cuál es mi parte favorita, es la que viene contigo.",
+      "i": "",
+      "f": "",
+      "art": 3
+     }
+    ],
+    "credits": "Protagonistas: Tú y yo\nDirección: El destino\nGuion: Improvisado\nEfectos especiales: Tu sonrisa\nEscenas de riesgo: Mi primer te quiero\nCatering: La comida que me quitas del plato\nNinguna escena fue: Fingida",
+    "postOn": true,
+    "postTitle": "Escena poscréditos",
+    "postText": "¿Vienes conmigo a la segunda parte?",
+    "yes": "Claro que sí",
+    "no": "Lo pensaré",
+    "review": "“La mejor historia en la que me ha tocado actuar.”",
+    "wa": "",
+    "waMsg": "Ya vi nuestra película 🎬 Sí a la segunda parte",
+    "accent": "#ffc766",
+    "posterPos": 50,
+    "intro": true,
+    "studio": "Estudios del Corazón",
+    "secs": 7,
+    "grain": true,
+    "music": "",
+    "musicName": "",
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial"
+   },
+   "groups": [
+    {
+     "title": "Inicio",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Nombre de la película",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "tagline",
+       "label": "Frase del cartel",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "me",
+       "label": "Protagonista 1 (tú)",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "you",
+       "label": "Protagonista 2 (tu pareja)",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "date",
+       "label": "Fecha especial (sale en la entrada)",
+       "type": "date"
+      },
+      {
+       "key": "seat",
+       "label": "Asiento",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Escenas",
+     "fields": [
+      {
+       "key": "scenes",
+       "label": "Escenas de la película",
+       "type": "cards",
+       "of": [
+        {
+         "key": "i",
+         "label": "Foto",
+         "type": "photo"
+        },
+        {
+         "key": "h",
+         "label": "Título de la escena",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "d",
+         "label": "Fecha o lugar",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "t",
+         "label": "Subtítulo",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        },
+        {
+         "key": "f",
+         "label": "Filtro",
+         "type": "select",
+         "options": [
+          {
+           "v": "",
+           "l": "Natural"
+          },
+          {
+           "v": "sepia",
+           "l": "Recuerdo (sepia)"
+          },
+          {
+           "v": "bn",
+           "l": "Blanco y negro"
+          },
+          {
+           "v": "rosa",
+           "l": "Romántico"
+          },
+          {
+           "v": "noche",
+           "l": "Nocturno"
+          }
+         ]
+        }
+       ],
+       "max": 12,
+       "min": 1,
+       "itemLabel": "Escena",
+       "addLabel": "Agregar otra escena",
+       "def_item": {
+        "h": "Nueva escena",
+        "d": "",
+        "t": "Escribe aquí.",
+        "i": "",
+        "f": "",
+        "art": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "Créditos",
+     "fields": [
+      {
+       "key": "credits",
+       "label": "Créditos finales (uno por renglón: Cargo: Nombre)",
+       "type": "textarea",
+       "max": 600,
+       "rows": 7
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "postOn",
+       "label": "Mostrar escena poscréditos",
+       "type": "switch"
+      },
+      {
+       "key": "postTitle",
+       "label": "Título",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "postText",
+       "label": "Pregunta",
+       "type": "textarea",
+       "max": 140,
+       "rows": 2
+      },
+      {
+       "key": "yes",
+       "label": "Botón \"sí\"",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "no",
+       "label": "Botón \"no\" (se escapa)",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "review",
+       "label": "Reseña de 5 estrellas",
+       "type": "text",
+       "max": 100
+      },
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp (código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Estilo",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color principal",
+       "type": "color"
+      },
+      {
+       "key": "intro",
+       "label": "Intro de estudio antes de la película",
+       "type": "switch"
+      },
+      {
+       "key": "studio",
+       "label": "Nombre de tu estudio",
+       "type": "text",
+       "max": 28
+      },
+      {
+       "key": "secs",
+       "label": "Segundos por escena",
+       "type": "range",
+       "min": 4,
+       "max": 15,
+       "step": 1
+      },
+      {
+       "key": "grain",
+       "label": "Efecto de película antigua",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Candado",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
       }
      ]
     }
@@ -1775,1131 +2337,6 @@
    ]
   },
   {
-   "slug": "teleferico-hasta-ti",
-   "name": "Teleférico hasta Ti",
-   "emoji": "🎡",
-   "tag": "Amor",
-   "dim": "3D",
-   "desc": "Un viaje en teleférico sobre una ciudad de montaña que se enciende al caer la noche: cada estación guarda un recuerdo, las luces escriben su nombre y al final llega una carta.",
-   "price": 3.99,
-   "kind": "st",
-   "defaults": {
-    "title": "Un viaje hasta ti",
-    "subtitle": "Un boleto de ida, sin regreso.",
-    "name": "Mi amor",
-    "from": "El día que te vi",
-    "to": "Toda la vida",
-    "price": "Un beso",
-    "button": "Abordar",
-    "startPhrase": "Sube. Quiero mostrarte algo.",
-    "ridePhrases": [
-     "Abajo, miles de historias. Yo solo miro la nuestra.",
-     "Cada estación guarda algo de nosotros.",
-     "Mira cómo se enciende todo.",
-     "Contigo no me da miedo la altura.",
-     "Ya casi llegamos."
-    ],
-    "memories": [
-     {
-      "title": "El día que te conocí",
-      "text": "No sabía que ibas a cambiarme los planes. Qué bueno que lo hiciste.",
-      "photo": ""
-     },
-     {
-      "title": "Nuestra primera salida",
-      "text": "Fingí estar tranquilo. No lo estaba ni un poco.",
-      "photo": ""
-     },
-     {
-      "title": "Hoy",
-      "text": "Te volvería a elegir, con los ojos cerrados.",
-      "photo": ""
-     }
-    ],
-    "billboard": "TE QUIERO",
-    "topPhrase": "Desde aquí arriba se ve todo.",
-    "namePhrase": "Y toda la ciudad dice tu nombre.",
-    "letterTitle": "Para ti, mi amor",
-    "letter": "Pensé en regalarte algo que se pudiera envolver, pero nada alcanzaba. Así que te traje hasta aquí arriba.\nDesde esta altura los problemas se ven chiquitos y las luces parecen promesas. La mía es sencilla: en las subidas y en las bajadas, me quedo en tu misma cabina.\nGracias por viajar conmigo.",
-    "sign": "Tu persona favorita",
-    "letterPhoto": "",
-    "cabin": "#c8202f",
-    "lights": "#ff4d7d",
-    "fireworks": true,
-    "music": "",
-    "musicName": ""
-   },
-   "groups": [
-    {
-     "title": "El boleto",
-     "fields": [
-      {
-       "key": "title",
-       "label": "Título",
-       "type": "text",
-       "max": 34
-      },
-      {
-       "key": "subtitle",
-       "label": "Frase de abajo",
-       "type": "text",
-       "max": 70
-      },
-      {
-       "key": "name",
-       "label": "Para quién es",
-       "type": "text",
-       "max": 22
-      },
-      {
-       "key": "from",
-       "label": "Desde (origen del viaje)",
-       "type": "text",
-       "max": 28
-      },
-      {
-       "key": "to",
-       "label": "Hasta (destino)",
-       "type": "text",
-       "max": 28
-      },
-      {
-       "key": "price",
-       "label": "Precio del boleto",
-       "type": "text",
-       "max": 22
-      },
-      {
-       "key": "button",
-       "label": "Texto del talón",
-       "type": "text",
-       "max": 14
-      }
-     ]
-    },
-    {
-     "title": "El viaje",
-     "fields": [
-      {
-       "key": "startPhrase",
-       "label": "Frase al salir",
-       "type": "text",
-       "max": 60
-      },
-      {
-       "key": "billboard",
-       "label": "Letrero de neón en la ciudad (vacío para quitarlo)",
-       "type": "text",
-       "max": 16
-      },
-      {
-       "key": "ridePhrases",
-       "label": "Frases del camino",
-       "type": "list",
-       "fixed": true,
-       "itemMax": 60
-      }
-     ]
-    },
-    {
-     "title": "Recuerdos",
-     "fields": [
-      {
-       "key": "memories",
-       "label": "Estaciones",
-       "type": "cards",
-       "of": [
-        {
-         "key": "title",
-         "label": "Momento o fecha",
-         "type": "text",
-         "max": 30
-        },
-        {
-         "key": "text",
-         "label": "Lo que quieres decirle",
-         "type": "textarea",
-         "max": 120,
-         "rows": 2
-        },
-        {
-         "key": "photo",
-         "label": "Foto (opcional)",
-         "type": "photo"
-        }
-       ],
-       "max": 6,
-       "min": 1,
-       "itemLabel": "Estación",
-       "addLabel": "Agregar estación"
-      }
-     ]
-    },
-    {
-     "title": "Final y carta",
-     "fields": [
-      {
-       "key": "topPhrase",
-       "label": "Frase al llegar a la cima",
-       "type": "text",
-       "max": 60
-      },
-      {
-       "key": "namePhrase",
-       "label": "Frase sobre las luces",
-       "type": "text",
-       "max": 60
-      },
-      {
-       "key": "letterTitle",
-       "label": "Encabezado de la carta",
-       "type": "text",
-       "max": 40
-      },
-      {
-       "key": "letter",
-       "label": "Carta",
-       "type": "textarea",
-       "max": 900,
-       "rows": 7
-      },
-      {
-       "key": "sign",
-       "label": "Firma",
-       "type": "text",
-       "max": 30
-      },
-      {
-       "key": "letterPhoto",
-       "label": "Foto de la carta (opcional)",
-       "type": "photo"
-      }
-     ]
-    },
-    {
-     "title": "Música",
-     "fields": [
-      {
-       "key": "music",
-       "label": "Música de fondo",
-       "type": "audio",
-       "nameKey": "musicName"
-      }
-     ]
-    },
-    {
-     "title": "Colores y estilo",
-     "fields": [
-      {
-       "key": "cabin",
-       "label": "Color de la cabina",
-       "type": "color"
-      },
-      {
-       "key": "lights",
-       "label": "Color de las luces del nombre",
-       "type": "color"
-      }
-     ]
-    },
-    {
-     "title": "Efectos",
-     "fields": [
-      {
-       "key": "fireworks",
-       "label": "Fuegos artificiales",
-       "type": "switch"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "nuestro-planeta",
-   "name": "Nuestro Pequeño Planeta",
-   "emoji": "🪐",
-   "tag": "Amor",
-   "dim": "3D",
-   "desc": "Un planeta con cinco lugares que son de ustedes: lo giras, tocas los corazones y descubres cada recuerdo. Al final su nombre se forma con luces y un cohete trae la carta.",
-   "price": 3.99,
-   "kind": "st",
-   "defaults": {
-    "edit": true,
-    "titulo": "Nuestro pequeño planeta",
-    "nombre": "Mi amor",
-    "audio": "",
-    "lugares": [
-     {
-      "n": "Nuestra banca",
-      "t": "Aquí el tiempo se detuvo mientras hablábamos de todo y de nada.",
-      "img": ""
-     },
-     {
-      "n": "El muelle",
-      "t": "Me miraste y el agua dejó de moverse.",
-      "img": ""
-     },
-     {
-      "n": "Nuestra casita",
-      "t": "El hogar que quiero construir contigo.",
-      "img": ""
-     },
-     {
-      "n": "Noche de estrellas",
-      "t": "Pedí un deseo y estaba sentado a mi lado.",
-      "img": ""
-     },
-     {
-      "n": "El picnic",
-      "t": "Contigo hasta un día cualquiera es fiesta.",
-      "img": ""
-     }
-    ],
-    "carta": "Si el universo entero cupiera en un planeta pequeño, lo llenaría de los lugares donde fui feliz contigo.\nYa tiene cinco.\nVen, que quedan miles por construir.",
-    "firma": "Tu persona favorita",
-    "audioName": ""
-   },
-   "groups": [
-    {
-     "title": "Portada",
-     "fields": [
-      {
-       "key": "titulo",
-       "label": "Título",
-       "type": "text",
-       "max": 30
-      },
-      {
-       "key": "nombre",
-       "label": "Nombre en las luces",
-       "type": "text",
-       "max": 22
-      }
-     ]
-    },
-    {
-     "title": "Lugares",
-     "fields": [
-      {
-       "key": "lugares",
-       "label": "Los cinco lugares",
-       "type": "cards",
-       "of": [
-        {
-         "key": "n",
-         "label": "Nombre del lugar",
-         "type": "text",
-         "max": 28
-        },
-        {
-         "key": "t",
-         "label": "Frase",
-         "type": "textarea",
-         "max": 120,
-         "rows": 2
-        },
-        {
-         "key": "img",
-         "label": "Foto (opcional)",
-         "type": "photo"
-        }
-       ],
-       "max": 5,
-       "min": 5,
-       "itemLabel": "Lugar",
-       "addLabel": "Agregar lugar",
-       "def_item": {
-        "n": "Nuestro lugar",
-        "t": "Escribe aquí tu recuerdo.",
-        "img": ""
-       }
-      }
-     ]
-    },
-    {
-     "title": "Carta",
-     "fields": [
-      {
-       "key": "carta",
-       "label": "Carta",
-       "type": "textarea",
-       "max": 700,
-       "rows": 7
-      },
-      {
-       "key": "firma",
-       "label": "Firma",
-       "type": "text",
-       "max": 30
-      }
-     ]
-    },
-    {
-     "title": "Música",
-     "fields": [
-      {
-       "key": "audio",
-       "label": "Música de fondo",
-       "type": "audio",
-       "nameKey": "audioName"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "el-estreno",
-   "name": "El Estreno",
-   "emoji": "🎬",
-   "tag": "Amor",
-   "dim": "2D",
-   "desc": "Su historia convertida en película: una entrada de cine que se corta, una sala con cortinas, escenas con sus fotos, créditos finales, escena poscréditos y un póster para guardar.",
-   "price": 2.99,
-   "kind": "st",
-   "defaults": {
-    "editor": false,
-    "title": "Nosotros",
-    "tagline": "Basada en una historia que todavía no termina.",
-    "me": "Yo",
-    "you": "Mi amor",
-    "date": "2025-02-14",
-    "seat": "Fila A · a mi lado",
-    "scenes": [
-     {
-      "h": "El primer encuentro",
-      "d": "Donde empezó todo",
-      "t": "Nadie me avisó que ese día iba a ser importante.",
-      "i": "",
-      "f": "",
-      "art": 0
-     },
-     {
-      "h": "La primera cita",
-      "d": "Un café y muchos nervios",
-      "t": "Fingí estar tranquilo. Actuación digna de premio.",
-      "i": "",
-      "f": "",
-      "art": 1
-     },
-     {
-      "h": "El giro de la trama",
-      "d": "Cuando me di cuenta",
-      "t": "De pronto, todos mis planes te incluían.",
-      "i": "",
-      "f": "",
-      "art": 2
-     },
-     {
-      "h": "Hoy",
-      "d": "Continuará",
-      "t": "Y si me preguntan cuál es mi parte favorita, es la que viene contigo.",
-      "i": "",
-      "f": "",
-      "art": 3
-     }
-    ],
-    "credits": "Protagonistas: Tú y yo\nDirección: El destino\nGuion: Improvisado\nEfectos especiales: Tu sonrisa\nEscenas de riesgo: Mi primer te quiero\nCatering: La comida que me quitas del plato\nNinguna escena fue: Fingida",
-    "postOn": true,
-    "postTitle": "Escena poscréditos",
-    "postText": "¿Vienes conmigo a la segunda parte?",
-    "yes": "Claro que sí",
-    "no": "Lo pensaré",
-    "review": "“La mejor historia en la que me ha tocado actuar.”",
-    "wa": "",
-    "waMsg": "Ya vi nuestra película 🎬 Sí a la segunda parte",
-    "accent": "#ffc766",
-    "posterPos": 50,
-    "intro": true,
-    "studio": "Estudios del Corazón",
-    "secs": 7,
-    "grain": true,
-    "music": "",
-    "musicName": "",
-    "lockOn": false,
-    "code": "",
-    "hint": "Nuestra fecha especial"
-   },
-   "groups": [
-    {
-     "title": "Inicio",
-     "fields": [
-      {
-       "key": "title",
-       "label": "Nombre de la película",
-       "type": "text",
-       "max": 30
-      },
-      {
-       "key": "tagline",
-       "label": "Frase del cartel",
-       "type": "text",
-       "max": 60
-      },
-      {
-       "key": "me",
-       "label": "Protagonista 1 (tú)",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "you",
-       "label": "Protagonista 2 (tu pareja)",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "date",
-       "label": "Fecha especial (sale en la entrada)",
-       "type": "date"
-      },
-      {
-       "key": "seat",
-       "label": "Asiento",
-       "type": "text",
-       "max": 30
-      }
-     ]
-    },
-    {
-     "title": "Escenas",
-     "fields": [
-      {
-       "key": "scenes",
-       "label": "Escenas de la película",
-       "type": "cards",
-       "of": [
-        {
-         "key": "i",
-         "label": "Foto",
-         "type": "photo"
-        },
-        {
-         "key": "h",
-         "label": "Título de la escena",
-         "type": "text",
-         "max": 30
-        },
-        {
-         "key": "d",
-         "label": "Fecha o lugar",
-         "type": "text",
-         "max": 30
-        },
-        {
-         "key": "t",
-         "label": "Subtítulo",
-         "type": "textarea",
-         "max": 140,
-         "rows": 3
-        },
-        {
-         "key": "f",
-         "label": "Filtro",
-         "type": "select",
-         "options": [
-          {
-           "v": "",
-           "l": "Natural"
-          },
-          {
-           "v": "sepia",
-           "l": "Recuerdo (sepia)"
-          },
-          {
-           "v": "bn",
-           "l": "Blanco y negro"
-          },
-          {
-           "v": "rosa",
-           "l": "Romántico"
-          },
-          {
-           "v": "noche",
-           "l": "Nocturno"
-          }
-         ]
-        }
-       ],
-       "max": 12,
-       "min": 1,
-       "itemLabel": "Escena",
-       "addLabel": "Agregar otra escena",
-       "def_item": {
-        "h": "Nueva escena",
-        "d": "",
-        "t": "Escribe aquí.",
-        "i": "",
-        "f": "",
-        "art": 0
-       }
-      }
-     ]
-    },
-    {
-     "title": "Créditos",
-     "fields": [
-      {
-       "key": "credits",
-       "label": "Créditos finales (uno por renglón: Cargo: Nombre)",
-       "type": "textarea",
-       "max": 600,
-       "rows": 7
-      }
-     ]
-    },
-    {
-     "title": "Final",
-     "fields": [
-      {
-       "key": "postOn",
-       "label": "Mostrar escena poscréditos",
-       "type": "switch"
-      },
-      {
-       "key": "postTitle",
-       "label": "Título",
-       "type": "text",
-       "max": 30
-      },
-      {
-       "key": "postText",
-       "label": "Pregunta",
-       "type": "textarea",
-       "max": 140,
-       "rows": 2
-      },
-      {
-       "key": "yes",
-       "label": "Botón \"sí\"",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "no",
-       "label": "Botón \"no\" (se escapa)",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "review",
-       "label": "Reseña de 5 estrellas",
-       "type": "text",
-       "max": 100
-      },
-      {
-       "key": "wa",
-       "label": "Tu WhatsApp (código de país, sin +)",
-       "type": "text",
-       "max": 18
-      },
-      {
-       "key": "waMsg",
-       "label": "Mensaje que te llegará",
-       "type": "text",
-       "max": 90
-      }
-     ]
-    },
-    {
-     "title": "Música",
-     "fields": [
-      {
-       "key": "music",
-       "label": "Música de fondo",
-       "type": "audio",
-       "nameKey": "musicName"
-      }
-     ]
-    },
-    {
-     "title": "Estilo",
-     "fields": [
-      {
-       "key": "accent",
-       "label": "Color principal",
-       "type": "color"
-      },
-      {
-       "key": "intro",
-       "label": "Intro de estudio antes de la película",
-       "type": "switch"
-      },
-      {
-       "key": "studio",
-       "label": "Nombre de tu estudio",
-       "type": "text",
-       "max": 28
-      },
-      {
-       "key": "secs",
-       "label": "Segundos por escena",
-       "type": "range",
-       "min": 4,
-       "max": 15,
-       "step": 1
-      },
-      {
-       "key": "grain",
-       "label": "Efecto de película antigua",
-       "type": "switch"
-      }
-     ]
-    },
-    {
-     "title": "Candado",
-     "fields": [
-      {
-       "key": "lockOn",
-       "label": "Pedir un código para abrir",
-       "type": "switch"
-      },
-      {
-       "key": "code",
-       "label": "Código",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "hint",
-       "label": "Pista del código",
-       "type": "text",
-       "max": 60
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "tren-hasta-ti",
-   "name": "Tren hasta Ti",
-   "emoji": "🚂",
-   "tag": "Amor",
-   "dim": "3D",
-   "desc": "Un tren de vapor cruza cinco paisajes —cerezos, mar, nieve, ciudad de noche y campo— y se detiene en cada estación para mostrar un recuerdo. Termina con fuegos artificiales y su nombre en el cielo.",
-   "price": 3.99,
-   "kind": "st",
-   "defaults": {
-    "edit": false,
-    "titulo": "El tren hasta ti",
-    "nombre": "Mi amor",
-    "tren": "#c0344f",
-    "audio": "",
-    "est": [
-     {
-      "n": "Estación Primer Encuentro",
-      "t": "No sabía que ese día cambiaba todo.",
-      "img": ""
-     },
-     {
-      "n": "Estación del Mar",
-      "t": "Tu risa sonaba más fuerte que las olas.",
-      "img": ""
-     },
-     {
-      "n": "Estación de Invierno",
-      "t": "Contigo el frío nunca ganó.",
-      "img": ""
-     },
-     {
-      "n": "Estación Ciudad",
-      "t": "Entre miles de luces, solo te miraba a ti.",
-      "img": ""
-     },
-     {
-      "n": "Estación Hoy",
-      "t": "Este es mi lugar favorito: a tu lado.",
-      "img": ""
-     }
-    ],
-    "carta": "Me subí a este viaje sin saber hasta dónde llegaría.\nPasamos por días de flores, de mar, de frío y de luces.\nY en cada parada quise lo mismo: que no te bajaras.",
-    "firma": "Tu persona favorita",
-    "audioName": ""
-   },
-   "groups": [
-    {
-     "title": "El boleto",
-     "fields": [
-      {
-       "key": "titulo",
-       "label": "Título del boleto",
-       "type": "text",
-       "max": 24
-      },
-      {
-       "key": "nombre",
-       "label": "Nombre del pasajero",
-       "type": "text",
-       "max": 22
-      },
-      {
-       "key": "tren",
-       "label": "Color del tren",
-       "type": "color"
-      }
-     ]
-    },
-    {
-     "title": "Estaciones",
-     "fields": [
-      {
-       "key": "est",
-       "label": "Las cinco estaciones",
-       "type": "cards",
-       "of": [
-        {
-         "key": "n",
-         "label": "Nombre de la estación",
-         "type": "text",
-         "max": 30
-        },
-        {
-         "key": "t",
-         "label": "Frase",
-         "type": "textarea",
-         "max": 100,
-         "rows": 2
-        },
-        {
-         "key": "img",
-         "label": "Foto (opcional)",
-         "type": "photo"
-        }
-       ],
-       "max": 5,
-       "min": 5,
-       "itemLabel": "Estación",
-       "addLabel": "Agregar estación",
-       "def_item": {
-        "n": "Estación nueva",
-        "t": "Escribe aquí tu recuerdo.",
-        "img": ""
-       }
-      }
-     ]
-    },
-    {
-     "title": "Carta",
-     "fields": [
-      {
-       "key": "carta",
-       "label": "Carta",
-       "type": "textarea",
-       "max": 700,
-       "rows": 7
-      },
-      {
-       "key": "firma",
-       "label": "Firma",
-       "type": "text",
-       "max": 30
-      }
-     ]
-    },
-    {
-     "title": "Música",
-     "fields": [
-      {
-       "key": "audio",
-       "label": "Música de fondo",
-       "type": "audio",
-       "nameKey": "audioName"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "caso-abierto",
-   "name": "Caso Abierto",
-   "emoji": "🔎",
-   "tag": "Sorpresa",
-   "dim": "2D",
-   "desc": "Un expediente de detective para declarar su amor: buscan pistas con una linterna, toman su huella, descubren al culpable de robar un corazón y firman la sentencia.",
-   "price": 2.99,
-   "kind": "st",
-   "defaults": {
-    "editor": false,
-    "title": "El corazón desaparecido",
-    "num": "EXPEDIENTE N.º 1402",
-    "intro": "Anoche alguien se llevó mi corazón y no lo ha devuelto. Necesito tu ayuda para encontrar a la persona responsable.",
-    "button": "Tomar el caso",
-    "suspect": "Mi amor",
-    "me": "Yo",
-    "clues": [
-     {
-      "k": "taza",
-      "h": "La taza tibia",
-      "t": "Testigos vieron a alguien pedir un café y robarme la atención.",
-      "i": ""
-     },
-     {
-      "k": "foto",
-      "h": "La fotografía",
-      "t": "Aquí se nota: yo ya miraba distinto.",
-      "i": ""
-     },
-     {
-      "k": "carta",
-      "h": "Una nota",
-      "t": "«Avísame cuando llegues». Desde ese día quiero que alguien me lo diga siempre.",
-      "i": ""
-     },
-     {
-      "k": "rosa",
-      "h": "Restos de una flor",
-      "t": "Pruebas de que hubo detalles, y muchos nervios.",
-      "i": ""
-     },
-     {
-      "k": "audifonos",
-      "h": "Los audífonos",
-      "t": "Compartimos uno cada uno. Ahí empezó nuestra canción.",
-      "i": ""
-     },
-     {
-      "k": "reloj",
-      "h": "El reloj detenido",
-      "t": "Las horas contigo duran cinco minutos. Alguien alteró el tiempo.",
-      "i": ""
-     }
-    ],
-    "face": "",
-    "crime": "Robo agravado de corazón, con sonrisa premeditada y sin intención de devolverlo.",
-    "sentence": "Este tribunal te declara culpable. No hay apelación, rebaja ni libertad condicional.",
-    "penalties": "Cadena perpetua de abrazos\nUna cita obligatoria cada semana\nResponder «yo más» cuando te digan te quiero",
-    "wa": "",
-    "waMsg": "Acepto mi condena 🔒❤️",
-    "accent": "#b3202f",
-    "light": 110,
-    "music": "",
-    "musicName": "",
-    "lockOn": false,
-    "code": "",
-    "hint": "Nuestra fecha especial"
-   },
-   "groups": [
-    {
-     "title": "El caso",
-     "fields": [
-      {
-       "key": "title",
-       "label": "Nombre del caso",
-       "type": "text",
-       "max": 34
-      },
-      {
-       "key": "num",
-       "label": "Número de expediente",
-       "type": "text",
-       "max": 24
-      },
-      {
-       "key": "intro",
-       "label": "Lo que dice la carpeta",
-       "type": "textarea",
-       "max": 220,
-       "rows": 3
-      },
-      {
-       "key": "button",
-       "label": "Texto del botón",
-       "type": "text",
-       "max": 22
-      },
-      {
-       "key": "suspect",
-       "label": "Nombre del culpable",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "me",
-       "label": "Tu nombre (quien denuncia)",
-       "type": "text",
-       "max": 20
-      }
-     ]
-    },
-    {
-     "title": "Pistas",
-     "fields": [
-      {
-       "key": "clues",
-       "label": "Pistas escondidas",
-       "type": "cards",
-       "of": [
-        {
-         "key": "k",
-         "label": "Objeto",
-         "type": "select",
-         "options": [
-          {
-           "v": "taza",
-           "l": "Taza de café"
-          },
-          {
-           "v": "foto",
-           "l": "Fotografía"
-          },
-          {
-           "v": "carta",
-           "l": "Carta"
-          },
-          {
-           "v": "rosa",
-           "l": "Rosa"
-          },
-          {
-           "v": "audifonos",
-           "l": "Audífonos"
-          },
-          {
-           "v": "reloj",
-           "l": "Reloj"
-          },
-          {
-           "v": "llave",
-           "l": "Llave"
-          },
-          {
-           "v": "boleto",
-           "l": "Boleto"
-          }
-         ]
-        },
-        {
-         "key": "h",
-         "label": "Título",
-         "type": "text",
-         "max": 34
-        },
-        {
-         "key": "t",
-         "label": "Lo que revela",
-         "type": "textarea",
-         "max": 140,
-         "rows": 3
-        },
-        {
-         "key": "i",
-         "label": "Foto (opcional)",
-         "type": "photo"
-        }
-       ],
-       "max": 8,
-       "min": 2,
-       "itemLabel": "Pista",
-       "addLabel": "Agregar otra pista",
-       "def_item": {
-        "k": "llave",
-        "h": "Nueva pista",
-        "t": "Escribe aquí lo que revela.",
-        "i": ""
-       }
-      }
-     ]
-    },
-    {
-     "title": "El culpable",
-     "fields": [
-      {
-       "key": "face",
-       "label": "Foto de la persona culpable",
-       "type": "photo"
-      },
-      {
-       "key": "crime",
-       "label": "Delito",
-       "type": "text",
-       "max": 160
-      }
-     ]
-    },
-    {
-     "title": "La sentencia",
-     "fields": [
-      {
-       "key": "sentence",
-       "label": "Texto de la sentencia",
-       "type": "textarea",
-       "max": 300,
-       "rows": 4
-      },
-      {
-       "key": "penalties",
-       "label": "Condenas (una por renglón)",
-       "type": "textarea",
-       "max": 300,
-       "rows": 4
-      },
-      {
-       "key": "wa",
-       "label": "Tu WhatsApp (código de país, sin +)",
-       "type": "text",
-       "max": 18
-      },
-      {
-       "key": "waMsg",
-       "label": "Mensaje que te llegará",
-       "type": "text",
-       "max": 90
-      }
-     ]
-    },
-    {
-     "title": "Música",
-     "fields": [
-      {
-       "key": "music",
-       "label": "Música de fondo",
-       "type": "audio",
-       "nameKey": "musicName"
-      }
-     ]
-    },
-    {
-     "title": "Colores y estilo",
-     "fields": [
-      {
-       "key": "accent",
-       "label": "Color de sellos y botones",
-       "type": "color"
-      },
-      {
-       "key": "light",
-       "label": "Tamaño de la linterna",
-       "type": "range",
-       "min": 60,
-       "max": 180,
-       "step": 5
-      }
-     ]
-    },
-    {
-     "title": "Candado",
-     "fields": [
-      {
-       "key": "lockOn",
-       "label": "Pedir un código para abrir",
-       "type": "switch"
-      },
-      {
-       "key": "code",
-       "label": "Código",
-       "type": "text",
-       "max": 20
-      },
-      {
-       "key": "hint",
-       "label": "Pista del código",
-       "type": "text",
-       "max": 60
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "llueve-pienso-en-ti",
    "name": "Llueve y pienso en ti",
    "emoji": "🌧️",
@@ -3328,6 +2765,569 @@
        "label": "Pista del código",
        "type": "text",
        "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nuestro-planeta",
+   "name": "Nuestro Pequeño Planeta",
+   "emoji": "🪐",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un planeta con cinco lugares que son de ustedes: lo giras, tocas los corazones y descubres cada recuerdo. Al final su nombre se forma con luces y un cohete trae la carta.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "edit": true,
+    "titulo": "Nuestro pequeño planeta",
+    "nombre": "Mi amor",
+    "audio": "",
+    "lugares": [
+     {
+      "n": "Nuestra banca",
+      "t": "Aquí el tiempo se detuvo mientras hablábamos de todo y de nada.",
+      "img": ""
+     },
+     {
+      "n": "El muelle",
+      "t": "Me miraste y el agua dejó de moverse.",
+      "img": ""
+     },
+     {
+      "n": "Nuestra casita",
+      "t": "El hogar que quiero construir contigo.",
+      "img": ""
+     },
+     {
+      "n": "Noche de estrellas",
+      "t": "Pedí un deseo y estaba sentado a mi lado.",
+      "img": ""
+     },
+     {
+      "n": "El picnic",
+      "t": "Contigo hasta un día cualquiera es fiesta.",
+      "img": ""
+     }
+    ],
+    "carta": "Si el universo entero cupiera en un planeta pequeño, lo llenaría de los lugares donde fui feliz contigo.\nYa tiene cinco.\nVen, que quedan miles por construir.",
+    "firma": "Tu persona favorita",
+    "audioName": ""
+   },
+   "groups": [
+    {
+     "title": "Portada",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "nombre",
+       "label": "Nombre en las luces",
+       "type": "text",
+       "max": 22
+      }
+     ]
+    },
+    {
+     "title": "Lugares",
+     "fields": [
+      {
+       "key": "lugares",
+       "label": "Los cinco lugares",
+       "type": "cards",
+       "of": [
+        {
+         "key": "n",
+         "label": "Nombre del lugar",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "textarea",
+         "max": 120,
+         "rows": 2
+        },
+        {
+         "key": "img",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 5,
+       "min": 5,
+       "itemLabel": "Lugar",
+       "addLabel": "Agregar lugar",
+       "def_item": {
+        "n": "Nuestro lugar",
+        "t": "Escribe aquí tu recuerdo.",
+        "img": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 700,
+       "rows": 7
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "audioName"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "caso-abierto",
+   "name": "Caso Abierto",
+   "emoji": "🔎",
+   "tag": "Sorpresa",
+   "dim": "2D",
+   "desc": "Un expediente de detective para declarar su amor: buscan pistas con una linterna, toman su huella, descubren al culpable de robar un corazón y firman la sentencia.",
+   "price": 2.99,
+   "kind": "st",
+   "defaults": {
+    "editor": false,
+    "title": "El corazón desaparecido",
+    "num": "EXPEDIENTE N.º 1402",
+    "intro": "Anoche alguien se llevó mi corazón y no lo ha devuelto. Necesito tu ayuda para encontrar a la persona responsable.",
+    "button": "Tomar el caso",
+    "suspect": "Mi amor",
+    "me": "Yo",
+    "clues": [
+     {
+      "k": "taza",
+      "h": "La taza tibia",
+      "t": "Testigos vieron a alguien pedir un café y robarme la atención.",
+      "i": ""
+     },
+     {
+      "k": "foto",
+      "h": "La fotografía",
+      "t": "Aquí se nota: yo ya miraba distinto.",
+      "i": ""
+     },
+     {
+      "k": "carta",
+      "h": "Una nota",
+      "t": "«Avísame cuando llegues». Desde ese día quiero que alguien me lo diga siempre.",
+      "i": ""
+     },
+     {
+      "k": "rosa",
+      "h": "Restos de una flor",
+      "t": "Pruebas de que hubo detalles, y muchos nervios.",
+      "i": ""
+     },
+     {
+      "k": "audifonos",
+      "h": "Los audífonos",
+      "t": "Compartimos uno cada uno. Ahí empezó nuestra canción.",
+      "i": ""
+     },
+     {
+      "k": "reloj",
+      "h": "El reloj detenido",
+      "t": "Las horas contigo duran cinco minutos. Alguien alteró el tiempo.",
+      "i": ""
+     }
+    ],
+    "face": "",
+    "crime": "Robo agravado de corazón, con sonrisa premeditada y sin intención de devolverlo.",
+    "sentence": "Este tribunal te declara culpable. No hay apelación, rebaja ni libertad condicional.",
+    "penalties": "Cadena perpetua de abrazos\nUna cita obligatoria cada semana\nResponder «yo más» cuando te digan te quiero",
+    "wa": "",
+    "waMsg": "Acepto mi condena 🔒❤️",
+    "accent": "#b3202f",
+    "light": 110,
+    "music": "",
+    "musicName": "",
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial"
+   },
+   "groups": [
+    {
+     "title": "El caso",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Nombre del caso",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "num",
+       "label": "Número de expediente",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "intro",
+       "label": "Lo que dice la carpeta",
+       "type": "textarea",
+       "max": 220,
+       "rows": 3
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "suspect",
+       "label": "Nombre del culpable",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "me",
+       "label": "Tu nombre (quien denuncia)",
+       "type": "text",
+       "max": 20
+      }
+     ]
+    },
+    {
+     "title": "Pistas",
+     "fields": [
+      {
+       "key": "clues",
+       "label": "Pistas escondidas",
+       "type": "cards",
+       "of": [
+        {
+         "key": "k",
+         "label": "Objeto",
+         "type": "select",
+         "options": [
+          {
+           "v": "taza",
+           "l": "Taza de café"
+          },
+          {
+           "v": "foto",
+           "l": "Fotografía"
+          },
+          {
+           "v": "carta",
+           "l": "Carta"
+          },
+          {
+           "v": "rosa",
+           "l": "Rosa"
+          },
+          {
+           "v": "audifonos",
+           "l": "Audífonos"
+          },
+          {
+           "v": "reloj",
+           "l": "Reloj"
+          },
+          {
+           "v": "llave",
+           "l": "Llave"
+          },
+          {
+           "v": "boleto",
+           "l": "Boleto"
+          }
+         ]
+        },
+        {
+         "key": "h",
+         "label": "Título",
+         "type": "text",
+         "max": 34
+        },
+        {
+         "key": "t",
+         "label": "Lo que revela",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        },
+        {
+         "key": "i",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 8,
+       "min": 2,
+       "itemLabel": "Pista",
+       "addLabel": "Agregar otra pista",
+       "def_item": {
+        "k": "llave",
+        "h": "Nueva pista",
+        "t": "Escribe aquí lo que revela.",
+        "i": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "El culpable",
+     "fields": [
+      {
+       "key": "face",
+       "label": "Foto de la persona culpable",
+       "type": "photo"
+      },
+      {
+       "key": "crime",
+       "label": "Delito",
+       "type": "text",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "title": "La sentencia",
+     "fields": [
+      {
+       "key": "sentence",
+       "label": "Texto de la sentencia",
+       "type": "textarea",
+       "max": 300,
+       "rows": 4
+      },
+      {
+       "key": "penalties",
+       "label": "Condenas (una por renglón)",
+       "type": "textarea",
+       "max": 300,
+       "rows": 4
+      },
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp (código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Colores y estilo",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color de sellos y botones",
+       "type": "color"
+      },
+      {
+       "key": "light",
+       "label": "Tamaño de la linterna",
+       "type": "range",
+       "min": 60,
+       "max": 180,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "title": "Candado",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tren-hasta-ti",
+   "name": "Tren hasta Ti",
+   "emoji": "🚂",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un tren de vapor cruza cinco paisajes —cerezos, mar, nieve, ciudad de noche y campo— y se detiene en cada estación para mostrar un recuerdo. Termina con fuegos artificiales y su nombre en el cielo.",
+   "price": 3.99,
+   "kind": "st",
+   "defaults": {
+    "edit": false,
+    "titulo": "El tren hasta ti",
+    "nombre": "Mi amor",
+    "tren": "#c0344f",
+    "audio": "",
+    "est": [
+     {
+      "n": "Estación Primer Encuentro",
+      "t": "No sabía que ese día cambiaba todo.",
+      "img": ""
+     },
+     {
+      "n": "Estación del Mar",
+      "t": "Tu risa sonaba más fuerte que las olas.",
+      "img": ""
+     },
+     {
+      "n": "Estación de Invierno",
+      "t": "Contigo el frío nunca ganó.",
+      "img": ""
+     },
+     {
+      "n": "Estación Ciudad",
+      "t": "Entre miles de luces, solo te miraba a ti.",
+      "img": ""
+     },
+     {
+      "n": "Estación Hoy",
+      "t": "Este es mi lugar favorito: a tu lado.",
+      "img": ""
+     }
+    ],
+    "carta": "Me subí a este viaje sin saber hasta dónde llegaría.\nPasamos por días de flores, de mar, de frío y de luces.\nY en cada parada quise lo mismo: que no te bajaras.",
+    "firma": "Tu persona favorita",
+    "audioName": ""
+   },
+   "groups": [
+    {
+     "title": "El boleto",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título del boleto",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "nombre",
+       "label": "Nombre del pasajero",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "tren",
+       "label": "Color del tren",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Estaciones",
+     "fields": [
+      {
+       "key": "est",
+       "label": "Las cinco estaciones",
+       "type": "cards",
+       "of": [
+        {
+         "key": "n",
+         "label": "Nombre de la estación",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "textarea",
+         "max": 100,
+         "rows": 2
+        },
+        {
+         "key": "img",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        }
+       ],
+       "max": 5,
+       "min": 5,
+       "itemLabel": "Estación",
+       "addLabel": "Agregar estación",
+       "def_item": {
+        "n": "Estación nueva",
+        "t": "Escribe aquí tu recuerdo.",
+        "img": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 700,
+       "rows": 7
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "audioName"
       }
      ]
     }
