@@ -994,6 +994,7 @@ toastTimer = setTimeout(function(){ toast.classList.remove('open'); }, 3600);
 /* ===================== NAVEGACION ENTRE VISTAS ===================== */
 var tierFilter = null;
 var occFilter = "", dimFilter = "", sortMode = "rec", queryText = "";
+var CAT_PAGE_SIZE = 12, catPage = 1, catPageSig = "";
 function tiersCfg(){ return (window.LE_CONFIG && LE_CONFIG.NIVELES) || []; }
 function tierIdOf(price){
 var N = tiersCfg(), prev = -1;
@@ -1270,6 +1271,26 @@ if (active) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length)
 }
 if (!count) { var g = document.getElementById('grid'); if (g) g.innerHTML = '<div class="cat-empty"><b>No encontramos diseños con esos filtros</b><span>Prueba con otra ocasión o quita la búsqueda.</span><button type="button" class="cf-reset" onclick="occFilter=\'\';dimFilter=\'\';queryText=\'\';renderGrid()">Quitar filtros</button></div>'; }
 }
+function renderCatPager(total, pages){
+var g = document.getElementById('grid'); if (!g) return;
+var box = document.getElementById('catPager');
+if (!box) { box = document.createElement('nav'); box.id = 'catPager'; box.className = 'cat-pager'; box.setAttribute('aria-label', 'Páginas del catálogo'); g.parentNode.insertBefore(box, g.nextSibling); }
+if (pages <= 1) { box.innerHTML = ''; box.style.display = 'none'; return; }
+box.style.display = '';
+var from = (catPage - 1) * CAT_PAGE_SIZE + 1, to = Math.min(total, catPage * CAT_PAGE_SIZE);
+var nums = [];
+for (var i = 1; i <= pages; i++) { if (i === 1 || i === pages || Math.abs(i - catPage) <= 1) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…'); }
+var h = '<p class="cp-info">Mostrando ' + from + '–' + to + ' de ' + total + ' diseños</p><div class="cp-row">';
+h += '<button type="button" class="cp-btn cp-arrow" data-pg="' + (catPage - 1) + '" aria-label="Página anterior"' + (catPage === 1 ? ' disabled' : '') + '>←</button>';
+nums.forEach(function(n){ h += n === '…' ? '<span class="cp-dots">…</span>' : '<button type="button" class="cp-btn' + (n === catPage ? ' on' : '') + '" data-pg="' + n + '"' + (n === catPage ? ' aria-current="page"' : '') + '>' + n + '</button>'; });
+h += '<button type="button" class="cp-btn cp-arrow" data-pg="' + (catPage + 1) + '" aria-label="Página siguiente"' + (catPage === pages ? ' disabled' : '') + '>→</button></div>';
+box.innerHTML = h;
+box.onclick = function(e){
+var b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
+catPage = +b.getAttribute('data-pg'); renderGrid();
+var top = document.getElementById('catFilters'); if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+}
 function renderGrid(){
 var container = document.getElementById('grid');
 container.innerHTML = '';
@@ -1297,7 +1318,14 @@ list = base;
 }
 }
 list = applyCatFilters(list);
+/* paginado: 12 diseños por pagina. Si cambia cualquier filtro, vuelve a la pagina 1 */
+var pgSig = [catalogMode, subTab, tierFilter, occFilter, dimFilter, queryText, sortMode].join('|');
+if (pgSig !== catPageSig) { catPageSig = pgSig; catPage = 1; }
+var catTotal = list.length, catPages = Math.max(1, Math.ceil(catTotal / CAT_PAGE_SIZE));
+if (catPage > catPages) catPage = catPages;
+list = list.slice((catPage - 1) * CAT_PAGE_SIZE, catPage * CAT_PAGE_SIZE);
 appendGridSection(container, list);
+renderCatPager(catTotal, catPages);
 requestAnimationFrame(function(){
 initTooltips();
 initVideoButtons();
