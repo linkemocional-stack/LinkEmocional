@@ -504,3 +504,20 @@ html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{backg
 .cp-btn.on{background:var(--ink);color:var(--on-brand);border-color:var(--ink)}
 .cp-btn:disabled{opacity:.35;cursor:default}
 .cp-dots{display:grid;place-items:center;min-width:24px;color:var(--muted)}
+
+/* ---------- Elige tu diseño: paginado + botón de 1 o 2 columnas ---------- */
+.cat-pager{display:grid;justify-items:center;gap:12px;margin:28px auto 8px;padding:0 18px}
+.cp-info{font-size:13.5px;font-weight:700;color:var(--muted)}
+.cp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cp-btn{font:inherit;font-weight:700;font-size:15px;min-width:42px;height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-2,rgba(120,110,150,.35));background:transparent;color:var(--ink);cursor:pointer;transition:background .15s}
+.cp-btn:hover:not(:disabled):not(.on){background:rgba(124,92,255,.1)}
+.cp-btn.on{background:var(--ink);color:var(--on-brand);border-color:var(--ink)}
+.cp-btn:disabled{opacity:.35;cursor:default}
+.cp-dots{display:grid;place-items:center;min-width:24px;color:var(--muted)}
+.cf-cols{display:none}
+@media(max-width:700px){
+  .cr-filters .cf-search{position:relative}
+  .cr-filters .cf-cols{display:grid;place-items:center;flex:none;width:36px;height:100%;margin:0 -10px 0 4px;padding:0;border:0;border-left:1px solid var(--line-2);background:none;color:var(--ink);cursor:pointer}
+  .cr-filters .cf-cols svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+  #grid.grid.cols1:has(.tpw){grid-template-columns:minmax(0,1fr)}
+}
