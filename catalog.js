@@ -1,5 +1,5 @@
 /* ===== Link Emocional: sistema de paginas (crear.html) ===== */
-window.LE_TEMPLATE_SLUGS = ["anniversary-times", "arbol-amor", "buzon-cartas", "caja", "capsula-tiempo", "cielo-farolillos", "constelacion", "constelacion-amor-pro", "corazon-cristal-pro", "corazon-galactico-pro", "cosmos-pro", "cumple-soplar", "fenix", "flores", "flores-amarillas-pro", "frasco-razones", "galaxia-rosa-roja", "girasol-eterno-pro", "linternas-deseo-pro", "luciernagas", "maquina-amor", "mariposa-infinita-pro", "medusa-bio", "nuestra-historia", "nuestro-aniversario", "nuestro-cielo", "regalo-caja-carrusel", "rosa", "rosa-cristal-pro", "rosa-eterna-pro", "rosa-eterna-ultra", "rosa-imperial", "saturno", "tendedero-recuerdos", "teleferico-hasta-ti", "avion-de-papel", "mi-faro", "llueve-pienso-en-ti", "atrapa-mi-corazon", "amanecer-en-la-colina", "contigo-amanece", "ventana-lluvia", "ventana-magica"];
+window.LE_TEMPLATE_SLUGS = ["anniversary-times", "arbol-amor", "buzon-cartas", "caja", "capsula-tiempo", "cielo-farolillos", "constelacion", "constelacion-amor-pro", "corazon-cristal-pro", "corazon-galactico-pro", "cosmos-pro", "cumple-soplar", "fenix", "flores", "flores-amarillas-pro", "frasco-razones", "galaxia-rosa-roja", "girasol-eterno-pro", "linternas-deseo-pro", "luciernagas", "maquina-amor", "mariposa-infinita-pro", "medusa-bio", "nuestra-historia", "nuestro-aniversario", "nuestro-cielo", "regalo-caja-carrusel", "rosa", "rosa-cristal-pro", "rosa-eterna-pro", "rosa-eterna-ultra", "rosa-imperial", "saturno", "tendedero-recuerdos", "teleferico-hasta-ti", "avion-de-papel", "nuestro-mundo", "todo-me-lleva-a-ti", "premios-de-amor", "nuestro-planeta", "el-estreno", "tren-hasta-ti", "caso-abierto", "mi-faro", "llueve-pienso-en-ti", "atrapa-mi-corazon", "amanecer-en-la-colina", "contigo-amanece", "ventana-lluvia", "ventana-magica"];
 (function(){var st=document.createElement('style');st.textContent='.le-crear{display:block;width:100%;box-sizing:border-box;text-align:center;margin-bottom:12px;padding:15px 18px;border-radius:16px;font-weight:800;font-size:15px;text-decoration:none;color:#0d0a1e;background:linear-gradient(120deg,#6fd6e8 0%,#8b6ff0 55%,#6f5bc0 100%);box-shadow:0 10px 26px rgba(139,111,240,.28)}.le-crear:active{transform:scale(.97)}';document.head.appendChild(st);})();
 /* ===================== DATOS DE PRODUCTOS ===================== */
 var WHATSAPP_NUMBER = "59178550176";
@@ -568,8 +568,8 @@ dim: "3D",
 desc: "Un faro en medio de la tormenta, botellas con mensajes, una ballena que pasa y un amanecer que revela su nombre. Termina con una carta.",
 precioPersonalizado: 3.99,
 precioNoPersonalizado: 2.99,
-ordenPersonalizado: -0.9,
-ordenNoPersonalizado: -0.9,
+ordenPersonalizado: -0.92,
+ordenNoPersonalizado: -0.92,
 videoUrl: null,
 isPro: true,
 features: ["Faro 3D en una noche de tormenta", "Botellas con mensaje, foto y recuerdo", "Ballena, nombre en partículas y amanecer", "Carta final con foto", "Colores y efectos editables", "Música de fondo opcional"],
@@ -644,6 +644,125 @@ features: ["Rosa que florece en seis capítulos", "Recuerdos con foto", "Razones
 preview: "frame-contigo-amanece"
 },
 {
+id: "nuestro-mundo",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "nuestro-mundo" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "nuestro-mundo" cuando lo tengas
+name: "Nuestro Mundo",
+tag: "Amor",
+dim: "3D",
+desc: "Un planeta pequeño y gris que cobra vida mientras caminan juntos: cada recuerdo construye un lugar —un cine, un café, una feria— y al final el mundo gira rodeado de su nombre.",
+precioPersonalizado: 3.99,
+precioNoPersonalizado: 2.99,
+ordenPersonalizado: -0.98,
+ordenNoPersonalizado: -0.98,
+videoUrl: null,
+isPro: true,
+features: ["Planeta 3D que se llena de vida con cada recuerdo", "Los dos personajes se personalizan: peinado, piel y ropa", "Hasta 8 lugares para construir: café, cine, feria, playa y más", "Foto y mensaje en cada recuerdo", "Su nombre rodea el planeta en un anillo de luz", "Carta final con foto", "Música de fondo opcional"],
+preview: "frame-nuestro-mundo"
+},
+{
+id: "todo-me-lleva-a-ti",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "todo-me-lleva-a-ti" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "todo-me-lleva-a-ti" cuando lo tengas
+name: "Todo me lleva a ti",
+tag: "Amor",
+dim: "3D",
+desc: "Una cadena de fichas, engranajes y trampas que por más vueltas que dé termina siempre en el mismo lugar: la persona que quieres. Cada trampa guarda un recuerdo.",
+precioPersonalizado: 3.99,
+precioNoPersonalizado: 2.99,
+ordenPersonalizado: -0.96,
+ordenNoPersonalizado: -0.96,
+videoUrl: null,
+isPro: true,
+features: ["Reacción en cadena 3D con engranajes y trampas", "Hasta 8 recuerdos con foto y mensaje", "Frases entre cada trampa", "Colores del muro y del corazón", "Carta final con foto", "Música de fondo opcional"],
+preview: "frame-todo-me-lleva-a-ti"
+},
+{
+id: "premios-de-amor",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "premios-de-amor" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "premios-de-amor" cuando lo tengas
+name: "Premios de Amor",
+tag: "Amor",
+dim: "3D",
+desc: "Una máquina de peluches en 3D donde cada premio guarda un recuerdo. Al final cae el osito del premio mayor con su nombre en el corazón.",
+precioPersonalizado: 3.99,
+precioNoPersonalizado: 2.99,
+ordenPersonalizado: -0.94,
+ordenNoPersonalizado: -0.94,
+videoUrl: null,
+isPro: true,
+features: ["Máquina de peluches 3D con letrero iluminado", "Hasta 10 peluches con recuerdo, foto y mensaje", "Premio mayor con su nombre", "Colores de la máquina y del neón", "Carta final con foto", "Música de fondo opcional"],
+preview: "frame-premios-de-amor"
+},
+{
+id: "nuestro-planeta",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "nuestro-planeta" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "nuestro-planeta" cuando lo tengas
+name: "Nuestro Pequeño Planeta",
+tag: "Amor",
+dim: "3D",
+desc: "Un planeta con cinco lugares que son de ustedes: lo giras, tocas los corazones y descubres cada recuerdo. Al final su nombre se forma con luces y un cohete trae la carta.",
+precioPersonalizado: 3.99,
+precioNoPersonalizado: 2.99,
+ordenPersonalizado: -0.88,
+ordenNoPersonalizado: -0.88,
+videoUrl: null,
+isPro: true,
+features: ["Planeta 3D con cinco lugares para explorar", "Foto y frase en cada lugar", "Su nombre se forma con luces", "Cohete que entrega la carta", "Música de fondo opcional"],
+preview: "frame-nuestro-planeta"
+},
+{
+id: "el-estreno",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "el-estreno" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "el-estreno" cuando lo tengas
+name: "El Estreno",
+tag: "Amor",
+dim: "2D",
+desc: "Su historia convertida en película: una entrada de cine que se corta, una sala con cortinas, escenas con sus fotos, créditos finales y un póster para guardar.",
+precioPersonalizado: 2.99,
+precioNoPersonalizado: 1.99,
+ordenPersonalizado: -0.86,
+ordenNoPersonalizado: -0.86,
+videoUrl: null,
+isPro: false,
+features: ["Entrada de cine que se rasga para empezar", "Escenas con sus fotos y filtros de película", "Créditos finales y escena poscréditos", "Póster para descargar", "Candado con código opcional", "Música de fondo opcional"],
+preview: "frame-el-estreno"
+},
+{
+id: "tren-hasta-ti",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "tren-hasta-ti" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "tren-hasta-ti" cuando lo tengas
+name: "Tren hasta Ti",
+tag: "Amor",
+dim: "3D",
+desc: "Un tren de vapor cruza cinco paisajes —cerezos, mar, nieve, ciudad de noche y campo— y se detiene en cada estación para mostrar un recuerdo.",
+precioPersonalizado: 2.99,
+precioNoPersonalizado: 1.99,
+ordenPersonalizado: -0.84,
+ordenNoPersonalizado: -0.84,
+videoUrl: null,
+isPro: false,
+features: ["Tren 3D que recorre cinco paisajes", "Una estación por recuerdo, con foto y frase", "Fuegos artificiales y su nombre en el cielo", "Color del tren a elección", "Carta final", "Música de fondo opcional"],
+preview: "frame-tren-hasta-ti"
+},
+{
+id: "caso-abierto",
+pagoTakenos: null, // pega aca tu link de pago Takenos para "caso-abierto" cuando lo tengas
+pagoMeru: null, // pega aca tu link de pago Meru para "caso-abierto" cuando lo tengas
+name: "Caso Abierto",
+tag: "Sorpresa",
+dim: "2D",
+desc: "Un expediente de detective para declarar su amor: buscan pistas con una linterna, toman su huella, descubren al culpable de robar un corazón y firman la sentencia.",
+precioPersonalizado: 2.49,
+precioNoPersonalizado: 1.49,
+ordenPersonalizado: -0.82,
+ordenNoPersonalizado: -0.82,
+videoUrl: null,
+isPro: false,
+features: ["Búsqueda de pistas con linterna", "Tablero de investigación con hilos", "Huella digital, ficha del culpable y sentencia", "Firma en pantalla y respuesta por WhatsApp", "Candado con código opcional", "Música de fondo opcional"],
+preview: "frame-caso-abierto"
+},
+{
 id: "teleferico-hasta-ti",
 pagoTakenos: null, // pega aca tu link de pago Takenos para "teleferico-hasta-ti" cuando lo tengas
 pagoMeru: null, // pega aca tu link de pago Meru para "teleferico-hasta-ti" cuando lo tengas
@@ -653,8 +772,8 @@ dim: "3D",
 desc: "Un viaje en teleférico sobre una ciudad de montaña que se enciende al caer la noche: cada estación guarda un recuerdo, las luces escriben su nombre y al final llega una carta.",
 precioPersonalizado: 3.99,
 precioNoPersonalizado: 2.99,
-ordenPersonalizado: -0.8,
-ordenNoPersonalizado: -0.8,
+ordenPersonalizado: -0.9,
+ordenNoPersonalizado: -0.9,
 videoUrl: null,
 isPro: true,
 features: ["Boleto personalizable: origen, destino y precio","Viaje en teleférico sobre una ciudad de montaña","Hasta 6 estaciones con foto y mensaje","Letrero de neón y nombre escrito con luces","Fuegos artificiales opcionales","Carta final con foto","Color de la cabina y de las luces editables","Música de fondo opcional"],
