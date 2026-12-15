@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[preview] Pinta nuestro mundo</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'Cormorant Garamond',serif;color:#3d2a3a;user-select:none;-webkit-user-select:none;background:linear-gradient(#d9d2c6,#f3eee4)}
+#cielo{position:fixed;inset:0;opacity:0;background:linear-gradient(#5d4a9c,#f08aa6 55%,#ffd9a0);transition:opacity .6s}
+canvas{position:fixed;left:0;top:0;touch-action:none}
+.no{display:none!important}
+header,footer{position:fixed;left:0;right:0;text-align:center;padding:0 18px;pointer-events:none}
+header{top:calc(16px + env(safe-area-inset-top,0px))}footer{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+h1{font:400 clamp(36px,10vw,58px) 'Great Vibes',cursive}
+#frase{display:inline-block;font-size:21px;font-style:italic;padding:6px 18px;border-radius:30px;background:#fffaf0d8;margin-bottom:10px}
+#barra{width:200px;height:8px;margin:0 auto;border-radius:8px;background:#0002;overflow:hidden}#barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5c8a,#ffc94a,#5cd0a0,#5cb8ff,#a97cff)}
+button{font:italic 600 19px 'Cormorant Garamond',serif;border:0;border-radius:40px;padding:10px 26px;background:#5a2a4a;color:#fff4ea;cursor:pointer;pointer-events:auto;box-shadow:0 8px 20px #0004}
+#velo{position:fixed;inset:0;display:flex;padding:20px 16px;overflow:auto;background:#1a0a1a80}
+#caja{margin:auto;width:min(390px,100%);background:#fffaf0;border-radius:6px;padding:16px 18px 22px;text-align:center;box-shadow:0 30px 80px #0008;transform:rotate(-1.5deg)}
+#img{width:100%;max-height:42vh;object-fit:cover}
+h2{font:400 38px 'Great Vibes',cursive;color:#b0245a}#cp{white-space:pre-wrap;font-size:21px;line-height:1.55;margin:6px 0 14px}
+</style><style id="pv-hide">
+/* vista previa: solo la animacion, sin mensajes encima */
+#velo{display:none !important}
+header{display:block}
+html,body{pointer-events:none !important}
+</style>
+<script src="../protection.js"></script>
+</head><body>
+<div id="cielo"></div>
+<header><h1 id="h1"></h1></header>
+<footer><div id="frase">Antes de ti, todo se veía así.</div><br><div id="barra"><i></i></div></footer>
+<div id="velo"><div id="caja"><img id="img" class="no" alt=""><h2 id="ct">Falta color</h2><p id="cp">Pasa el dedo sobre la isla y devuélvele la vida a nuestro mundo.
+Desliza por el cielo para girarla.</p><button id="cb">Empezar a pintar</button></div></div>
+<script id="st" type="application/json">{"edit":false,"titulo":"Pinta nuestro mundo","nombre":"Mi amor","audio":"","mem":[{"n":"Bajo el cerezo","t":"Aquí me di cuenta de que eras tú.","img":""},{"n":"El puente","t":"Cruzaría cualquier cosa por ti.","img":""},{"n":"Nuestra casa","t":"Todavía no existe, pero ya la quiero contigo.","img":""},{"n":"La noche de luces","t":"Bailamos como si nadie mirara.","img":""}],"carta":"Mi mundo no era feo, solo estaba sin pintar.\nLlegaste tú y cada rincón agarró su color.\nGracias por quedarte hasta el último.","firma":"Tu persona favorita"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),D=JSON.parse($('st').textContent),T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z),PI=Math.PI,clamp=T3.MathUtils.clamp,RI=7;
+let seed=21;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const ren=new T3.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(1.7,devicePixelRatio||1));document.body.insertBefore(ren.domElement,document.querySelector('header'));
+const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(40,1,.1,200);sc.add(new T3.HemisphereLight(0xffffff,0x80608a,.75));const sol=new T3.DirectionalLight(0xffe4c4,.55);sol.position.set(-5,10,6);sc.add(sol);
+/* mascara de pintura */
+const mc=document.createElement('canvas');mc.width=mc.height=256;const mx=mc.getContext('2d'),mask=new T3.CanvasTexture(mc);mask.flipY=false;
+const U={mask:{value:mask},flood:{value:0}};
+function tinta(s){s.uniforms.mask=U.mask;s.uniforms.flood=U.flood;
+ s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 w=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw=instanceMatrix*w;\n#endif\nvW=(modelMatrix*w).xyz;');
+ s.fragmentShader='varying vec3 vW;uniform sampler2D mask;uniform float flood;\n'+s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+float nz=sin(vW.x*5.+sin(vW.z*4.))*sin(vW.z*6.+sin(vW.x*3.+vW.y*5.));float k=texture2D(mask,vW.xz/${(RI*2).toFixed(1)}+.5).r+flood;float p=smoothstep(.3,.62,k+nz*.16);
+float g=dot(gl_FragColor.rgb,vec3(.3,.59,.11));vec3 papel=vec3(.93,.9,.84)*(.6+g*.5)-.11*step(.72,fract((vW.x+vW.y*2.+vW.z)*5.))*(1.-g);
+gl_FragColor.rgb=mix(papel,gl_FragColor.rgb,p)+vec3(1.,.75,.5)*p*(1.-p)*1.4;`)}
+const M={},mat=(c,e=0)=>{let m=M[c+'|'+e];if(!m){m=M[c+'|'+e]=new T3.MeshStandardMaterial({color:c,emissive:e,flatShading:true,roughness:.8});m.onBeforeCompile=tinta}return m};
+function m(g,c,p,x=0,y=0,z=0,e){const o=new T3.Mesh(g,mat(c,e));o.position.set(x,y,z);p.add(o);return o}
+const caja=(w,h,d,c,p,x,y,z,e)=>m(new T3.BoxGeometry(w,h,d),c,p,x,y,z,e),cil=(a,b,h,c,p,x,y,z,n=10,e)=>m(new T3.CylinderGeometry(a,b,h,n),c,p,x,y,z,e),esf=(r,c,p,x,y,z,d=1,e)=>m(new T3.IcosahedronGeometry(r,d),c,p,x,y,z,e);
+const grupo=(p,x=0,y=0,z=0)=>{const g=new T3.Group();g.position.set(x,y,z);p.add(g);return g};
+function persona(p,x,z,ropa,pelo){const g=grupo(p,x,0,z);cil(.09,.22,.55,ropa,g,0,.5,0);esf(.19,0xf1b99a,g,0,.96,0,2);esf(.21,pelo,g,0,1.04,-.045,2);for(const q of[-1,1]){esf(.025,0x2a1520,g,q*.07,.98,.175,0);esf(.035,0xf08a8a,g,q*.12,.91,.145,0);cil(.05,.05,.26,0x3b3f6b,g,q*.08,.12,0,7);cil(.04,.035,.4,ropa,g,q*.19,.52,0,7).rotation.z=q*.5}return g}
+function arbol(p,x,z,cols,s=1){const g=grupo(p,x,0,z);g.scale.setScalar(s);cil(.1,.19,1.3,0x8a5a42,g,0,.65,0,8);for(let i=0;i<26;i++)esf(.2+rnd()*.25,cols[i%cols.length],g,(rnd()-.5)*1.5,1.4+rnd()*1,(rnd()-.5)*1.3,0)}
+/* isla */
+const isla=grupo(sc);cil(RI,RI-.25,.5,0x7cc45a,isla,0,-.25,0,48);cil(RI-.3,RI-1.1,.8,0xc9925a,isla,0,-.9,0,24);cil(RI-1.1,.3,4.2,0x8a6a8a,isla,0,-3.4,0,11);
+for(let i=0;i<30;i++){const a=rnd()*PI*2,r=2+rnd()*4;esf(.3+rnd()*.7,i%2?0x9a7a98:0x7a5a80,isla,Math.cos(a)*r,-1.6-rnd()*2.2*(1-r/7),Math.sin(a)*r,0)}
+cil(1.1,1.1,.04,0xe8c9a0,isla,0,.02,0,32);for(let k=0;k<4;k++)for(let i=1;i<8;i++){const a=k*PI/2+PI/4+Math.sin(i)*.08,r=.8+i*.38;cil(.2,.2,.04,0xe8c9a0,isla,Math.cos(a)*r,.02,Math.sin(a)*r,9)}
+const ZONAS=[0,1,2,3].map(k=>{const a=k*PI/2+PI/4;return V(Math.cos(a)*4.3,0,Math.sin(a)*4.3)}),giran=[];
+const zg=ZONAS.map(p=>{const g=grupo(isla,p.x,0,p.z);g.rotation.y=Math.atan2(p.x,p.z);return g});
+{const g=zg[0];arbol(g,-.5,-.8,[0xff8fb0,0xffc1d4,0xf06a98],1.25);for(const z of[0,.14])caja(1.3,.07,.12,0xb5653a,g,.3,.4,z+.1);caja(1.3,.3,.07,0xb5653a,g,.3,.68,-.02);for(const x of[-.3,.9])caja(.07,.4,.3,0x4a3050,g,x,.2,.15);persona(g,.05,.16,0x4a7fd0,0x2b1a14).position.y=.15;persona(g,.55,.16,0xe0446a,0x7a3a1c).position.y=.15}
+{const g=zg[1];cil(1.5,1.5,.06,0x4ab8e0,g,0,.03,0,32,0x0a3050);for(let i=0;i<11;i++){const u=i/10-.5;caja(.27,.09,.9,i%2?0xd8704a:0xc25a3a,g,u*2.7,.12+Math.cos(u*PI)*.55,0).rotation.z=-Math.sin(u*PI)*.55;for(const z of[-.45,.45])cil(.025,.025,.3,0x8a3a2a,g,u*2.7,.3+Math.cos(u*PI)*.55,z,6)}
+ persona(g,-.2,0,0x3fae8a,0x1a1010).position.y=.7;persona(g,.22,0,0xffa040,0x5a2c18).position.y=.7;for(const[x,z]of[[-.6,.95],[-.2,1.1],[.7,-1]]){esf(.14,0xffd23a,g,x,.14,z).scale.z=1.4;esf(.09,0xffd23a,g,x,.3,z+.14);cil(0,.04,.1,0xff7a20,g,x,.29,z+.25,5).rotation.x=PI/2}for(let i=0;i<6;i++)cil(.2,.2,.02,0x3f9a4a,g,Math.cos(i*1.9)*1.1,.07,Math.sin(i*2.7)*1.1,9)}
+{const g=zg[2];caja(1.5,1.1,1.1,0xfff0d0,g,.2,.55,-.5);const t=cil(.04,1.25,.85,0xd8455a,g,.2,1.52,-.5,4);t.rotation.y=PI/4;caja(.2,.6,.2,0x8d5a4a,g,.65,1.6,-.6);caja(.36,.65,.05,0x8a4a30,g,.2,.33,.07);for(const x of[-.3,.7]){caja(.34,.34,.05,0xffd870,g,x,.65,.07,0xc88420);caja(.03,.34,.07,0x8a4a30,g,x,.65,.08)}
+ cil(.25,.42,1.9,0xfff4e6,g,-1.4,.95,-.5,8);cil(0,.34,.4,0x5a7ad0,g,-1.4,2.1,-.5,8);const h=grupo(g,-1.4,1.75,-.14);for(let i=0;i<4;i++){const a=grupo(h);a.rotation.z=i*PI/2;caja(.2,.85,.04,0xffc94a,a,0,.5,0)}giran.push(h);for(let i=0;i<12;i++)caja(.07,.3,.05,0xffffff,g,-.9+i*.21,.15,.75);persona(g,.85,.35,0x7a60c0,0x1a1010);persona(g,1.2,.35,0xf07aa0,0x7a3a1c)}
+{const g=zg[3];cil(1.25,1.35,.2,0xd9a878,g,0,.1,0,8);for(let i=0;i<6;i++){const a=i*PI/3+.52;cil(.05,.05,1.8,0xfff4ea,g,Math.cos(a)*1.05,1.1,Math.sin(a)*1.05,7)}cil(.1,1.5,.8,0x8a4ab0,g,0,2.4,0,8);esf(.14,0xffc94a,g,0,2.92,0,1,0x8a5a00);
+ for(let i=0;i<22;i++){const a=i/22*PI*2;esf(.065,[0xff5c8a,0xffd36e,0x5cd0ff][i%3],g,Math.cos(a)*1.3,1.95+Math.sin(a*6)*.07,Math.sin(a)*1.3,0,[0x8a1030,0x8a6000,0x105080][i%3])}const d=grupo(g,0,.2,0);persona(d,-.2,0,0x2c2458,0x2b1a14);persona(d,.2,0,0xe0344f,0x6a321c);giran.push(d)}
+for(let i=0;i<34;i++){const a=rnd()*PI*2,r=2+rnd()*4.6,x=Math.cos(a)*r,z=Math.sin(a)*r;if(ZONAS.some(p=>Math.hypot(p.x-x,p.z-z)<1.9))continue;if(i%3==0)arbol(isla,x,z,[0x4fa84a,0x7cc45a,0x2f8a5a],.55+rnd()*.3);else if(i%3==1){const g=grupo(isla,x,0,z);for(let j=0;j<3;j++)cil(0,.38-j*.08,.5,0x2f7a6a,g,0,.45+j*.32,0,7);cil(.05,.06,.25,0x8a5a42,g,0,.12,0,6)}else esf(.2+rnd()*.15,0xb8a8c0,isla,x,.08,z,0).scale.y=.6}
+/* flores que crecen al pintar */
+const NF=750,fl=[],geoF=new T3.IcosahedronGeometry(.085,0);{const base=new T3.MeshStandardMaterial({flatShading:true});base.onBeforeCompile=tinta;var flores=new T3.InstancedMesh(geoF,base,NF);const c=new T3.Color(),o=new T3.Object3D();for(let i=0;i<NF;i++){const a=rnd()*PI*2,r=1.15+Math.sqrt(rnd())*5.7;fl.push({x:Math.cos(a)*r,z:Math.sin(a)*r,s:0,h:.1+rnd()*.14});flores.setColorAt(i,c.set([0xff5c8a,0xffd23a,0xffffff,0xa97cff,0xff8a3a,0x5cc8ff][i%6]));flores.setMatrixAt(i,o.matrix)}isla.add(flores)}
+const brillo=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#fff');q.addColorStop(.35,'#ffffffaa');q.addColorStop(1,'#fff0');x.fillStyle=q;x.fillRect(0,0,64,64);return new T3.CanvasTexture(c)})();
+const sprite=(c,s,p,x,y,z)=>{const a=new T3.Sprite(new T3.SpriteMaterial({map:brillo,color:c,transparent:true,depthWrite:false}));a.position.set(x,y,z);a.scale.setScalar(s);p.add(a);return a};
+const chispas=[];function chispa(x,y,z,c,n){for(let i=0;i<n;i++){const s=sprite(c,.1+rnd()*.14,sc,x,y,z);chispas.push({s,v:V((rnd()-.5)*3,1+rnd()*3,(rnd()-.5)*3),l:1.2})}}
+const aves=[0,1,2,3,4,5].map(i=>{const g=grupo(sc),al=[-1,1].map(s=>{const sh=new T3.Shape();sh.moveTo(0,0);sh.bezierCurveTo(s*.12,.28,s*.42,.25,s*.34,0);sh.bezierCurveTo(s*.36,-.18,s*.12,-.2,0,0);const o=new T3.Mesh(new T3.ShapeGeometry(sh).rotateX(-PI/2),new T3.MeshBasicMaterial({color:[0xff6f91,0xffd36e,0x5cd0ff,0xa97cff,0x6ee7a0,0xff9a5a][i],side:T3.DoubleSide}));g.add(o);return o});g.visible=false;return{g,al}});
+const corazones=ZONAS.map((p,i)=>{const sh=new T3.Shape();sh.moveTo(0,-.35);sh.bezierCurveTo(-.6,.05,-.35,.52,0,.2);sh.bezierCurveTo(.35,.52,.6,.05,0,-.35);const g=new T3.ExtrudeGeometry(sh,{depth:.12,bevelSize:.06,bevelThickness:.06,bevelSegments:3});g.center();const h=new T3.Mesh(g,new T3.MeshStandardMaterial({color:0xff3d6e,emissive:0x90102c}));h.position.set(p.x,3.8,p.z);h.visible=false;sc.add(h);return h});
+const arco=grupo(sc);[0xff5c6a,0xffa040,0xffe04a,0x6ee78a,0x5cc8ff,0x9a7cff].forEach((c,i)=>arco.add(new T3.Mesh(new T3.TorusGeometry(8.2-i*.22,.11,8,80,PI),new T3.MeshBasicMaterial({color:c,transparent:true,opacity:.85}))));arco.visible=false;
+/* estado */
+let fase=0,t=0,prev=0,az=0,arr=null,ultimo=null,pintando=false,vistos=new Set(),zona=-1,tz=0,fin=0,cobertura=0,musica,tecl,alcerrar;
+const puntos=[];for(let x=-6.4;x<=6.4;x+=.8)for(let z=-6.4;z<=6.4;z+=.8)if(Math.hypot(x,z)<6.4)puntos.push([x,z]);
+const lee=(x,z)=>pix[((z/14+.5)*256|0)*1024+((x/14+.5)*256|0)*4]/255;let pix=mx.getImageData(0,0,256,256).data,sucio=false;
+function brocha(x,z){const u=(x/14+.5)*256,v=(z/14+.5)*256,r=25,q=mx.createRadialGradient(u,v,2,u,v,r);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.55,'rgba(255,255,255,.55)');q.addColorStop(1,'rgba(255,255,255,0)');mx.fillStyle=q;mx.fillRect(u-r,v-r,r*2,r*2);sucio=true}
+mx.fillStyle='#000';mx.fillRect(0,0,256,256);
+const ray=new T3.Raycaster(),plano=new T3.Plane(V(0,1,0),-.2);
+function toque(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const p=V(0,0,0);return ray.ray.intersectPlane(plano,p)&&Math.hypot(p.x,p.z)<RI+.3?p:null}
+function modal(tit,txt,boton,img,fn,escribe){$('velo').classList.remove('no');$('ct').textContent=tit;$('cb').textContent=boton;$('img').classList.toggle('no',!img);if(img)$('img').src=img;alcerrar=fn;clearInterval(tecl);let n=0;$('cp').textContent=escribe?'':txt;if(escribe)tecl=setInterval(()=>{$('cp').textContent=txt.slice(0,++n);if(n>=txt.length)clearInterval(tecl)},35)}
+$('cb').onclick=()=>{$('velo').classList.add('no');if(fase==0){fase=1;$('frase').textContent='Pinta la isla con el dedo';if(D.audio){musica=new Audio(D.audio);musica.loop=true;musica.play()}}const f=alcerrar;alcerrar=null;f&&f()};
+function abrir(i){zona=i;const r=D.mem[i];setTimeout(()=>modal(r.n,r.t,'Seguir pintando',r.img,()=>{vistos.add(i);zona=-1;$('frase').textContent=vistos.size<4?vistos.size+' de 4 recuerdos con color':'¡Nuestro mundo está completo!';if(vistos.size==4){fase=2;fin=0}}),1200)}
+const cv=ren.domElement;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const p=toque(e);arr=e.clientX;ultimo=p;pintando=!!p&&fase>0;
+ if(fase>0&&zona<0){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const h=ray.intersectObjects(corazones.filter(c=>c.visible))[0];if(h){pintando=false;arr=null;return abrir(corazones.indexOf(h.object))}}if(pintando)brocha(p.x,p.z)};
+cv.onpointermove=e=>{if(arr===null)return;if(pintando){const p=toque(e);if(p){const n=ultimo?Math.ceil(p.distanceTo(ultimo)/.35):1;for(let i=1;i<=n;i++){const q=ultimo?ultimo.clone().lerp(p,i/n):p;brocha(q.x,q.z)}ultimo=p;if(Math.random()<.5)chispa(p.x,.3,p.z,[0xff5c8a,0xffc94a,0x5cd0a0,0xa97cff][Math.random()*4|0],1)}}else az-=(e.clientX-arr)*.008;arr=e.clientX};
+cv.onpointerup=cv.onpointercancel=()=>{arr=null;pintando=false;ultimo=null};
+function resize(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+const obj=new T3.Object3D(),mira=V(0,0,0);
+function loop(ms){const dt=Math.min(.05,(ms-prev)/1000);prev=ms;t+=dt;
+ if(sucio){mask.needsUpdate=true;pix=mx.getImageData(0,0,256,256).data;sucio=false;
+  cobertura=puntos.filter(([x,z])=>lee(x,z)>.45).length/puntos.length;
+  if(fase==1)ZONAS.forEach((p,i)=>{if(corazones[i].visible)return;let n=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(lee(p.x+a*.9,p.z+b*.9)>.45)n++;if(n>=6){corazones[i].visible=true;chispa(p.x,3.8,p.z,0xff5c8a,40);$('frase').textContent='¡Toca el corazón que apareció!';navigator.vibrate?.(60)}})}
+ $('barra').firstChild.style.width=Math.max(cobertura,fase==2?U.flood.value:0)*100+'%';$('cielo').style.opacity=Math.min(1,cobertura*.9+U.flood.value);
+ fl.forEach((f,i)=>{const o=lee(f.x,f.z)>.4||fase==2?1:0;f.s+=(o-f.s)*Math.min(1,dt*3);const s=.001+f.s*(1+Math.sin(f.s*PI)*.8);obj.position.set(f.x+Math.sin(t*2+i)*.015,f.h*f.s,f.z);obj.scale.setScalar(s);obj.rotation.y=i;obj.updateMatrix();flores.setMatrixAt(i,obj.matrix)});flores.instanceMatrix.needsUpdate=true;
+ giran[0].rotation.z+=dt*(lee(ZONAS[2].x,ZONAS[2].z)>.4?1.6:0);giran[1].rotation.y+=dt*(lee(ZONAS[3].x,ZONAS[3].z)>.4?1:0);
+ aves.forEach((a,i)=>{a.g.visible=cobertura>.12*(i+1);const u=t*(.3+i*.04)+i*2;a.g.position.set(Math.cos(u)*(3+i*.6),2.6+Math.sin(u*2.5)*.5+i*.2,Math.sin(u)*(3+i*.6));a.g.rotation.y=-u;a.al.forEach((w,j)=>w.rotation.z=(j?1:-1)*(.2+Math.abs(Math.sin(t*12+i))))});
+ corazones.forEach((h,i)=>{h.position.y=3.8+Math.sin(t*3+i)*.18;h.rotation.y=t*1.5;h.scale.setScalar(vistos.has(i)?.6:1+Math.sin(t*5)*.1)});
+ for(let i=chispas.length-1;i>=0;i--){const c=chispas[i];c.l-=dt;c.v.y-=dt*3;c.s.position.addScaledVector(c.v,dt);c.s.material.opacity=Math.max(0,c.l);if(c.l<=0){sc.remove(c.s);c.s.material.dispose();chispas.splice(i,1)}}
+ if(fase==2){fin+=dt;U.flood.value=Math.min(1,fin/3);arco.visible=fin>1.5;arco.scale.setScalar(Math.min(1,(fin-1.5)/2)||.001);if(Math.random()<dt*7){const a=Math.random()*PI*2;chispa(Math.cos(a)*5,3+Math.random()*4,Math.sin(a)*5,[0xff5c8a,0xffc94a,0x5cd0ff][Math.random()*3|0],22)}
+  $('frase').textContent=D.nombre+', tú le diste color a todo';if(fin>8&&fin-dt<=8)modal('Para '+D.nombre,D.carta+'\n\n— '+D.firma,'Ver nuestro mundo',null,null,true)}
+ if(arr===null&&zona<0)az+=dt*(fase==1?.03:.15);
+ const th=Math.tan(20*PI/180)*cam.aspect;let d=Math.max(23,7.3/th),a=az,l=V(0,.3,0),el=.68;
+ if(zona>=0){d=Math.max(10,2.6/th);a=Math.atan2(ZONAS[zona].x,ZONAS[zona].z);l=ZONAS[zona].clone().setY(1);el=.42}
+ arco.rotation.y=az;const p=V(l.x+Math.sin(a)*Math.cos(el)*d,l.y+Math.sin(el)*d,l.z+Math.cos(a)*Math.cos(el)*d);cam.position.lerp(p,Math.min(1,dt*(zona>=0?2.5:5)));mira.lerp(l,Math.min(1,dt*3));cam.lookAt(mira);
+ isla.position.y=0;ren.render(sc,cam);requestAnimationFrame(loop)}
+const textos=()=>{$('h1').textContent=D.titulo};
+sucio=true;addEventListener('resize',resize);resize();textos();cam.position.set(0,16,22);requestAnimationFrame(loop);
+</script><script>
+(function(){
+function at(ms,f){setTimeout(f,ms)}
+function run(){
+ try{$('cb').click()}catch(e){}
+ var k=0,N=520,iv=setInterval(function(){
+  for(var a=0;a<2;a++){var r=.4+6.2*Math.min(1,k/N),an=k*.55+a*Math.PI,x=Math.cos(an)*r,z=Math.sin(an)*r;try{brocha(x,z);if(k%3==0)chispa(x,.3,z,0xffc94a,1)}catch(e){}}
+  k++;if(k>N+40){clearInterval(iv)}
+ },55);
+ at(33000,function(){try{fase=2;fin=0}catch(e){}});
+ at(52000,function(){location.reload()});
+}
+if(document.readyState==='complete')setTimeout(run,900);else addEventListener('load',function(){setTimeout(run,900)});
+})();
+</script>
+</body></html>
