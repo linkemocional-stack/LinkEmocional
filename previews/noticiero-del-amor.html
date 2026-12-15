@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[preview] Noticiero del amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#050916;color:#fff;font-family:Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#tv{position:fixed;top:0;bottom:0;left:50%;width:min(100%,520px);transform:translateX(-50%);display:flex;flex-direction:column;overflow:hidden;background:#07102a}
+#arriba{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 8px;z-index:3;background:linear-gradient(#000a,transparent)}
+#logo{font:700 17px Oswald,sans-serif;background:linear-gradient(135deg,#ff2d55,#a1124a);padding:5px 10px;border-radius:4px;text-transform:uppercase;box-shadow:0 0 16px #ff2d5588;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+#vivo{font:700 12px Oswald,sans-serif;background:#fff;color:#c4123f;padding:3px 7px;border-radius:3px;animation:par 1s steps(2) infinite}
+@keyframes par{50%{opacity:.35}}
+#hora{margin-left:auto;font:500 15px Oswald,sans-serif}
+.mini{background:#0008;color:#fff;border:1px solid #fff4;border-radius:50%;width:32px;height:32px;cursor:pointer}
+#esc{flex:1;position:relative;overflow:hidden;min-height:0}
+.f{position:absolute;inset:0;animation:entra .7s cubic-bezier(.2,.9,.3,1)}
+@keyframes entra{from{opacity:0;transform:scale(1.12);filter:brightness(3) blur(8px)}}
+#cortina{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(100deg,#ff2d55 0 33%,#fff 33% 38%,#1b4bd8 38%);transform:translateX(110%)}
+#cortina.ya{animation:cor .8s ease-in-out}
+@keyframes cor{from{transform:translateX(-110%) skewX(-14deg)}to{transform:translateX(110%) skewX(-14deg)}}
+#tercio{position:relative;z-index:3;transform:translateX(0);min-height:92px}
+#tercio.ya>*{animation:sube .6s cubic-bezier(.2,1.2,.4,1) backwards}#tercio.ya>*:nth-child(2){animation-delay:.15s}
+@keyframes sube{from{transform:translateX(-105%)}}
+#cinta{display:inline-block;font:700 13px Oswald;background:#ffd23a;color:#111;padding:3px 12px;text-transform:uppercase;letter-spacing:1px}
+#titular{background:linear-gradient(90deg,#fff,#e8eefc);color:#0a1433;font:700 clamp(19px,5.4vw,25px)/1.2 Oswald,sans-serif;padding:9px 14px;border-left:8px solid #ff2d55;min-height:66px;display:flex;align-items:center;text-transform:uppercase}
+#ticker{background:#c4123f;font:500 14px Oswald;white-space:nowrap;overflow:hidden;padding:6px 0;z-index:3}
+#ticker span{display:inline-block;padding-left:100%;animation:cor2 30s linear infinite}
+@keyframes cor2{to{transform:translateX(-100%)}}
+#abajo{display:flex;gap:8px;align-items:center;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#050916;z-index:3}
+#barra{flex:1;display:flex;gap:3px}#barra i{flex:1;height:4px;background:#fff3;border-radius:3px;overflow:hidden}#barra b{display:block;height:100%;width:0;background:#ffd23a}
+.btn{font:700 15px Oswald;text-transform:uppercase;border:0;border-radius:6px;padding:10px 18px;background:#ffd23a;color:#111;cursor:pointer}
+.btn.r{background:#ff2d55;color:#fff}
+.no{display:none!important}
+/* estudio */
+.studio{background:radial-gradient(circle at 50% 35%,#2456c8,#0a1a52 55%,#050a20)}
+.anillo{position:absolute;left:50%;top:32%;width:130%;aspect-ratio:1;border:1px solid #7fb4ff44;border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg);animation:gira 14s linear infinite}
+@keyframes gira{to{transform:translate(-50%,-50%) rotateX(72deg) rotate(360deg)}}
+.anillo:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px dashed #7fb4ff33}
+.pantalla{position:absolute;right:4%;top:5%;width:54%;aspect-ratio:4/3;border:4px solid #cfe0ff;border-radius:8px;overflow:hidden;box-shadow:0 0 40px #5c9cff99;transform:perspective(600px) rotateY(-12deg)}
+.kb{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.22) translate(-3%,-2%)}}
+#ancla{position:absolute;left:0;bottom:0;width:78%;max-height:74%}
+.mesa{position:absolute;left:-4%;right:-4%;bottom:0;height:17%;background:linear-gradient(#e9f0ff,#8aa6dd 8%,#152a66 9%,#0a1538);border-radius:50% 50% 0 0/22px 22px 0 0;text-align:center;font:700 22px Oswald;letter-spacing:6px;padding-top:7%;color:#ffd23a}
+#boca{transform-origin:100px 118px}.hablando #boca{animation:habla .22s infinite alternate}@keyframes habla{from{transform:scaleY(.25)}to{transform:scaleY(1.25)}}
+.ojo{transform-origin:center;transform-box:fill-box;animation:parpa 4s infinite}@keyframes parpa{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+/* reportaje */
+.full{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;background:#000b;border-left:5px solid #ff2d55;font:500 15px Oswald;padding:6px 12px;text-transform:uppercase}
+.rec{position:absolute;right:12px;top:14px;font:700 13px Oswald;color:#fff}.rec:before{content:"● ";color:#ff2d55}
+.marco{position:absolute;inset:10px;pointer-events:none;--c:#fff9;background:linear-gradient(var(--c) 0 0) 0 0/30px 3px,linear-gradient(var(--c) 0 0) 0 0/3px 30px,linear-gradient(var(--c) 0 0) 100% 0/30px 3px,linear-gradient(var(--c) 0 0) 100% 0/3px 30px,linear-gradient(var(--c) 0 0) 0 100%/30px 3px,linear-gradient(var(--c) 0 0) 0 100%/3px 30px,linear-gradient(var(--c) 0 0) 100% 100%/30px 3px,linear-gradient(var(--c) 0 0) 100% 100%/3px 30px;background-repeat:no-repeat}
+.cen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:18px;background:radial-gradient(circle at 50% 30%,#1d3f9c,#07102a 75%);overflow:auto}
+.cen h2{font:700 30px Oswald;text-transform:uppercase;line-height:1.1}
+.cita{width:100%;background:#fff;color:#0a1433;border-radius:14px;padding:14px;display:flex;gap:12px;text-align:left;box-shadow:0 14px 34px #0008;animation:sube .7s backwards}
+.cita .av{flex:0 0 58px;height:58px;border-radius:50%;font-size:32px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd23a,#ff2d55)}
+.cita p{font:italic 500 16px/1.35 'Playfair Display',serif}.cita small{font:600 12px Inter;color:#c4123f;text-transform:uppercase}
+.dias{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}.dia{background:#ffffff1c;border:1px solid #fff3;border-radius:12px;padding:8px;font-size:13px;animation:sube .6s backwards}.dia u{display:block;text-decoration:none;font-size:34px;animation:flota 2s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-6px)}}
+.marcador{display:flex;justify-content:space-between;align-items:center;width:100%;background:#000a;border:2px solid #ffd23a;border-radius:10px;padding:10px 16px;font:500 17px Oswald;text-transform:uppercase;animation:sube .6s backwards}.marcador b{font:700 36px Oswald;color:#ffd23a}
+.mapa{background:#0b2350 radial-gradient(#4f86d955 1.5px,transparent 2px) 0 0/14px 14px}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.conf{position:absolute;top:-20px;width:9px;height:14px;z-index:4;animation:cae linear forwards}@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+.diario{justify-content:center;background:#1a1a24;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto;padding:12px}
+.diario canvas{width:auto;max-width:92%;max-height:calc(100% - 100px);min-height:0;box-shadow:0 20px 50px #000c;animation:gira2 1.2s cubic-bezier(.2,.8,.3,1)}@keyframes gira2{from{transform:rotate(900deg) scale(0)}}
+#ini{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:#000}
+#ruido{position:absolute;inset:0;width:100%;height:100%;opacity:.28}
+#ini div{position:relative;font:700 34px/1.15 Oswald;text-transform:uppercase;text-shadow:3px 0 #ff2d55,-3px 0 #2dd4ff;animation:tem .25s infinite alternate}@keyframes tem{to{transform:translateX(2px)}}
+#ini button{position:relative}
+</style><style id="pv-hide">
+/* vista previa: solo la animacion, sin mensajes encima */
+#ini{display:none !important}
+#voz,#sig{display:none !important}
+html,body{pointer-events:none !important}
+</style>
+<script src="../protection.js"></script>
+</head><body>
+<div id="tv">
+ <div id="arriba"><span id="logo"></span><span id="vivo">EN VIVO</span><span id="hora"></span><button class="mini" id="voz" aria-label="Voz">🔊</button></div>
+ <div id="esc"><div id="cortina"></div></div>
+ <div id="tercio"><span id="cinta"></span><div id="titular"></div></div>
+ <div id="ticker"><span></span></div>
+ <div id="abajo"><div id="barra"></div><button class="btn" id="sig">Siguiente ›</button></div>
+</div>
+<div id="ini"><canvas id="ruido" width="120" height="200"></canvas><div>Interrumpimos<br>su programación</div><button class="btn r" id="go">📺 Ver la noticia</button></div>
+<script id="st" type="application/json">{"edit": false, "canal": "Canal Amor 24", "ella": "Valeria", "el": "Mateo", "fecha": "14 de febrero", "lugar": "La Paz", "titular": "¡Confirmado! Están perdidamente enamorados", "audio": "", "mem": [{"t": "El día que se conocieron", "d": "Testigos aseguran que nadie imaginaba lo que venía.", "img": ""}, {"t": "La primera cita", "d": "Fuentes confirman que los nervios eran evidentes.", "img": ""}, {"t": "Hoy", "d": "Se les ve más juntos que nunca.", "img": ""}], "carta": "Los noticieros solo cuentan lo urgente.\nY para mí no hay nada más urgente que decirte que te quiero, hoy, con fecha y hora, para que quede registrado.", "firma": "Mateo", "entL": [{"em": "😎", "who": "El mejor amigo", "say": "Desde que está contigo, ya ni contesta los mensajes."}, {"em": "👩", "who": "La mamá", "say": "Yo lo sabía desde antes que ellos."}, {"em": "🐶", "who": "El perro del barrio", "say": "Guau. (Traducción: hacen linda pareja)"}], "climaL": [{"day": "Lunes", "ico": "☀️", "fc": "Soleado con besos"}, {"day": "Martes", "ico": "🌈", "fc": "Abrazos dispersos"}, {"day": "Miércoles", "ico": "🔥", "fc": "Ola de calor a tu lado"}, {"day": "Jueves", "ico": "💘", "fc": "Lluvia de amor"}], "statsL": [{"lab": "Besos", "num": "1482"}, {"lab": "Abrazos", "num": "3120"}, {"lab": "Peleas por la comida", "num": "7"}, {"lab": "Veces que te extrañé", "num": "9999"}]}</script>
+<script>
+const $=i=>document.getElementById(i),esc=$('esc');let D=JSON.parse($('st').textContent);
+D=(function(o){var j=function(a,f){return(a||[]).map(f).join('\n')},c=function(x){return String(x==null?'':x).replace(/\|/g,'/').replace(/\n/g,' ')};
+o.ent=j(o.entL,function(x){return[c(x.em),c(x.who),c(x.say)].join(' | ')});o.clima=j(o.climaL,function(x){return[c(x.day),c(x.ico),c(x.fc)].join(' | ')});o.stats=j(o.statsL,function(x){return[c(x.lab),c(x.num)].join(' | ')});return o})(D);
+const h=(s)=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lineas=k=>D[k].split('\n').filter(Boolean).map(l=>l.split('|').map(x=>x.trim()));
+let n=-1,seg=[],voz=true,musica,tIni=0,dur=0,auto=false,stream,fotos=[],portada;
+function demo(i){const c=document.createElement('canvas');c.width=640;c.height=800;const x=c.getContext('2d'),P=[['#2b1b55','#ff7a73','#ffd58a'],['#1f5a99','#f7a7c4','#ffe9c9'],['#070b26','#2c3b7a','#c884d4']][i%3],g=x.createLinearGradient(0,0,0,800);P.forEach((v,k)=>g.addColorStop(k/2,v));x.fillStyle=g;x.fillRect(0,0,640,800);x.fillStyle='#fff3cc';x.shadowColor='#ffd';x.shadowBlur=60;x.beginPath();x.arc([460,170,440][i%3],[430,240,200][i%3],80,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#190a26';x.beginPath();x.moveTo(0,800);x.lineTo(0,640);x.quadraticCurveTo(320,540,640,660);x.lineTo(640,800);x.fill();[[270,480],[370,510]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,42,0,7);x.fill();x.beginPath();x.moveTo(a-65,660);x.quadraticCurveTo(a,b-10,a+65,660);x.fill()});return c.toDataURL('image/jpeg',.85)}
+const foto=i=>D.mem[i%D.mem.length].img||fotos[i%3];
+const ancla=()=>`<svg id="ancla" viewBox="0 0 200 230" preserveAspectRatio="xMidYMax meet">
+<path d="M52 98Q40 20 100 24Q164 22 150 104Q170 150 140 160L60 160Q34 146 52 98Z" fill="#3b2016"/>
+<path d="M22 230Q30 158 78 146L100 160L122 146Q172 158 180 230Z" fill="#1d3f9c"/><path d="M78 146L100 200L122 146L100 160Z" fill="#fff"/><path d="M78 146L68 176L100 206M122 146L132 176L100 206" fill="none" stroke="#0c1f57" stroke-width="5"/>
+<rect x="88" y="122" width="24" height="32" rx="10" fill="#d99b76"/><ellipse cx="100" cy="90" rx="40" ry="47" fill="#f2bd96"/>
+<path d="M59 88Q56 40 102 41Q146 42 141 90Q126 74 120 58Q98 80 59 88Z" fill="#4a281a"/>
+<g class="ojo"><ellipse cx="84" cy="92" rx="5" ry="6" fill="#2a1410"/><circle cx="86" cy="90" r="1.8" fill="#fff"/></g><g class="ojo"><ellipse cx="116" cy="92" rx="5" ry="6" fill="#2a1410"/><circle cx="118" cy="90" r="1.8" fill="#fff"/></g>
+<path d="M76 80Q84 76 92 80M108 80Q116 76 124 80" stroke="#3b2016" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M100 96q-4 12 2 12" stroke="#c98662" stroke-width="2" fill="none"/>
+<circle cx="74" cy="108" r="8" fill="#ff7d8a" opacity=".4"/><circle cx="126" cy="108" r="8" fill="#ff7d8a" opacity=".4"/><path id="boca" d="M88 117Q100 113 112 117Q100 132 88 117Z" fill="#c4254f"/>
+<circle cx="60" cy="104" r="4" fill="#ffd23a"/><circle cx="140" cy="104" r="4" fill="#ffd23a"/><rect x="66" y="196" width="22" height="9" rx="4" fill="#222"/><circle cx="77" cy="200" r="3" fill="#ff2d55"/></svg>`;
+function decir(txt){speechSynthesis?.cancel();esc.classList.remove('hablando');if(!voz||!window.SpeechSynthesisUtterance){esc.classList.add('hablando');setTimeout(()=>esc.classList.remove('hablando'),2500);return}
+ const u=new SpeechSynthesisUtterance(txt.replace(/\p{Extended_Pictographic}/gu,''));u.lang='es-US';u.rate=1.02;u.pitch=1.1;u.onstart=()=>{esc.classList.add('hablando');if(musica)musica.volume=.25};u.onend=u.onerror=()=>{esc.classList.remove('hablando');if(musica)musica.volume=1};speechSynthesis.speak(u)}
+function confeti(q=80){for(let i=0;i<q;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#ff2d55','#ffd23a','#2dd4ff','#7cf29a','#fff'][i%5]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()}s`;esc.append(c);setTimeout(()=>c.remove(),5500)}}
+function armar(){seg=[];const P=D.ella+' y '+D.el;
+ seg.push({c:'Última hora',t:D.titular,v:`Muy buenas noches. Interrumpimos la programación con una noticia de último momento. ${D.titular}. Hablamos de ${P}.`,h:()=>`<div class="f studio"><div class="anillo"></div><div class="pantalla"><img class="kb" src="${foto(0)}"></div>${ancla()}<div class="mesa">NOTICIAS</div></div>`});
+ D.mem.forEach((m,i)=>seg.push({c:'Los hechos · parte '+(i+1),t:m.t,v:m.t+'. '+m.d,h:()=>`<div class="f"><img class="full kb" src="${foto(i)}"><div class="marco"></div><div class="tag">${h(m.d)}</div><div class="rec" style="top:auto;bottom:16px">ARCHIVO EXCLUSIVO</div></div>`}));
+ seg.push({c:'Enviado especial',t:'El lugar de los hechos: '+D.lugar,v:`Nuestro enviado especial confirma que todo ocurrió en ${D.lugar}, el ${D.fecha}.`,h:()=>`<div class="f mapa"><svg viewBox="0 0 300 360" width="100%" height="100%"><path d="M40 320C40 240 140 300 120 210S210 190 180 130S150 80 150 120" fill="none" stroke="#ffd23a" stroke-width="5" stroke-dasharray="600" stroke-dashoffset="600"><animate attributeName="stroke-dashoffset" to="0" dur="3s" fill="freeze"/></path><circle cx="40" cy="320" r="9" fill="#2dd4ff"/><circle cx="150" cy="120" r="12" fill="none" stroke="#ff2d55" stroke-width="3"><animate attributeName="r" values="12;60" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle><text x="150" y="132" font-size="46" text-anchor="middle">📍</text><text x="150" y="70" fill="#fff" font-size="26" font-family="Oswald" text-anchor="middle">${h(D.lugar.toUpperCase())}</text></svg><div class="tag">${h(D.fecha)}</div></div>`});
+ const E=lineas('ent');seg.push({c:'Entrevistas exclusivas',t:'Los testigos rompen el silencio',v:'Hablan los testigos. '+E.map(e=>e[1]+' declara: '+e[2]).join('. '),h:()=>`<div class="f cen">${E.map((e,i)=>`<div class="cita" style="animation-delay:${i*1.6}s"><span class="av">${h(e[0]||'')}</span><div><small>${h(e[1]||'')}</small><p>“${h(e[2]||'')}”</p></div></div>`).join('')}</div>`});
+ const C=lineas('clima');seg.push({c:'El tiempo',t:'Pronóstico: amor en toda la región',v:'Y ahora el pronóstico del tiempo. '+C.map(c=>c[0]+', '+c[2]).join('. '),h:()=>`<div class="f cen" style="background:linear-gradient(#3fa9f5,#b06bd8)"><h2>Clima del corazón</h2><div class="dias">${C.map((c,i)=>`<div class="dia" style="animation-delay:${i*.35}s"><b>${h(c[0]||'')}</b><u>${h(c[1]||'')}</u>${h(c[2]||'')}</div>`).join('')}</div><h2>100 % de probabilidad de ti</h2></div>`});
+ const S=lineas('stats');seg.push({c:'Deportes',t:'Las estadísticas de la temporada',v:'En deportes, estas son las cifras de la pareja. '+S.map(s=>s[0]+', '+s[1]).join('. '),h:()=>`<div class="f cen" style="background:repeating-linear-gradient(90deg,#14693a 0 40px,#187a44 40px 80px)"><h2>🏆 Campeones del amor</h2>${S.map((s,i)=>`<div class="marcador" style="animation-delay:${i*.3}s">${h(s[0]||'')}<b data-n="${+s[1]||0}">0</b></div>`).join('')}</div>`,despues:()=>{const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/2500);esc.querySelectorAll('[data-n]').forEach(b=>b.textContent=Math.round(b.dataset.n*k));if(k<1)requestAnimationFrame(f)})()}});
+ seg.push({c:'⚠ Señal en directo',t:'Tenemos imágenes de '+D.ella,espera:true,v:`Atención. Nos informan que ${D.ella} está viendo esta noticia en este preciso momento. Vamos en vivo.`,h:()=>`<div class="f cen"><div style="position:relative;width:100%;flex:1;min-height:200px;border:3px solid #ff2d55;border-radius:10px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center" id="cam"><button class="btn r" id="abrirCam">🎥 Conectar cámara en vivo</button></div></div>`,despues:()=>{$('abrirCam').onclick=async()=>{const c=$('cam');try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});c.innerHTML='<video autoplay playsinline muted></video>';c.firstChild.srcObject=stream}catch(e){c.innerHTML='<div style="font-size:90px">🥰</div>'}c.insertAdjacentHTML('beforeend',`<div class="marco"></div><div class="rec">EN DIRECTO</div><div class="tag">${h(D.ella)}, la persona más linda de ${h(D.lugar)}</div>`);confeti();decir('Ahí está. Qué persona tan linda. Sin palabras en el estudio.')}}});
+ seg.push({c:'Pregunta en vivo',t:'¿Quieres seguir siendo noticia conmigo?',espera:true,sinSig:true,v:`${D.ella}, tenemos una pregunta para ti. ¿Quieres seguir siendo noticia junto a ${D.el}?`,h:()=>`<div class="f cen"><div style="font-size:80px;animation:flota 1.6s infinite">💍💘</div><h2>${h(D.ella)}, tu declaración</h2><button class="btn r" id="si" style="font-size:24px;padding:16px 46px">¡Sí, quiero!</button><button class="btn" id="nop">No</button></div>`,despues:()=>{let k=0;const no=$('nop');no.onpointerdown=no.onclick=e=>{e.preventDefault();k++;no.style.transform=`translate(${(k%2?1:-1)*(60+Math.random()*60)}px,${(Math.random()-.3)*90}px) scale(${Math.max(.4,1-k*.12)})`;$('si').style.transform=`scale(${1+k*.09})`;no.textContent=['¿Segura?','Error de señal','Censurado','Inténtalo otra vez'][k%4]};$('si').onclick=()=>{confeti(160);decir('¡Dijo que sí! Celebración en todo el país.');$('titular').textContent='¡Dijo que sí! Fiesta nacional';setTimeout(()=>ir(n+1),3200)}}});
+ seg.push({c:'Edición impresa',t:'Ya está en los puestos de revistas',espera:true,sinSig:true,v:'Y así quedará en la historia. Esta es la portada de mañana.',h:()=>`<div class="f diario"><canvas id="diario" width="900" height="1300"></canvas><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="guardar">⬇ Guardar portada</button><button class="btn r" id="editorial">Leer editorial</button><button class="btn" id="otra">Repetir</button></div></div>`,despues:()=>{periodico();confeti();$('guardar').onclick=()=>{const a=document.createElement('a');a.href=$('diario').toDataURL('image/png');a.download='portada.png';a.click()};$('otra').onclick=()=>ir(0);$('editorial').onclick=()=>{$('titular').textContent='Editorial de '+D.firma;const d=document.createElement('div');d.className='f cen';d.style.cssText='background:#f6f0e2;color:#1c1420;justify-content:flex-start;z-index:4';d.innerHTML=`<h2 style="font-family:'Playfair Display'">Editorial</h2><p style="white-space:pre-wrap;font:500 19px/1.6 'Playfair Display';text-align:left">${h(D.carta)}</p><b style="align-self:flex-end;font:italic 800 22px 'Playfair Display'">— ${h(D.firma)}</b><button class="btn r">Cerrar</button>`;esc.append(d);d.querySelector('button').onclick=()=>d.remove();decir(D.carta)}}});
+}
+function periodico(){const c=$('diario'),x=c.getContext('2d');x.fillStyle='#f4eddc';x.fillRect(0,0,900,1300);for(let i=0;i<5000;i++){x.fillStyle='#6a543018';x.fillRect(Math.random()*900,Math.random()*1300,2,2)}x.fillStyle='#17121a';x.textAlign='center';x.font="800 82px 'Playfair Display',serif";x.fillText('EL DIARIO DEL AMOR',450,105,840);x.fillRect(30,128,840,6);x.font="600 24px Inter,sans-serif";x.fillText(`${D.lugar}  ·  ${D.fecha}  ·  Edición especial  ·  Precio: un beso`,450,170,840);x.fillRect(30,190,840,2);
+ const partir=(t,w,y,lh)=>{let l='';for(const p of t.split(' ')){if(x.measureText(l+p).width>w&&l){x.fillText(l,450,y);y+=lh;l=''}l+=p+' '}x.fillText(l,450,y);return y+lh};x.font="700 70px Oswald,sans-serif";let y=partir(D.titular.toUpperCase(),840,275,80);x.font="italic 500 32px 'Playfair Display',serif";y=partir(`${D.ella} y ${D.el} confirman lo que todos sospechaban`,800,y-8,40);
+ const im=new Image();im.onload=()=>{const alto=1060-y,k=Math.max(840/im.width,alto/im.height);x.save();x.beginPath();x.rect(30,y,840,alto);x.clip();x.drawImage(im,450-im.width*k/2,y+alto/2-im.height*k/2,im.width*k,im.height*k);x.restore();x.lineWidth=4;x.strokeRect(30,y,840,alto);const S=lineas('stats').slice(0,3);S.forEach((s,i)=>{x.fillStyle='#c4123f';x.font="700 62px Oswald,sans-serif";x.fillText(s[1],170+i*280,1160);x.fillStyle='#17121a';x.font="600 22px Inter,sans-serif";x.fillText(s[0],170+i*280,1195,260)});x.fillRect(30,1220,840,2);x.font="italic 500 28px 'Playfair Display',serif";x.fillText('“Sin ti no habría noticia”  —  '+D.firma,450,1265,820)};im.src=foto(D.mem.length-1)}
+function ir(i){if(i<0||i>=seg.length)return;stream?.getTracks().forEach(t=>t.stop());stream=null;n=i;const s=seg[i];const c=$('cortina');c.classList.remove('ya');c.offsetWidth;c.classList.add('ya');
+ setTimeout(()=>{if(n!=i)return;esc.querySelectorAll('.f,.conf').forEach(e=>e.remove());esc.insertAdjacentHTML('beforeend',s.h());$('cinta').textContent=s.c;$('titular').textContent=s.t;const T=$('tercio');T.classList.remove('ya');T.offsetWidth;T.classList.add('ya');$('sig').classList.toggle('no',!!s.sinSig);s.despues?.();decir(s.v);tIni=performance.now();dur=Math.max(6000,s.v.length*(voz?78:55)+1500);auto=!s.espera},340)}
+function tick(){const ahora=performance.now();[...$('barra').children].forEach((e,i)=>e.firstChild.style.width=(i<n?100:i>n?0:auto?Math.min(100,(ahora-tIni)/dur*100):100)+'%');if(auto&&ahora-tIni>dur&&!(voz&&window.speechSynthesis?.speaking)){auto=false;ir(n+1)}$('hora').textContent=new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});requestAnimationFrame(tick)}
+function preparar(){armar();$('logo').textContent=D.canal;$('barra').innerHTML=seg.map(()=>'<i><b></b></i>').join('');$('ticker').firstElementChild.textContent=['ÚLTIMA HORA: '+D.ella+' sonríe y el país se paraliza','BOLSA: suben las acciones de los abrazos','ALERTA: se reportan mariposas en el estómago en '+D.lugar,'EXPERTOS: no hay cura conocida para lo que siente '+D.el].join('     ◆     ')}
+$('go').onclick=()=>{$('ini').classList.add('no');if(D.audio){musica=new Audio(D.audio);musica.loop=true;musica.play()}ir(0)};
+$('sig').onclick=()=>{auto=false;ir(n+1)};esc.onclick=e=>{if(!e.target.closest('button')&&seg[n]&&!seg[n].espera){auto=false;ir(n+1)}};
+$('voz').onclick=()=>{voz=!voz;$('voz').textContent=voz?'🔊':'🔇';if(!voz){speechSynthesis?.cancel();esc.classList.remove('hablando')}};
+{const x=$('ruido').getContext('2d');setInterval(()=>{if($('ini').classList.contains('no'))return;const d=x.createImageData(120,200);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0)},70)}
+fotos=[0,1,2].map(demo);preparar();tick();
+</script><script>
+(function(){
+function run(){
+ voz=false;var t0=Date.now(),dw=0,last=-9;
+ document.getElementById('go').click();
+ setInterval(function(){
+  if(typeof n==='undefined'||!seg[n])return;
+  if(n!==last){last=n;dw=Date.now()}
+  var s=seg[n],el=Date.now()-dw;
+  if(s.c.indexOf('Señal')>=0&&el>3000){ir(n+1)}
+  if(s.c==='Pregunta en vivo'){if(el>3000&&!window.__q1){window.__q1=1;var b=document.getElementById('nop');if(b){b.click();setTimeout(function(){b.click()},900)}}if(el>5600&&!window.__q2){window.__q2=1;var y=document.getElementById('si');if(y)y.click()}}
+  if(s.c==='Edición impresa'&&el>8000)location.reload();
+  if(Date.now()-t0>140000)location.reload();
+ },300);
+}
+if(document.readyState==='complete')setTimeout(run,600);else addEventListener('load',function(){setTimeout(run,600)});
+})();
+</script>
+</body></html>
