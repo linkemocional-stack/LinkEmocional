@@ -82,12 +82,13 @@
 <div class="lp-chips"><span>16 horas gratis</span><span>Editor incluido</span><span>Compártelo por WhatsApp o donde quieras</span></div>
 </div>
 <div class="lp-stage" id="lpStage">
-<div class="lp-phone"><iframe id="lpDemo" src="previews/arbol-amor.html" title="Demo del diseño" loading="lazy"></iframe></div>
+<div class="lp-phone"><iframe id="lpDemo" src="previews/nuestro-videojuego.html" title="Demo del diseño" loading="lazy"></iframe></div>
 <div class="lp-demos" id="lpDemos" role="group" aria-label="Elige una demo">
-<button type="button" aria-pressed="true" data-s="arbol-amor">Árbol</button>
+<button type="button" aria-pressed="true" data-s="nuestro-videojuego">Videojuego</button>
+<button type="button" aria-pressed="false" data-s="nuestro-mundo">Nuestro Mundo</button>
 <button type="button" aria-pressed="false" data-s="rosa-imperial">Rosa Imperial</button>
-<button type="button" aria-pressed="false" data-s="anniversary-times">Aniversario</button>
-<button type="button" aria-pressed="false" data-s="cumple-soplar">Cumpleaños</button>
+<button type="button" aria-pressed="false" data-s="teleferico-hasta-ti">Teleférico</button>
+<button type="button" aria-pressed="false" data-s="todo-me-lleva-a-ti">Todo me lleva a ti</button>
 </div>
 </div>
 </header>
@@ -200,10 +201,10 @@
 var f=document.getElementById('lpDemo'),db=document.getElementById('lpDemos'),auto=1,vis=1;
 db.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(e.isTrusted)auto=0;
 [].forEach.call(db.children,function(x){x.setAttribute('aria-pressed',x===b)});f.src='previews/'+b.dataset.s+'.html';});
-/* demos del telefono: cambian solas cada 12 s hasta que la persona toca una */
+/* demos del telefono: cambian solas cada 18 s hasta que la persona toca una */
 var ph=document.querySelector('.lp-phone');
 if(ph&&'IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(ph);
-setInterval(function(){if(!auto||!vis||document.hidden)return;var bs=[].slice.call(db.children),i=bs.findIndex(function(x){return x.getAttribute('aria-pressed')==='true'});bs[(i+1)%bs.length].click()},12000);
+setInterval(function(){if(!auto||!vis||document.hidden)return;var bs=[].slice.call(db.children),i=bs.findIndex(function(x){return x.getAttribute('aria-pressed')==='true'});bs[(i+1)%bs.length].click()},18000);
 var tx=document.getElementById('lpTxt'),out=document.getElementById('lpOut'),pv=document.getElementById('lpPv'),sw=document.getElementById('lpSw');
 tx.addEventListener('input',function(){out.textContent=tx.value.trim()||'Tu mensaje aquí'});
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
