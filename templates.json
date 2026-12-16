@@ -180,7 +180,42 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "MOTA",
-    "petColor": "#e8a85c"
+    "petColor": "#e8a85c",
+    "tx": {
+     "done": "COMPLETADO",
+     "got": "Recogiste",
+     "retry": "¡CASI! OTRA VEZ",
+     "meet2": "¡JUNTOS OTRA VEZ!",
+     "pick": "TOCA TU PERSONAJE",
+     "power": "¡AMOR AL MÁXIMO!",
+     "jump": "TOCA PARA SALTAR",
+     "level": "NIVEL",
+     "meet": "¡TE ENCONTRÉ!",
+     "next": "SEGUIR",
+     "win": "¡VICTORIA!",
+     "small": "MENSAJE DEL JUGADOR 2",
+     "rew": "OBJETOS DESBLOQUEADOS",
+     "map": "NUESTRO MAPA"
+    },
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "LULÚ",
+    "pet2Color": "#f4ead8",
+    "txDone": "COMPLETADO",
+    "txGot": "Recogiste",
+    "txRetry": "¡CASI! OTRA VEZ",
+    "txMeet2": "¡JUNTOS OTRA VEZ!",
+    "txPick": "TOCA TU PERSONAJE",
+    "txPower": "¡AMOR AL MÁXIMO!",
+    "txJump": "TOCA PARA SALTAR",
+    "txLevel": "NIVEL",
+    "txMeet": "¡TE ENCONTRÉ!",
+    "txNext": "SEGUIR",
+    "txBoss": "¡LANZA CORAZONES Y ROMPE LAS SOMBRAS!",
+    "txWin": "¡VICTORIA!",
+    "txSmall": "MENSAJE DEL JUGADOR 2",
+    "txRew": "OBJETOS DESBLOQUEADOS",
+    "txMap": "NUESTRO MAPA"
    },
    "groups": [
     {
@@ -456,6 +491,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Niveles",
      "fields": [
       {
@@ -688,6 +759,101 @@
        "key": "sfx",
        "label": "Sonidos de videojuego",
        "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txDone",
+       "label": "Tarjeta: nivel…",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "txGot",
+       "label": "Tarjeta: antes del número",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "txRetry",
+       "label": "Al perder las vidas",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txMeet2",
+       "label": "Al llegar juntos (resto)",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txPick",
+       "label": "Elegir personaje",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txPower",
+       "label": "Al agarrar el corazón dorado",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txJump",
+       "label": "Aviso para saltar",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txLevel",
+       "label": "Palabra «Nivel»",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "txMeet",
+       "label": "Al encontrarse (nivel 1)",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txNext",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "txBoss",
+       "label": "Aviso contra el jefe",
+       "type": "text",
+       "max": 37
+      },
+      {
+       "key": "txWin",
+       "label": "Al ganar",
+       "type": "text",
+       "max": 14
+      },
+      {
+       "key": "txSmall",
+       "label": "Sobre la carta",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txRew",
+       "label": "Encima de los premios",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txMap",
+       "label": "Mapa",
+       "type": "text",
+       "max": 22
       }
      ]
     },
@@ -2429,7 +2595,22 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "Toby",
-    "petColor": "#e8a860"
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "txDrag": "Arrastra un adorno al árbol",
+    "txMore": "Cuelga el siguiente",
+    "txStar": "Falta la estrella. Súbela a la punta",
+    "txNext": "Colgado",
+    "txGifts": "Toca los regalos",
+    "txOpen": "Abrir mi carta",
+    "txWish": "Pide un deseo",
+    "txSend": "Lanzarlo al cielo",
+    "txAgain": "Ver las luces otra vez",
+    "txVoice": "Escuchar mi voz",
+    "txVale": "Vale por"
    },
    "groups": [
     {
@@ -2693,6 +2874,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Adornos",
      "fields": [
       {
@@ -2805,6 +3022,77 @@
        "key": "sfx",
        "label": "Sonidos (campanitas)",
        "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txDrag",
+       "label": "Primer adorno",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txMore",
+       "label": "Siguientes",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txStar",
+       "label": "La estrella",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "txNext",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txGifts",
+       "label": "Los regalos",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txOpen",
+       "label": "Botón de la carta",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txWish",
+       "label": "Deseo",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "txSend",
+       "label": "Enviar el deseo",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txAgain",
+       "label": "Repetir luces",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "txVoice",
+       "label": "Botón de tu voz",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "txVale",
+       "label": "Encabezado del vale",
+       "type": "text",
+       "max": 16
       }
      ]
     },
@@ -4007,7 +4295,23 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "Toby",
-    "petColor": "#e8a860"
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "txStart": "Asomarme",
+    "txFeed": "Toca el agua para darles de comer",
+    "txMore": "Dales más comida",
+    "txReady": "Ya salieron todos. Apaga la luz",
+    "txNext": "Que se quede a vivir aquí",
+    "txChest": "Abre el cofre",
+    "txOpen": "Abrir mi carta",
+    "txBottle": "Escríbeme algo en esta botella",
+    "txSend": "Soltar la botella",
+    "txAgain": "Ver las luces otra vez",
+    "txVoice": "Escuchar mi voz",
+    "txVale": "Vale por"
    },
    "groups": [
     {
@@ -4296,6 +4600,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Peces",
      "fields": [
       {
@@ -4458,6 +4798,83 @@
        "key": "sfx",
        "label": "Sonidos del agua",
        "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txStart",
+       "label": "Botón de entrada",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txFeed",
+       "label": "Primera comida",
+       "type": "text",
+       "max": 38
+      },
+      {
+       "key": "txMore",
+       "label": "Siguientes",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txReady",
+       "label": "Apagar la luz",
+       "type": "text",
+       "max": 38
+      },
+      {
+       "key": "txNext",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txChest",
+       "label": "El cofre",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txOpen",
+       "label": "Botón de la carta",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txBottle",
+       "label": "La botella",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txSend",
+       "label": "Soltar la botella",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txAgain",
+       "label": "Repetir luces",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "txVoice",
+       "label": "Botón de tu voz",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "txVale",
+       "label": "Encabezado del vale",
+       "type": "text",
+       "max": 16
       }
      ]
     },
@@ -4668,7 +5085,22 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "Toby",
-    "petColor": "#e8a860"
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "txStart": "Subir al tren",
+    "txRub": "Pasa el dedo por el vidrio",
+    "txNext": "Próxima estación",
+    "txArrive": "Llegamos a",
+    "txGo": "Seguir el viaje",
+    "txOpen": "Abrir mi carta",
+    "txTix": "Tus boletos de regalo",
+    "txSend": "Enviar el destino",
+    "txAgain": "Ver el vidrio otra vez",
+    "txVoice": "Escuchar mi voz",
+    "txSt": "Estación"
    },
    "groups": [
     {
@@ -4947,6 +5379,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Estaciones",
      "fields": [
       {
@@ -5136,6 +5604,77 @@
        "key": "sfx",
        "label": "Traqueteo y silbato del tren",
        "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txStart",
+       "label": "Botón de entrada",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txRub",
+       "label": "Pista del vidrio",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txNext",
+       "label": "Próxima estación",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txArrive",
+       "label": "Llegamos a",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txGo",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txOpen",
+       "label": "Botón de la carta",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txTix",
+       "label": "Título de los boletos",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "txSend",
+       "label": "Enviar el destino",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txAgain",
+       "label": "Repetir el final",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "txVoice",
+       "label": "Botón de tu voz",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "txSt",
+       "label": "Palabra \"Estación\"",
+       "type": "text",
+       "max": 14
       }
      ]
     },
@@ -6885,7 +7424,18 @@
     "petOn": true,
     "petKind": "gato",
     "petName": "Michi",
-    "petColor": "#f0a44a"
+    "petColor": "#f0a44a",
+    "pet2On": false,
+    "pet2Kind": "perro",
+    "pet2Name": "Lulú",
+    "pet2Color": "#f4ead8",
+    "txEmpty": "Toca una caja para desempacar",
+    "txNext": "Seguir desempacando",
+    "txRoom": "Cuarto",
+    "txDreams": "Lo que nos falta vivir",
+    "txLantern": "Toca para soltar un farolito",
+    "txSmall": "Carta de bienvenida",
+    "txRules": "Reglas de la casa"
    },
    "groups": [
     {
@@ -7162,6 +7712,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Cuartos",
      "fields": [
       {
@@ -7334,6 +7920,53 @@
          "l": "Pétalos"
         }
        ]
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txEmpty",
+       "label": "Sobre la casa vacía",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "txNext",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 19
+      },
+      {
+       "key": "txRoom",
+       "label": "Cuarto (antes del número)",
+       "type": "text",
+       "max": 14
+      },
+      {
+       "key": "txDreams",
+       "label": "Antes de los sueños",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txLantern",
+       "label": "Aviso de los farolitos",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txSmall",
+       "label": "Sobre la carta",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txRules",
+       "label": "Encima de las reglas",
+       "type": "text",
+       "max": 30
       }
      ]
     },
@@ -8692,7 +9325,18 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "Toby",
-    "petColor": "#e8a860"
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "txShake": "Agita la bola con el dedo",
+    "txAgain": "Agítala otra vez",
+    "txRead": "Toca el vidrio para leer",
+    "txWind": "Dale cuerda",
+    "txNext": "Guardar este recuerdo",
+    "txSmall": "Para ti",
+    "txPromises": "Prometo"
    },
    "groups": [
     {
@@ -8991,6 +9635,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Recuerdos",
      "fields": [
       {
@@ -9144,6 +9824,53 @@
        "key": "accent",
        "label": "Color principal",
        "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txShake",
+       "label": "Pedir que la agite",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txAgain",
+       "label": "Cuando ya vio todo",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txRead",
+       "label": "Para leer",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txWind",
+       "label": "Sobre la llave",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "txNext",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "txSmall",
+       "label": "Sobre la carta",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txPromises",
+       "label": "Encima de las promesas",
+       "type": "text",
+       "max": 30
       }
      ]
     },
@@ -9748,7 +10475,17 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "Toby",
-    "petColor": "#e8a860"
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "txStart": "Jala la palanca",
+    "txNext": "Que siga rodando",
+    "txPiece": "Pieza",
+    "txSmall": "Llegó hasta ti",
+    "txPromises": "Prometo",
+    "txAgain": "Verla otra vez"
    },
    "groups": [
     {
@@ -10030,6 +10767,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Piezas",
      "fields": [
       {
@@ -10173,6 +10946,47 @@
        "key": "sfx",
        "label": "Sonidos de la máquina (campanas, tren…)",
        "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txStart",
+       "label": "Sobre la palanca",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txNext",
+       "label": "Botón de la tarjeta",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txPiece",
+       "label": "Cómo se llama cada tramo",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "txSmall",
+       "label": "Sobre la carta",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txPromises",
+       "label": "Encima de las promesas",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txAgain",
+       "label": "Botón para repetir",
+       "type": "text",
+       "max": 22
       }
      ]
     },
@@ -10416,7 +11230,24 @@
     "petOn": true,
     "petKind": "perro",
     "petName": "Toby",
-    "petColor": "#e8a860"
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "txOpen": "Toca el corazón para abrirlo",
+    "txTab": "Jala",
+    "txFlap": "Levanta la solapa",
+    "txNext": "Pasar página",
+    "txClose": "Cerrar la solapa",
+    "txSmall": "Para ti",
+    "txLetter": "Abrir el sobre",
+    "txVoice": "Mi voz",
+    "txLamp": "Alumbra el cielo con el dedo",
+    "txTurn": "Ahora te toca: escribe la siguiente página",
+    "txAdd": "Ponerla en el libro",
+    "txGuest": "Mi página",
+    "txSend": "Enviarle mi página"
    },
    "groups": [
     {
@@ -10690,6 +11521,42 @@
      ]
     },
     {
+     "title": "Segunda mascota",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con segunda mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
      "title": "Páginas",
      "fields": [
       {
@@ -10850,6 +11717,83 @@
        "key": "accent",
        "label": "Color de la lengüeta",
        "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Textos de los botones",
+     "fields": [
+      {
+       "key": "txOpen",
+       "label": "Para abrir",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txTab",
+       "label": "Lengüeta",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "txFlap",
+       "label": "Solapa",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "txClose",
+       "label": "Cerrar la solapa",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txSmall",
+       "label": "Antes de la carta",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "txLetter",
+       "label": "Sobre final",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txVoice",
+       "label": "Botón de tu voz",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "txLamp",
+       "label": "Aviso de la linterna",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "txTurn",
+       "label": "Invitación a escribir",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "txAdd",
+       "label": "Botón para ponerla",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "txGuest",
+       "label": "Título de su página",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "txSend",
+       "label": "Botón para enviarla",
+       "type": "text",
+       "max": 24
       }
      ]
     },
