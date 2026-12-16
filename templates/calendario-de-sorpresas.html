@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>30 días contigo</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fredoka:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;color:#fff4ea;font-family:Fredoka,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 20% 0,#5b2a86 0,transparent 55%),radial-gradient(ellipse at 90% 40%,#9a2f66 0,transparent 50%),linear-gradient(#1a0e3c,#0d0720);background-attachment:fixed;overflow-x:hidden}
+#fondo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:relative;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 6px;text-shadow:0 0 24px #ff5c9a}
+h1{font:400 clamp(42px,12vw,70px)/1.1 'Great Vibes',cursive}#sub{font-size:17px;opacity:.9}
+#prog{width:min(300px,70%);height:10px;margin:12px auto 4px;background:#fff2;border-radius:10px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5c8a,#ffc94a,#7be0a0);transition:width .8s}
+#cont{font-size:15px;opacity:.9}
+.luces{position:relative;height:36px;margin:2px 0 0}.luces i{position:absolute;top:0;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:par 2.4s infinite}
+@keyframes par{50%{opacity:.35;transform:scale(.8)}}
+#grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(7px,2vw,14px);max-width:560px;margin:8px auto 120px;padding:0 clamp(10px,3vw,20px)}
+.dia{position:relative;aspect-ratio:1;perspective:500px;cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.puerta{position:absolute;inset:0;border-radius:14px;transform-origin:left center;transition:transform .8s cubic-bezier(.3,1.2,.4,1);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 clamp(20px,6vw,30px) Fredoka;box-shadow:inset 0 0 0 3px #fff6,0 6px 0 #0004,0 10px 18px #0006;text-shadow:0 2px 0 #0004;z-index:2;backface-visibility:hidden}
+.puerta:before{content:"";position:absolute;left:0;right:0;top:46%;height:14%;background:#fff5;box-shadow:0 0 0 1px #fff4}.puerta:after{content:"";position:absolute;top:0;bottom:0;left:46%;width:14%;background:#fff5}
+.puerta b{position:relative;z-index:1;background:#0006;border-radius:50%;width:2em;height:2em;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.dentro{position:absolute;inset:0;border-radius:14px;background:radial-gradient(#fff6c8,#ffb86b);display:flex;align-items:center;justify-content:center;font-size:clamp(24px,7vw,34px);box-shadow:inset 0 4px 10px #0006}
+.dia.abierto .puerta{transform:rotateY(-118deg)}.dia.abierto .dentro{animation:late 1.6s infinite}@keyframes late{50%{transform:scale(1.07)}}
+.dia.bloq .puerta{filter:saturate(.35) brightness(.7)}.dia.bloq .puerta b:after{content:"🔒";position:absolute;right:-.7em;top:-.7em;font-size:.7em}
+.dia.hoy .puerta{animation:hoy 1.6s infinite}@keyframes hoy{50%{transform:translateY(-4px) scale(1.05);box-shadow:inset 0 0 0 3px #fff,0 0 28px #ffd23a}}
+.dia.sacude{animation:sac .45s}@keyframes sac{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+#velo{position:fixed;inset:0;z-index:5;display:flex;padding:20px 14px;overflow:auto;background:#0a051acc;backdrop-filter:blur(3px)}
+#carta{margin:auto;width:min(390px,100%);border-radius:20px;padding:20px;text-align:center;color:#3b1c34;background:#fff8ee;box-shadow:0 0 0 6px var(--c,#ff7aa8),0 0 70px var(--c,#ff7aa8);animation:sale .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes sale{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+#etq{display:inline-block;font:600 14px Fredoka;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;background:var(--c,#ff7aa8);color:#fff;margin-bottom:8px}
+#num{font:400 54px 'Great Vibes',cursive;color:var(--c,#ff7aa8);line-height:1}
+#img{width:100%;max-height:40vh;object-fit:cover;border-radius:12px;margin:8px 0;transform:rotate(-1.5deg);box-shadow:0 8px 20px #0003}
+#txt{font:600 clamp(20px,5.6vw,25px)/1.4 Caveat,cursive;white-space:pre-wrap;margin:8px 0 14px;min-height:60px}
+.vale{border:3px dashed var(--c);border-radius:14px;padding:14px 10px;background:repeating-linear-gradient(135deg,#fff 0 12px,#fff3f6 12px 24px)}
+button.b{font:600 17px Fredoka;border:0;border-radius:40px;padding:10px 24px;margin:3px;background:var(--c,#ff7aa8);color:#fff;cursor:pointer;box-shadow:0 5px 0 #0003}
+button.b.s{background:#3b1c34}button.b:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.conf{position:fixed;top:-20px;width:9px;height:14px;z-index:9;pointer-events:none;animation:cae linear forwards}@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+#fin{position:fixed;inset:0;z-index:8;display:flex;padding:20px 14px;overflow:auto;background:radial-gradient(#6a2a8acc,#0a051af0)}
+#fin .k{margin:auto;width:min(420px,100%);padding:28px 24px;background:#fbf1e2;color:#3b1c34;border-radius:8px;font-size:21px;line-height:1.55;box-shadow:0 0 80px #ff7aa8;text-align:left;animation:sale .8s}
+#fin h2,#fin .f{font:400 40px 'Great Vibes',cursive;color:#b0245a}#fin .f{text-align:right}#ct{white-space:pre-wrap;margin:8px 0}
+.no{display:none!important}
+</style></head><body>
+<canvas id="fondo"></canvas>
+<header><h1 id="h1"></h1><div id="sub"></div><div id="prog"><i></i></div><div id="cont"></div></header>
+<div class="luces" id="luces"></div>
+<div id="grid"></div>
+<div id="velo" class="no"><div id="carta"><span id="etq"></span><div id="num"></div><img id="img" class="no" alt=""><div id="txt"></div><div id="bt"></div></div></div>
+<div id="fin" class="no"><div class="k"><h2 id="fp"></h2><div id="ct"></div><div class="f" id="ff"></div><button class="b" id="cerrarFin" style="--c:#b0245a">Volver al calendario</button></div></div>
+<script id="st" type="application/json">{"edit":false,"titulo":"30 días contigo","nombre":"Mi amor","firma":"Tu persona favorita","modo":"libre","inicio":"","dias":[{"t":"Hoy empieza algo bonito: 30 sorpresas, una cada día. Abre una puerta.","img":""},{"t":"Vale por un desayuno en la cama.","img":""},{"t":"Tres cosas que me encantan de ti: tu risa, tu mirada y cómo me abrazas.","img":""},{"t":"Reto: mándame una foto tuya sonriendo ahora mismo.","img":""},{"t":"Vale por una noche de películas y la elección es tuya.","img":""},{"t":"Me acordé de cuando nos conocimos y volví a sonreír.","img":""},{"t":"Vale por un masaje de 15 minutos.","img":""},{"t":"Reto: dime una canción que te recuerde a nosotros.","img":""},{"t":"Eres mi persona favorita en todos los idiomas.","img":""},{"t":"Vale por una cena donde tú escoges el lugar.","img":""},{"t":"Hoy te mando un abrazo de esos que duran mucho.","img":""},{"t":"Reto: escribe en un papel algo que quieras que hagamos este año.","img":""},{"t":"Gracias por aguantar mis días malos y celebrar los buenos.","img":""},{"t":"Vale por un día sin discutir quién lava los platos.","img":""},{"t":"Mi lugar favorito sigue siendo a tu lado.","img":""},{"t":"Reto: cuéntame tu recuerdo favorito de nosotros.","img":""},{"t":"Vale por una tarde de helado y paseo.","img":""},{"t":"Si me dieran a elegir otra vez, te elegiría igual.","img":""},{"t":"Vale por que yo cocine lo que quieras.","img":""},{"t":"Reto: hoy dile algo lindo a alguien más. Contagia el cariño.","img":""},{"t":"Contigo hasta lo simple se siente especial.","img":""},{"t":"Vale por un abrazo cada vez que lo pidas.","img":""},{"t":"Quiero pasar muchos años más descubriéndote.","img":""},{"t":"Reto: escríbeme tres cosas por las que estás agradecido/a.","img":""},{"t":"Vale por una escapada de fin de semana (la planeamos juntos).","img":""},{"t":"Te quiero más que ayer y menos que mañana.","img":""},{"t":"Vale por un baile en la sala con tu canción favorita.","img":""},{"t":"Ya casi llegamos al final, pero lo nuestro no tiene final.","img":""},{"t":"Mañana viene la última sorpresa. ¿Lista/o?","img":""},{"t":"Último día. Gracias por cada día de estos treinta y por los que vienen.","img":""}],"carta":"Treinta puertas no alcanzan para decirte todo.\nPero quería que durante un mes te acordaras, aunque sea un minuto al día, de lo importante que eres para mí.\nLas siguientes puertas las abrimos juntos."}</script>
+<script>
+const $=i=>document.getElementById(i),D=JSON.parse($('st').textContent),h=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#ff5c8a','#ff9a3c','#4fb0ff','#a97cff','#2fc58a','#ffc94a'],TIPOS={vale:['🎟','Vale','#ff7a3c'],reto:['🎯','Reto','#2fa6ff'],foto:['📸','Recuerdo','#a97cff'],msg:['💌','Mensaje','#ff5c8a']};
+const tipo=d=>d.img?'foto':/^vale/i.test(d.t)?'vale':/^reto/i.test(d.t)?'reto':'msg';
+let abiertos=new Set(),tecl,clave='cal_'+D.titulo+'_'+D.nombre;
+try{abiertos=new Set(JSON.parse(localStorage.getItem(clave)||'[]'))}catch(e){}
+const guardar=()=>{try{localStorage.setItem(clave,JSON.stringify([...abiertos]))}catch(e){}};
+function hoyN(){if(D.modo!='fecha'||!D.inicio)return 99;const d0=new Date(D.inicio+'T00:00:00'),n=Math.floor((new Date().setHours(0,0,0,0)-d0)/864e5)+1;return n}
+function pintar(){const g=$('grid'),hoy=hoyN();g.innerHTML='';D.dias.forEach((d,i)=>{const n=i+1,b=document.createElement('button');b.className='dia'+(abiertos.has(i)?' abierto':'')+(n>hoy?' bloq':'')+(n==hoy?' hoy':'');b.setAttribute('aria-label','Día '+n);
+ b.innerHTML=`<div class="dentro">${TIPOS[tipo(d)][0]}</div><div class="puerta" style="background:linear-gradient(135deg,${COL[i%6]},${COL[(i+2)%6]})"><b>${n}</b></div>`;b.onclick=()=>abrir(i,b);g.append(b)});
+ const k=abiertos.size,N=D.dias.length;$('prog').firstChild.style.width=k/N*100+'%';$('cont').textContent=k+' de '+N+' sorpresas abiertas'+(hoy<99&&hoy<=N?'  ·  hoy toca la '+hoy:'');
+ $('sub').textContent='Para '+D.nombre+(D.modo=='fecha'&&D.inicio?' · una puerta por día':' · abre las puertas a tu ritmo')}
+function confeti(q=70){for(let i=0;i<q;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${COL[i%6]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s;border-radius:${i%3?'2px':'50%'}`;document.body.append(c);setTimeout(()=>c.remove(),5200)}}
+function abrir(i,b){if(i+1>hoyN()){b.classList.remove('sacude');b.offsetWidth;b.classList.add('sacude');navigator.vibrate?.(40);const f=Math.max(1,i+1-hoyN());$('cont').textContent='Todavía no… esta puerta se abre en '+f+(f==1?' día':' días');return}
+ const d=D.dias[i],t=TIPOS[tipo(d)];if(!abiertos.has(i)){abiertos.add(i);guardar();b.classList.add('abierto');confeti(40);navigator.vibrate?.(30)}
+ setTimeout(()=>{const c=$('carta');c.style.setProperty('--c',t[2]);c.style.animation='none';c.offsetWidth;c.style.animation='';$('velo').classList.remove('no');$('etq').textContent=t[0]+' '+t[1];$('num').textContent='Día '+(i+1);$('img').classList.toggle('no',!d.img);if(d.img)$('img').src=d.img;
+  const T=$('txt');T.className=tipo(d)=='vale'?'vale':'';T.textContent='';clearInterval(tecl);let n=0;tecl=setInterval(()=>{T.textContent=d.t.slice(0,++n);if(n>=d.t.length)clearInterval(tecl)},28);
+  const bt=$('bt');bt.innerHTML='';const x=document.createElement('button');x.className='b';x.textContent='¡Qué lindo! ♥';x.onclick=()=>{cerrar();pintar();if(abiertos.size==D.dias.length)final()};bt.append(x);
+  if(tipo(d)=='vale'||d.img){const s=document.createElement('button');s.className='b s';s.textContent='Guardar imagen';s.onclick=()=>exportar(i);bt.append(s)}
+  pintar();const bb=$('grid').children[i];bb?.classList.add('abierto')},b.classList.contains('abierto')?0:650)}
+function cerrar(){$('velo').classList.add('no');clearInterval(tecl)}
+$('velo').onclick=e=>{if(e.target==$('velo')){cerrar();pintar()}};
+function exportar(i){const d=D.dias[i],c=document.createElement('canvas');c.width=900;c.height=1100;const x=c.getContext('2d'),t=TIPOS[tipo(d)],g=x.createLinearGradient(0,0,900,1100);g.addColorStop(0,'#2a1250');g.addColorStop(1,t[2]);x.fillStyle=g;x.fillRect(0,0,900,1100);x.fillStyle='#fff8ee';x.beginPath();x.roundRect(50,50,800,1000,30);x.fill();x.strokeStyle=t[2];x.lineWidth=6;x.setLineDash([16,12]);x.strokeRect(80,80,740,940);x.setLineDash([]);x.fillStyle=t[2];x.textAlign='center';x.font='700 38px Fredoka,sans-serif';x.fillText(t[0]+'  '+t[1].toUpperCase(),450,170);x.font="110px 'Great Vibes',cursive";x.fillText('Día '+(i+1),450,290);
+ const fin=()=>{x.fillStyle='#3b1c34';x.font='600 54px Caveat,cursive';let y=d.img?850:480,l='';for(const p of d.t.split(' ')){if(x.measureText(l+p).width>680){x.fillText(l,450,y);y+=64;l=''}l+=p+' '}x.fillText(l,450,y);x.font='500 28px Fredoka';x.fillStyle='#8a6a80';x.fillText('Para '+D.nombre+'  ♥  '+D.firma,450,1010);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='dia_'+(i+1)+'.png';a.click()};
+ if(d.img){const im=new Image();im.onload=()=>{const k=Math.max(700/im.width,500/im.height);x.save();x.beginPath();x.roundRect(100,330,700,460,18);x.clip();x.drawImage(im,450-im.width*k/2,560-im.height*k/2,im.width*k,im.height*k);x.restore();fin()};im.src=d.img}else fin()}
+function final(){setTimeout(()=>{$('fp').textContent='Para '+D.nombre;$('ff').textContent='— '+D.firma;$('fin').classList.remove('no');const T=$('ct');T.textContent='';let n=0;clearInterval(tecl);tecl=setInterval(()=>{T.textContent=D.carta.slice(0,++n);if(n>=D.carta.length)clearInterval(tecl)},35);for(let i=0;i<4;i++)setTimeout(()=>confeti(90),i*600)},600)}
+$('cerrarFin').onclick=()=>$('fin').classList.add('no');
+/* fondo */
+{const c=$('fondo'),x=c.getContext('2d');let W,H;const P=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,s:1+Math.random()*3,p:Math.random()*6,k:Math.random()<.4}));
+ const rs=()=>{const d=Math.min(1.5,devicePixelRatio||1);W=c.width=innerWidth*d;H=c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ (function f(t){x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.y+=p.v*.016;p.x+=Math.sin(t/1500+p.p)*.0003;if(p.y>1)p.y=-.02;const X=p.x*innerWidth,Y=p.y*innerHeight;x.globalAlpha=.55;x.fillStyle=p.k?'#ff9fc0':'#ffe9b0';if(p.k){x.save();x.translate(X,Y);x.rotate(t/900+p.p);x.beginPath();x.ellipse(0,0,p.s*1.8,p.s,0,0,7);x.fill();x.restore()}else{x.beginPath();x.arc(X,Y,p.s*.7,0,7);x.fill()}});requestAnimationFrame(f)})(0)}
+$('luces').innerHTML=Array.from({length:Math.ceil(innerWidth/34)},(_,i)=>`<i style="left:${i*34+8}px;background:${COL[i%6]};box-shadow:0 0 14px ${COL[i%6]};animation-delay:${i*.2}s"></i>`).join('');
+function textos(){$('h1').textContent=D.titulo;document.title=D.titulo}
+textos();pintar();document.fonts?.load("60px 'Great Vibes'").then(textos);
+</script></body></html>
