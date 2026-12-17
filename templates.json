@@ -7,7 +7,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Su historia convertida en un videojuego de plataformas estilo retro: ustedes como personajes, un nivel por cada recuerdo, un jefe final (la distancia) y premios al terminar. Con mascota, dificultad y hasta su cara real.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -899,7 +899,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un planeta pequeño y gris que cobra vida mientras caminan juntos: cada recuerdo construye un lugar —un cine, un café, una feria— y al final el mundo gira rodeado de su nombre.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Nuestro mundo",
@@ -1471,7 +1471,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "La versión de cine: una rosa 3D bajo una cúpula de cristal con auroras, reflejo en el suelo de luz, luciérnagas doradas e intro de película.",
-   "price": 5.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Eterna como tú 🌹",
@@ -1836,7 +1836,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un viaje en teleférico sobre una ciudad de montaña que se enciende al caer la noche: cada estación guarda un recuerdo, las luces escriben su nombre y al final llega una carta.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Un viaje hasta ti",
@@ -2076,7 +2076,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Su historia como una película de cine en 3D: logo del estudio, claqueta, tráiler de apertura, cinco escenas con su foto y subtítulos, créditos con cargos inventados, teaser de la secuela y la carta como escena post-créditos.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Nuestra película",
@@ -2396,7 +2396,7 @@
    "tag": "Navidad",
    "dim": "2D",
    "desc": "Un arbolito vacío que van decorando juntos: cuelgan adornos que guardan un recuerdo con foto, ponen la estrella en la punta, abren los regalos con vales y piden un deseo. Termina con las luces escribiendo su mensaje.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -3138,7 +3138,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una cadena de fichas, engranajes y trampas que por más vueltas que dé termina siempre en el mismo lugar: la persona que quieres. Cada trampa guarda un recuerdo.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Todo me lleva a ti",
@@ -3403,7 +3403,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una casa 3D a oscuras que van encendiendo cuarto por cuarto: la cocina, la sala, la noche de película, el taller, el retrato familiar y su dormitorio. Cada cuarto guarda un recuerdo con foto y al final llega una carta al buzón.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "La casita que vamos a tener",
@@ -3877,7 +3877,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Empieza con un big bang: de la nada nace un universo con una galaxia por cada recuerdo. Al entrar a cada galaxia se dibuja su constelación y aparece la foto. Al final descubren un planeta con su nombre y una carta desde el espacio.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "El universo que hice para ti",
@@ -4118,7 +4118,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un acuario donde viven sus recuerdos: son tímidos y solo salen si les dan de comer. Cada animalito guarda una foto y un mensaje, al apagar la luz brilla el plancton, y al final hay un cofre con vales y una botella para escribir.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -4920,7 +4920,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un viaje nocturno en tren donde cada ventana es una estación de su historia: bosque con luciérnagas, mar y faro, pueblo nevado, aurora. En cada parada sube una tarjeta con foto y mensaje. Al llegar, escriben el destino en el vidrio empañado y reciben su carta y sus boletos de regalo.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -5720,7 +5720,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una feria nocturna en 3D con luces y guirnaldas: atrapan peluches en la máquina, revientan globos con razones, recorren la montaña rusa de sus recuerdos y suben a la rueda hasta lo más alto. Cierra con drones y fuegos artificiales.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -5874,7 +5874,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un juego para dos atados por un hilo rojo: nadie sube si el otro no sube. Cada nivel superado es un recuerdo, y al llegar a la luna los dos quedan unidos.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "El hilo rojo",
@@ -6251,7 +6251,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Un videojuego retro de pixeles: caminan por su pueblo, entran a 4 casitas para revivir recuerdos con foto, y al final enfrentan al jefe en un combate por turnos. Si ganan, se abre el cofre del tesoro con la carta.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -6450,7 +6450,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una máquina de peluches en 3D donde cada premio guarda un recuerdo. Al final cae el osito del premio mayor con su nombre en el corazón.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Atrapa mi corazón",
@@ -6758,7 +6758,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una barca que navega por cinco mundos distintos —atardecer, noche, lluvia, aurora, flores— y en cada parada flota un farol con un recuerdo. Al llegar al mar sueltan faroles al cielo.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "El río de nosotros",
@@ -7004,7 +7004,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un libro de cuero que se abre y levanta cada página como una escena de papel en 3D: un atardecer, la feria, la luna, la lluvia. Cada capítulo guarda un recuerdo con su foto y al final queda la página en blanco que falta.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "El libro de nosotros",
@@ -7245,7 +7245,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Una casita vacía que van llenando juntos: tocan la llave, desempacan cajas y cada cuarto —sala, cocina, baile, dormitorio— cobra vida con un recuerdo. Al final sueltan farolitos con sus sueños.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -8012,7 +8012,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un libro con tapa de cuero que se abre y levanta escenas pop-up en 3D: un café, un parque de diversiones, un campamento, su casa. Pasan las páginas con sus fotos y al final soplan las velas del pastel.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -8218,7 +8218,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Su historia convertida en película: una entrada de cine que se corta, una sala con cortinas, escenas con sus fotos, créditos finales, escena poscréditos y un póster para guardar.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -8540,7 +8540,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un planeta con cinco lugares que son de ustedes: lo giras, tocas los corazones y descubres cada recuerdo. Al final su nombre se forma con luces y un cohete trae la carta.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "edit": true,
@@ -8673,7 +8673,7 @@
    "tag": "Navidad",
    "dim": "3D",
    "desc": "Una repisa de bolas de cristal, cada una con un recuerdo en miniatura. Las agitan, las voltean y entran a caminar dentro de la escena. Cuando las abren todas aparece una última bola dorada con la carta.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -8822,7 +8822,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Un noticiero de último momento sobre su historia: presentador animado, reportajes con fotos, mapa del lugar de los hechos, entrevistas a testigos, clima del corazón y estadísticas. Cierra con cámara en vivo, la pregunta en directo y la portada del diario.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -9140,7 +9140,7 @@
    "tag": "Navidad",
    "dim": "2D",
    "desc": "Una bola de nieve con su historia adentro: la agitan, cae la nieve y en cada recuerdo aparece una escena en miniatura con ustedes dos. Al final frotan el vidrio empañado y se revela la carta.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -9916,7 +9916,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Un calendario de puertas numeradas: cada día se abre una sorpresa distinta, un vale, un reto, un mensaje o una foto. Pueden abrirlo a su ritmo o una puerta por día desde una fecha. Al abrir todas aparece la carta final.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -10151,7 +10151,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una isla flotante gris y sin vida: la pintan con el dedo y brotan flores, aves y arcoíris. Al colorear cada rincón aparece un corazón con un recuerdo, y al terminar el cielo se llena de color.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -10279,7 +10279,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Una máquina de Rube Goldberg hecha con su historia: jalan la palanca y una canica recorre rampas, dominós, globos, engranajes y una catapulta. Cada truco abre un recuerdo y al final se prende un letrero de focos.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -11032,7 +11032,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un libro de cuento donde cada página levanta una escena de papel con ustedes dos. Tiran de la lengüeta, abren la solapa con un mensaje escondido y de noche leen la tinta invisible con la linterna. Al final, la carta en un sobre.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -11839,7 +11839,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Miles de puntitos de luz que flotan como polvo y, con tus dedos, se juntan para armar cada foto de su historia. Al final los dos ponen un dedo y se arma el recuerdo más grande.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Hecho de nosotros",
@@ -12076,7 +12076,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un cielo lleno de estrellas que se unen con el dedo y dibujan figuras de su historia —una taza, un avión, una casita—. Cada figura cobra vida con un recuerdo y al final se escribe su nombre con estrellas.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Te dibujé el cielo",
@@ -12391,7 +12391,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Un libro de pociones mágico: arrastras frascos a un caldero, lo revuelves, explota en chispas y al beberla se revela lo que siente por ti. Con gato, búho, mariposas de luz y fuegos artificiales.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -12736,7 +12736,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una tormenta en el mar y botellas con recuerdos: cada una que encuentras calma el cielo, hasta que sale una ballena, el mar escribe su nombre y llega el amanecer.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "st",
    "defaults": {
     "title": "Mi faro",
@@ -13000,7 +13000,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Una ventana empañada en una noche de lluvia: limpia el vidrio, dibuja un corazón, atrapa gotas con razones y enciende las ventanas de la ciudad hasta que amanece.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "kicker": "Para ti",
@@ -13434,7 +13434,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Un expediente de detective para declarar su amor: buscan pistas con una linterna, toman su huella, descubren al culpable de robar un corazón y firman la sentencia.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "editor": false,
@@ -13725,7 +13725,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un tren de vapor cruza cinco paisajes —cerezos, mar, nieve, ciudad de noche y campo— y se detiene en cada estación para mostrar un recuerdo. Termina con fuegos artificiales y su nombre en el cielo.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "edit": false,
@@ -13864,7 +13864,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Una máquina de peluches: mueve la garra, atrapa cada premio y descubre un mensaje en cada uno, hasta que cae el premio mayor: un corazón y una carta.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "title": "Tengo premios para ti",
@@ -14263,7 +14263,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un avión de papel que se dobla con tus dedos y cruza el cielo del atardecer a la noche: atrapa luces para abrir recuerdos, cruza una tormenta y escribe su nombre en el cielo.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "titulo": "Un vuelo hasta ti",
@@ -14438,7 +14438,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Mantén pulsado para llamar al amanecer: el sol sale sobre una colina, florecen las flores con frases, las luces escriben su nombre en el cielo y llega una carta.",
-   "price": 3.99,
+   "price": 3.49,
    "kind": "st",
    "defaults": {
     "titulo": "Amanecer para ti",
@@ -14665,7 +14665,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Una rosa que florece con el amanecer: desliza para traer la luz, riega con una nube, atrapa corazones con razones, abre la flor y lee los recuerdos y la carta.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Contigo amanece",
@@ -14833,7 +14833,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una rosa de partículas que abre sus pétalos dentro de una cúpula de cristal, en un jardín nocturno con luciérnagas, luna y estrellas fugaces.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Mi rosa eterna 🌹",
@@ -15139,7 +15139,7 @@
    "tag": "Amistad",
    "dim": "3D",
    "desc": "Un girasol de partículas que se abre al atardecer y se transforma en corazón, entre polen dorado, luciérnagas y estrellas fugaces, con una corona de flores y tus frases y fotos orbitando.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Para alguien especial 🌻",
@@ -15453,7 +15453,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una mariposa de partículas que aletea y se transforma en el símbolo del infinito, entre pétalos que suben, estrellas fugaces y una aurora de color.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Para siempre 🦋",
@@ -15740,7 +15740,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una galaxia dorada donde un corazón de partículas se transforma en una flor y vuelve a corazón, con fotos y frases para el Día de las Flores Amarillas.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Feliz Día de las Flores Amarillas 🌻",
@@ -15942,7 +15942,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un corazón de partículas brillante flotando sobre una galaxia espiral de cuatro brazos, con fotos y frases orbitando alrededor.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "tapTexto": "Toca para iniciar",
@@ -16127,7 +16127,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un cielo de aurora sobre montañas, con una figura de partículas que se transforma entre estrellas, constelaciones que se trazan y estrellas fugaces.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Entre millones de estrellas, tú ✨",
@@ -16414,7 +16414,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una rosa de partículas que late y se transforma en corazón, anillo, luna y más, con historia por capítulos, contador en vivo y fuegos artificiales.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Eterna como tú 🌹",
@@ -16779,7 +16779,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un cielo de atardecer lleno de linternas que suben flotando, con una figura de partículas que se transforma, luna, fuegos y corazones.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Mi deseo eres tú 🏮",
@@ -17069,7 +17069,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un océano bioluminiscente con medusas que brillan, cardúmenes de luz y una figura de partículas que se transforma flotando en el agua.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Contigo todo fluye 🌊",
@@ -17382,7 +17382,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una rosa de partículas que florece y late sobre un cielo estrellado, con pétalos, estrellas fugaces y tus frases y fotos orbitando.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Eterna como tú 🌹",
@@ -17685,7 +17685,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una galaxia espiral que converge en un corazón de partículas, con rosas y ramos orbitando y ráfagas al tocar la pantalla.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "color": "#ff5a45",
@@ -17819,7 +17819,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un cosmos de partículas que se transforma entre corazón, anillo, infinito, galaxia y texto, con fotos y frases flotando y un contador de días juntos.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Cosmos PRO",
@@ -18043,7 +18043,7 @@
    "tag": "Aniversario",
    "dim": "2D",
    "desc": "Un periódico de una sola edición con titular, foto y cita destacada, sopa de letras, rasca y gana, encuesta y memorama del amor.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "masthead": "THE ANNIVERSARY TIMES",
@@ -18340,7 +18340,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una rosa 3D que florece por completo, con frases y fotos flotando alrededor.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "color": "#c81d43",
@@ -18490,7 +18490,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un planeta 3D interactivo con mensajes, fotos y palabras orbitando alrededor.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "color": "#40e0d0",
@@ -18644,7 +18644,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un cielo 3D donde cada estrella guarda un mensaje distinto: se van encendiendo una a una hasta formar tu constelación completa.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "title": "Una constelación solo para ti ✨",
@@ -18741,7 +18741,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Un cielo donde cada recuerdo es una estrella que se enciende y se une en un corazón de constelación, con contador de días juntos.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "n1": "Tú",
@@ -18890,7 +18890,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un libro interactivo: dedicatoria, línea del tiempo, galería de recuerdos, medidor de amor, ruleta de planes y un quiz de '¿cuánto me conoces?'.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "coverSub": "EDICIÓN PARA DOS",
@@ -19273,7 +19273,7 @@
    "tag": "Aniversario",
    "dim": "3D",
    "desc": "Un universo con un corazón de partículas, dos planetas con sus nombres y lunas que guardan cada recuerdo, con contador de días juntos.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "n1": "Tú",
@@ -19401,7 +19401,7 @@
    "tag": "Renacer",
    "dim": "3D",
    "desc": "Un Fénix de fuego que renace desde las cenizas, con tu mensaje en el pecho.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "color": "#ff7a1a",
@@ -19550,7 +19550,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Cientos de luciérnagas que escriben tus frases en el cielo nocturno y se dejan guiar por tu dedo.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Para ti",
@@ -19637,7 +19637,7 @@
    "tag": "Sorpresa",
    "dim": "3D",
    "desc": "Una caja de regalo 3D que se abre con un estallido de corazones y pasa a un carrusel de fotos: cada una se voltea y revela un mensaje.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "boxTitle": "Para Ti",
@@ -19759,7 +19759,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un vidrio empañado con la lluvia de una ciudad de noche: límpialo con el dedo para descubrir frases escondidas y una carta.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Limpia el vidrio",
@@ -19874,7 +19874,7 @@
    "tag": "Sorpresa",
    "dim": "3D",
    "desc": "Una caja de regalo que se abre y libera una nube de luz con tu mensaje adentro.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "color": "#26e0c8",
@@ -20023,7 +20023,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Una máquina expendedora con 9 casilleros: cada uno puede ser una frase, una foto o un 'rasca y descubre' sorpresa.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "title": "Máquina de Amor",
@@ -20215,7 +20215,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un atardecer con farolillos apagados esperando: cada uno guarda un deseo y se enciende y vuela al tocarlo.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "title": "Un cielo de farolillos para ti 🏮",
@@ -20292,7 +20292,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un buzón que se abre con la puerta girando en 3D y libera varios sobres para elegir y leer, con confeti al abrir cada uno.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "title": "Buzón de Cartas",
@@ -20381,7 +20381,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un frasco de vidrio lleno de estrellitas: cada una guarda una razón distinta por la que la quieres, y brilla más al abrirlas todas.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "title": "Un frasco de razones para quererte ✨",
@@ -20447,7 +20447,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Cartas selladas para abrir cuando quieras, o con candado hasta la fecha que elijas para cada una.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "title": "Nuestra Cápsula del Tiempo",
@@ -20545,7 +20545,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Un jardín de girasoles que florece en forma de corazón, con tus frases y música de fondo.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "is",
    "defaults": {
     "phrases": [
@@ -20593,7 +20593,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Fotos colgadas de un tendedero con luces: toca una, frótala con el dedo para revelarla y al final se abre un mensaje.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Nuestros recuerdos",
@@ -20699,7 +20699,7 @@
    "tag": "Sorpresa",
    "dim": "2D",
    "desc": "Mensajes escondidos en el aire: gira el celular a tu alrededor para encontrarlos con la cámara de fondo.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Ventana mágica",
@@ -20823,7 +20823,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Mantén presionado para que crezca un árbol que se llena de flores brillantes; cada flor guarda un recuerdo.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "n1": "Tú",
@@ -20961,7 +20961,7 @@
    "tag": "Cumpleaños",
    "dim": "2D",
    "desc": "Una torta con velas que se apagan al soplar al micrófono o al tocarlas, con confeti y un mensaje de cumpleaños.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "¡Feliz cumpleaños!",
@@ -21047,7 +21047,7 @@
    "tag": "Amor",
    "dim": "3D",
    "desc": "Una gema de corazón tallada envuelta en una cinta de luz en espiral, con gemas orbitando, confeti de cristal cayendo y una figura de partículas que pasa de flor a estrella, entre tus frases.",
-   "price": 4.99,
+   "price": 4.49,
    "kind": "le",
    "defaults": {
     "titulo": "Mi joya más preciada 💎",
@@ -21359,7 +21359,7 @@
    "tag": "Amor",
    "dim": "2D",
    "desc": "Dos estrellas que se buscan en un cielo enorme y, al unirlas con el dedo, forman un corazón de estrellas con su nombre. Tocan cada estrella para leer una frase y al final aparece la carta.",
-   "price": 1.99,
+   "price": 2.49,
    "kind": "st",
    "defaults": {
     "titulo": "Nuestra constelación",

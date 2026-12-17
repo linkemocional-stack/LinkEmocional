@@ -76,6 +76,7 @@
   var $ = function (i) { return document.getElementById(i); };
   var qs = new URLSearchParams(location.search);
   var TPLS = [], tpl = null, cfg = null, editId = null, HTML = {};
+  var PERM = false, TRIAL_IMG = 3, baseImg = 0, pendingImg = 0;   // prueba gratis: hasta 3 fotos y sin música propia
   var PALETTE = ['#ff9ccf', '#ff8fb8', '#c86bff', '#8b6ff0', '#6fd6e8', '#ffd36b', '#ff7a70', '#9dffb0', '#ffffff'];
   var dirty = true, tPrev = 0, tDraft = 0, tab = 'edit';
   var desktop = function () { return window.matchMedia('(min-width:900px)').matches; };
@@ -86,7 +87,37 @@
   var E = LE.esc;
 
   // Foto -> JPEG comprimido (para que la pagina no pese de mas)
-  function photo(file) {
+  function imgCount(o) {
+    var n = 0;
+    (function w(v) {
+      if (typeof v === 'string') { if (/^data:image\//.test(v)) n++; }
+      else if (Array.isArray(v)) v.forEach(w);
+      else if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { w(v[k]); });
+    })(o);
+    return n;
+  }
+  function trialFull() { return !PERM && (imgCount(cfg) - baseImg) >= TRIAL_IMG; }
+  function lockModal(what) {
+    var mus = what === 'musica', price = tpl && tpl.price ? LE.price(tpl.price).usd : '';
+    var m = LE.modal('<h2>🔒 ' + (mus ? 'Tu propia música es Premium' : 'Más fotos es Premium') + '</h2>' +
+      '<p class="muted" style="margin:0 0 12px">' + (mus ? 'Subir tu canción' : 'Subir más de ' + TRIAL_IMG + ' fotos') + ' se activa cuando haces permanente tu página' + (price ? ' (' + price + ', pago único)' : '') +
+      '. Mientras tanto puedes probar todo lo demás gratis por 16 horas.</p>' +
+      '<ul class="ticks"><li>Página para siempre, sin etiqueta</li><li>Tu propia música</li><li>Todas las fotos que permite el diseño</li><li>Enlace con tu nombre (opcional)</li></ul>' +
+      (editId ? '<button class="btn" id="lkPerm">Hacer permanente</button>' : '<p class="hint" style="margin:0 0 12px">Crea tu página y, desde “Hacer permanente”, se desbloquea todo.</p>') +
+      '<button class="btn ghost" id="lkOk" style="margin-top:8px">Entendido</button>');
+    m.querySelector('#lkOk').onclick = function () { m.closeModal(); };
+    var p = m.querySelector('#lkPerm');
+    if (p) p.onclick = function () { m.closeModal(); LE.openPermanent({ id: editId, expired: false, price: tpl && tpl.price, name: tpl && tpl.name }); };
+  }
+  function photo(file, replacing) {
+    if (!PERM && !replacing) {
+      if ((imgCount(cfg) - baseImg) + pendingImg >= TRIAL_IMG) { window.__locked = true; lockModal('foto'); return Promise.reject(new Error('locked')); }
+      pendingImg++;
+    }
+    var rel = function () { if (!PERM && !replacing) pendingImg = Math.max(0, pendingImg - 1); };
+    return photoRaw(file).then(function (v) { rel(); return v; }, function (e) { rel(); throw e; });
+  }
+  function photoRaw(file) {
     return new Promise(function (res, rej) {
       var r = new FileReader();
       r.onerror = rej;
@@ -291,14 +322,15 @@
         });
         if (obj[key].length) w.appendChild(g);
         if (obj[key].length < spec.max) {
-          var a = h('button', 'btn ghost sm', '📷 ' + E(spec.addLabel || 'Subir fotos')); a.type = 'button';
+          var a = h('button', 'btn ghost sm', (trialFull() ? '🔒 Más fotos · Premium' : '📷 ' + E(spec.addLabel || 'Subir fotos'))); a.type = 'button';
           a.onclick = function () {
+            if (trialFull()) return lockModal('foto');
             pickFiles(true).then(function (files) {
-              var room = spec.max - obj[key].length; files = files.slice(0, room);
+              var room = spec.max - obj[key].length, asked = files.length; if (!PERM) room = Math.min(room, Math.max(0, TRIAL_IMG - (imgCount(cfg) - baseImg))); files = files.slice(0, room); if (!PERM && files.length < asked && files.length < spec.max - obj[key].length) setTimeout(function () { lockModal('foto'); }, 600);
               if (!files.length) return;
               a.disabled = true; a.textContent = 'Procesando…';
               return Promise.all(files.map(function (f) { return photo(f).catch(function () { return null; }); })).then(function (r) {
-                var okf = r.filter(Boolean); if (okf.length < r.length) LE.toast('Alguna foto no se pudo leer', true);
+                var okf = r.filter(Boolean); if (okf.length < r.length && !window.__locked) LE.toast('Alguna foto no se pudo leer', true); window.__locked = false;
                 okf.forEach(function (d) { obj[key].push(d); }); build(); changed();
               });
             });
@@ -313,7 +345,8 @@
         var pc = h('div', 'pc'), pic = h('div', 'pic', obj[key] ? '' : '📷');
         if (obj[key]) pic.style.backgroundImage = 'url(' + obj[key] + ')';
         pic.onclick = function () {
-          pickFiles(false).then(function (f) { if (!f[0]) return; return photo(f[0]).then(function (d) { obj[key] = d; build(); changed(); }, function () { LE.toast('No se pudo leer esa foto', true); }); });
+          if (!obj[key] && trialFull()) return lockModal('foto');
+          pickFiles(false).then(function (f) { if (!f[0]) return; return photo(f[0], !!obj[key]).then(function (d) { obj[key] = d; build(); changed(); }, function (e) { if (!(e && e.message === 'locked')) LE.toast('No se pudo leer esa foto', true); }); });
         };
         pc.appendChild(pic);
         var info = h('span', 'muted', obj[key] ? 'Toca la foto para cambiarla' : 'Toca el cuadro para subir una foto (opcional)');
@@ -335,8 +368,9 @@
           x.onclick = function () { obj[key] = ''; if (nameKey) obj[nameKey] = ''; build(); changed(); };
           row.appendChild(nm); row.appendChild(x); w.appendChild(row);
         } else {
-          var a = h('button', 'btn ghost sm', '🎵 Elegir canción (MP3)'); a.type = 'button';
+          var a = h('button', 'btn ghost sm', PERM ? '🎵 Elegir canción (MP3)' : '🔒 Subir tu música · Premium'); a.type = 'button';
           a.onclick = function () {
+            if (!PERM) return lockModal('musica');
             pickFiles(false, 'audio/mpeg,audio/mp3,audio/mp4,audio/aac,audio/ogg,audio/wav,.mp3,.m4a').then(function (f) {
               var file = f[0]; if (!file) return;
               if (file.size > AUDIO_IN_MAX) { LE.toast('Ese archivo pesa ' + (file.size / 1048576).toFixed(0) + ' MB. Elige uno de menos de 30 MB.', true); return; }
@@ -365,7 +399,7 @@
             });
           };
           w.appendChild(a);
-          w.appendChild(h('p', 'muted', 'Opcional · canciones de hasta ~8 min (se comprimen solas). Suena al tocar la pantalla.'));
+          w.appendChild(h('p', 'muted', PERM ? 'Opcional · canciones de hasta ~8 min (se comprimen solas). Suena al tocar la pantalla.' : 'Tu propia canción se activa al hacer permanente la página. Mientras tanto suena la música del diseño.'));
         }
       })();
     }
@@ -693,13 +727,15 @@
     cfg = clone(tpl.defaults);
     if (config) Object.keys(config).forEach(function (k) { if (k in cfg) cfg[k] = config[k]; });
     editId = existingId || null; dirty = true; tab = 'edit'; editY = 0;
+    if (!existingId) PERM = false;
+    baseImg = imgCount(tpl.defaults); pendingImg = 0;
     $('stepPick').classList.add('hidden'); $('stepEdit').classList.remove('hidden'); $('bar').classList.remove('hidden');
     $('ed').classList.remove('show-prev'); setTab('edit');
     $('edTitle').innerHTML = (editId ? 'Edita tu <em>página</em>' : tpl.emoji + ' ' + E(tpl.name));
     $('edSub').innerHTML = editId
       ? 'Los cambios se guardan en el mismo enlace.'
       : 'Completa tus datos y mira cómo queda. Es gratis por ' + (LE.cfg.FREE_HOURS || 16) + ' horas; para dejarla para siempre cuesta <b>' +
-        LE.price(tpl.price).usd + ' · ' + LE.price(tpl.price).bob + '</b>, el mismo precio del catálogo.';
+        LE.price(tpl.price).usd + ' · ' + LE.price(tpl.price).bob + '</b>, el mismo precio del catálogo. La prueba incluye hasta 3 fotos; tu propia música y más fotos se activan al hacerla permanente.';
     $('bCreate').innerHTML = editId ? '💾 Guardar cambios' : '✨ <span>Crear <span class="mi">mi </span>página</span>';
     $('bBack').innerHTML = '←<span class="lb"> ' + (editId ? 'Volver' : 'Diseños') + '</span>'; $('bBack').setAttribute('aria-label', editId ? 'Volver' : 'Diseños'); $('bDraft').hidden = !!editId;
     buildForm();
@@ -802,7 +838,7 @@
     var editParam = qs.get('edit');
     if (editParam) {
       return LE.api('/api/page?id=' + encodeURIComponent(editParam), { editKey: LE.editKey(editParam) }).then(function (p) {
-        openEditor(p.plantilla, p.config, editParam);
+        PERM = !!p.is_permanent; openEditor(p.plantilla, p.config, editParam);
       }, function (e) {
         LE.toast(e.status === 403 ? 'Inicia sesión con la cuenta que la creó para editarla.' : e.message, true);
         setTimeout(function () { location.href = e.status === 403 ? 'login.html?next=' + encodeURIComponent('crear.html?edit=' + editParam) : 'crear.html'; }, 1600);

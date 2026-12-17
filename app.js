@@ -190,32 +190,68 @@
     return m;
   };
 
-  /* ---------- ventana "hacer permanente" / "reactivar" ---------- */
+  /* ---------- ventana "hacer permanente" / "reactivar" (pago) ---------- */
+  var COMBO = (C.ENLACE_COMBO_USD != null) ? Number(C.ENLACE_COMBO_USD) : 0.49;
   LE.openPermanent = function (o) {
-    var base = (o.price != null && Number(o.price) > 0) ? Number(o.price) : (C.PRECIO_PERMANENTE_USD || 1.99);
-    var P = LE.price(base), P50 = LE.price(base / 2);
+    var base = (o.price != null && Number(o.price) > 0) ? Number(o.price) : (C.PRECIO_PERMANENTE_USD || 1.49);
     var url = o.url || (location.origin + '/p/' + o.id);
-    var accion = o.expired ? 'reactivar' : 'hacer permanente';
-    var wa = LE.wa('Hola! Quiero ' + accion + ' mi página 💗\nID: ' + o.id + '\n' + url);
     var tk = C.TIKTOK ? '@' + C.TIKTOK : 'nuestro TikTok';
-    var html = '<h2>' + (o.expired ? '🔁 Reactiva tu página' : '💫 Haz tu página permanente') + '</h2>' +
-      '<p class="muted" style="margin:0 0 12px">Se queda online para siempre, sin cuenta regresiva y sin la etiqueta de Link Emocional.</p>' +
-      '<div class="price">' + P.usd + ' <small>· ' + P.bob + ' · pago único</small></div>' +
-      (o.name ? '<p class="hint" style="margin:-4px 0 0">Precio de <b>' + LE.esc(o.name) + '</b>, igual que en el catálogo.</p>' : '') +
-      '<ul class="ticks"><li>Nunca expira</li><li>Puedes seguir editándola</li><li>Sin marca de Link Emocional</li><li>Activación en minutos por WhatsApp</li></ul>' +
-      (C.QR_PAGO ? '<div class="card center" style="padding:14px"><img src="' + LE.esc(C.QR_PAGO) + '" alt="QR de pago" style="max-width:220px;width:100%;border-radius:14px;background:#fff"><p class="hint" style="margin:10px 0 0">Paga por QR y mándanos el comprobante con el ID <b>' + LE.esc(o.id) + '</b>.</p></div>' : '') +
-      '<a class="btn wa" target="_blank" rel="noopener" href="' + LE.esc(wa) + '">Pedirla por WhatsApp</a>' +
-      '<p class="muted center" style="margin:10px 0 0">QR bancario, transferencia y otros medios. Desde otro país también te ayudamos.</p>';
+    var html = '<h2>' + (o.expired ? 'Reactiva tu página' : 'Haz tu página permanente') + '</h2>' +
+      '<p class="muted" style="margin:0 0 14px">Se queda online para siempre, sin cuenta regresiva y sin la etiqueta de Link Emocional.</p>' +
+      '<div class="ck-sum"><div><b>' + LE.esc(o.name || 'Tu página') + '</b><small>Pago único · sin suscripción</small></div><div class="ck-p"><strong id="ckBase"></strong><small id="ckBaseB"></small></div></div>' +
+      '<ul class="ticks"><li>Nunca expira</li><li>Sigues pudiendo editarla</li><li>Sin marca de Link Emocional</li><li>Enlace y QR para compartir</li></ul>' +
+      '<label class="ck-opt"><input type="checkbox" id="ckLink"><span><b>Enlace con tu nombre <em>Premium</em></b><small>Un enlace corto y fácil de decir: <i>/s/tu-nombre</i> · <span id="ckLinkP"></span></small></span></label>' +
+      '<div class="ck-slug" id="ckSlugRow" hidden><span class="mono">/s/</span><input class="in" id="ckSlug" maxlength="32" placeholder="tu-nombre" autocapitalize="off" autocomplete="off" spellcheck="false"></div>' +
+      '<p class="ck-err" id="ckErr" hidden></p>' +
+      '<div class="ck-total"><span>Total</span><div><strong id="ckTot"></strong><small id="ckTotB"></small></div></div>' +
+      '<button class="btn" id="ckCard" hidden>Pagar con tarjeta</button>' +
+      '<a class="btn wa" id="ckWa" target="_blank" rel="noopener" href="#">Pagar por WhatsApp</a>' +
+      '<p class="ck-how" id="ckHow">Pagas por QR o transferencia, nos envías el comprobante con el ID <b>' + LE.esc(o.id) + '</b> y la activamos en minutos. Desde otro país también te ayudamos.</p>' +
+      (C.QR_PAGO ? '<details class="ck-qr"><summary>Ver QR de pago (Bolivia)</summary><img src="' + LE.esc(C.QR_PAGO) + '" alt="QR de pago"><p class="hint">Después del pago, envíanos el comprobante con el ID <b>' + LE.esc(o.id) + '</b>.</p></details>' : '');
     if (C.PROMO_TIKTOK) {
       var w1 = LE.wa('Hola! Sube mi página a TikTok 🎬\nID: ' + o.id + '\nMi video: (pega el link aquí)');
       var w2 = LE.wa('Hola! Grabé cómo creo mi página en Link Emocional 🎬\nID: ' + o.id + '\nMi video: (pega el link aquí)');
-      html += '<div class="sep">o consíguela más barata</div>' +
-        '<div class="promo"><b>📱 Sube tu página a TikTok <span class="chip">50% OFF</span></b><p>Graba un video con tu página, súbelo a TikTok con “Hecho en Link Emocional” y menciona ' + LE.esc(tk) + '. Mándanos el link y te hacemos el 50%: pagas ' + P50.usd + ' · ' + P50.bob + '.</p>' +
-        '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + LE.esc(w1) + '">Enviar mi TikTok por WhatsApp</a></div>' +
-        '<div class="promo"><b>🎬 Graba cómo creas tu página <span class="chip ok">GRATIS</span></b><p>Muestra en video cómo creas tu página en Link Emocional y súbelo a TikTok mencionando ' + LE.esc(tk) + '. Mándanos el link y te la dejamos permanente gratis.</p>' +
-        '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + LE.esc(w2) + '">Enviar mi TikTok por WhatsApp</a></div>';
+      var P50 = LE.price(base / 2);
+      html += '<details class="ck-promo"><summary>¿Quieres pagar menos o nada?</summary>' +
+        '<div class="promo"><b>Sube tu página a TikTok <span class="chip">50% OFF</span></b><p>Graba un video con tu página, súbelo con “Hecho en Link Emocional” y menciona ' + LE.esc(tk) + '. Pagas ' + P50.usd + '.</p>' +
+        '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + LE.esc(w1) + '">Enviar mi TikTok</a></div>' +
+        '<div class="promo"><b>Graba cómo la creas <span class="chip ok">GRATIS</span></b><p>Muestra cómo creas tu página y súbelo mencionando ' + LE.esc(tk) + '. Te la dejamos permanente sin costo.</p>' +
+        '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + LE.esc(w2) + '">Enviar mi video</a></div></details>';
     }
-    return LE.modal(html);
+    var m = LE.modal(html);
+    function $(id) { return m.querySelector('#' + id); }
+    function money(u) { var p = LE.price(u); return { usd: p.usd, bob: p.bob }; }
+    function slugVal() { var v = ($('ckSlug').value || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); return v; }
+    function render() {
+      var on = $('ckLink').checked, tot = base + (on ? COMBO : 0), a = money(base), t = money(tot);
+      $('ckBase').textContent = a.usd; $('ckBaseB').textContent = a.bob;
+      $('ckLinkP').textContent = '+' + money(COMBO).usd + ' (después costaría ' + money(C.PRECIO_ENLACE_USD || 0.99).usd + ')';
+      $('ckSlugRow').hidden = !on;
+      $('ckTot').textContent = t.usd; $('ckTotB').textContent = t.bob + ' · referencia';
+      var sl = on ? slugVal() : '';
+      var accion = o.expired ? 'reactivar' : 'hacer permanente';
+      $('ckWa').href = LE.wa('Hola! Quiero ' + accion + ' mi página 💗\nID: ' + o.id + '\nDiseño: ' + (o.name || '') + '\n' + url +
+        (sl ? '\nEnlace con mi nombre: /s/' + sl : '') + '\nTotal: ' + t.usd + ' (' + t.bob + ')');
+    }
+    function err(t) { var e = $('ckErr'); e.textContent = t || ''; e.hidden = !t; }
+    $('ckLink').onchange = function () { err(''); render(); if (this.checked) $('ckSlug').focus(); };
+    $('ckSlug').oninput = function () { var p = this.selectionStart; this.value = slugVal(); err(''); render(); };
+    render();
+    /* pago con tarjeta: solo aparece cuando el servidor ya tiene Dodo configurado */
+    fetch('/api/checkout').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.enabled) return;
+      var b = $('ckCard'); b.hidden = false;
+      $('ckWa').className = 'btn ghost'; $('ckWa').textContent = 'Pagar por WhatsApp o QR';
+      b.onclick = function () {
+        var sl = $('ckLink').checked ? slugVal() : '';
+        if ($('ckLink').checked && sl.length < 3) return err('Escribe el nombre de tu enlace (mínimo 3 letras o números).');
+        b.disabled = true; b.textContent = 'Abriendo el pago…'; err('');
+        LE.api('/api/checkout', { method: 'POST', body: { id: o.id, slug: sl || undefined } }).then(function (r) {
+          location.href = r.url;
+        }).catch(function (e) { b.disabled = false; b.textContent = 'Pagar con tarjeta'; err(e.message); });
+      };
+    }).catch(function () {});
+    return m;
   };
 
   document.addEventListener('DOMContentLoaded', function () { LE.stars(); });
