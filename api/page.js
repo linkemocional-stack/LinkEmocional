@@ -40,7 +40,8 @@ module.exports = L.wrap(async function (req, res) {
   if (req.method === 'PUT') {
     const tpl = L.templateBySlug(row.plantilla);
     if (!tpl) throw new L.HttpError(400, 'bad_template', 'Diseño no disponible.');
-    const config = L.sanitizeConfig(tpl, body.config);
+    let config = L.sanitizeConfig(tpl, body.config);
+    if (!row.is_permanent) config = L.trialClamp(tpl, config);   // prueba: máx. 3 fotos y sin música propia
     await L.db('PATCH', 'paginas?id=eq.' + L.q(id), { config, updated_at: new Date().toISOString() });
     return L.send(res, 200, { ok: true });
   }

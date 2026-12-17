@@ -272,7 +272,32 @@ function sanitizeConfig(tpl, cfg) {
   return out;
 }
 
+
+/* Prueba gratis: hasta TRIAL_PHOTOS fotos propias y sin musica propia. Con la pagina permanente no se limita nada. */
+const TRIAL_PHOTOS = Number(process.env.TRIAL_PHOTOS || 3);
+function trialClamp(tpl, out) {
+  let n = 0;
+  const isUser = (v, d) => typeof v === 'string' && /^data:/i.test(v) && v !== d;
+  const dflt = d => (typeof d === 'string' && !/^data:/i.test(d)) ? d : '';
+  (function walk(o, d) {
+    Object.keys(o).forEach(k => {
+      const v = o[k], dv = d && typeof d === 'object' ? d[k] : undefined;
+      if (typeof v === 'string') {
+        if (isUser(v, dv) && /^data:audio\//i.test(v)) o[k] = dflt(dv);
+        else if (isUser(v, dv) && /^data:image\//i.test(v) && ++n > TRIAL_PHOTOS) o[k] = dflt(dv);
+      } else if (Array.isArray(v)) {
+        const dd = Array.isArray(dv) ? dv : [];
+        if (v.length && typeof v[0] === 'string') {
+          o[k] = v.filter((x, i) => !(isUser(x, dd[i]) && /^data:image\//i.test(x) && ++n > TRIAL_PHOTOS) && !(isUser(x, dd[i]) && /^data:audio\//i.test(x)));
+        } else v.forEach((x, i) => { if (x && typeof x === 'object') walk(x, dd[i] || dd[0]); });
+      } else if (v && typeof v === 'object') walk(v, dv);
+    });
+  })(out, tpl.defaults);
+  return out;
+}
+
 module.exports = {
+  trialClamp,
   HttpError, send, sendHtml, wrap, readBody, db, q, getUser, isAdmin, getPage,
   baseUrl, ipHash, deviceHash, humanLeft, randomId, randomKey, safeEq, pageState, templateBySlug, loadTemplateHtml,
   sanitizeConfig, TEMPLATES,

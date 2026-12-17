@@ -8,7 +8,7 @@ module.exports = L.wrap(async function (req, res) {
   const b = L.readBody(req);
   const tpl = L.templateBySlug(String(b.slug || ''));
   if (!tpl) throw new L.HttpError(400, 'bad_template', 'Ese diseño no existe.');
-  const config = L.sanitizeConfig(tpl, b.config);
+  const config = L.trialClamp(tpl, L.sanitizeConfig(tpl, b.config));   // prueba: máx. 3 fotos y sin música propia
 
   const user = await L.getUser(req);
   const ip = L.ipHash(req);
