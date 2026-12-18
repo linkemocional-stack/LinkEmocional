@@ -10,7 +10,9 @@
     { id: 'especial', nombre: 'Especial', max: 3.49, min: 3.49, thumb: 'ventana-lluvia' },
     { id: 'pro',      nombre: 'Pro',      max: 99,   min: 4.49, thumb: 'rosa' }
   ];
-  C.PACKS_ACTIVOS = true;
+  C.PACKS_ACTIVOS = false;        // sin descuentos por ahora (precios simples)
+  C.PROMO_TIKTOK = false;
+  C.PROMO_REFERIDOS = false;
   C.PACKS = [                      // n = páginas, off = % de descuento
     { n: 2, off: 10, nombre: 'Dúo · 2 páginas' },
     { n: 4, off: 25, nombre: 'Compra 3, lleva 4' },

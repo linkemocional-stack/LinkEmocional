@@ -1,6 +1,7 @@
 /* Link Emocional — app.js (utilidades compartidas de las pantallas nuevas) */
 (function () {
   var C = window.LE_CONFIG || {};
+  C.PRECIO_ENLACE_USD = 1.49; C.ENLACE_COMBO_USD = 0.99; C.PROMO_TIKTOK = false; C.PROMO_REFERIDOS = false;   /* precios vigentes (anulan valores viejos de config.js) */
   var LE = window.LE = { cfg: C };
 
   /* ---------- fondo de estrellas (igual que el sitio) ---------- */
@@ -193,7 +194,8 @@
   /* ---------- ventana "hacer permanente" / "reactivar" (pago) ---------- */
   var COMBO = (C.ENLACE_COMBO_USD != null) ? Number(C.ENLACE_COMBO_USD) : 0.49;
   LE.openPermanent = function (o) {
-    var base = (o.price != null && Number(o.price) > 0) ? Number(o.price) : (C.PRECIO_PERMANENTE_USD || 1.49);
+    var linkOnly = !!o.linkOnly, LINK_ALONE = Number(C.PRECIO_ENLACE_USD || 1.49);
+    var base = linkOnly ? LINK_ALONE : ((o.price != null && Number(o.price) > 0) ? Number(o.price) : (C.PRECIO_PERMANENTE_USD || 2.49));
     var url = o.url || (location.origin + '/p/' + o.id);
     var tk = C.TIKTOK ? '@' + C.TIKTOK : 'nuestro TikTok';
     var html = '<h2>' + (o.expired ? 'Reactiva tu página' : 'Haz tu página permanente') + '</h2>' +
@@ -208,22 +210,12 @@
       '<a class="btn wa" id="ckWa" target="_blank" rel="noopener" href="#">Pagar por WhatsApp</a>' +
       '<p class="ck-how" id="ckHow">Pagas por QR o transferencia, nos envías el comprobante con el ID <b>' + LE.esc(o.id) + '</b> y la activamos en minutos. Desde otro país también te ayudamos.</p>' +
       (C.QR_PAGO ? '<details class="ck-qr"><summary>Ver QR de pago (Bolivia)</summary><img src="' + LE.esc(C.QR_PAGO) + '" alt="QR de pago"><p class="hint">Después del pago, envíanos el comprobante con el ID <b>' + LE.esc(o.id) + '</b>.</p></details>' : '');
-    if (C.PROMO_TIKTOK) {
-      var w1 = LE.wa('Hola! Sube mi página a TikTok 🎬\nID: ' + o.id + '\nMi video: (pega el link aquí)');
-      var w2 = LE.wa('Hola! Grabé cómo creo mi página en Link Emocional 🎬\nID: ' + o.id + '\nMi video: (pega el link aquí)');
-      var P50 = LE.price(base / 2);
-      html += '<details class="ck-promo"><summary>¿Quieres pagar menos o nada?</summary>' +
-        '<div class="promo"><b>Sube tu página a TikTok <span class="chip">50% OFF</span></b><p>Graba un video con tu página, súbelo con “Hecho en Link Emocional” y menciona ' + LE.esc(tk) + '. Pagas ' + P50.usd + '.</p>' +
-        '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + LE.esc(w1) + '">Enviar mi TikTok</a></div>' +
-        '<div class="promo"><b>Graba cómo la creas <span class="chip ok">GRATIS</span></b><p>Muestra cómo creas tu página y súbelo mencionando ' + LE.esc(tk) + '. Te la dejamos permanente sin costo.</p>' +
-        '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + LE.esc(w2) + '">Enviar mi video</a></div></details>';
-    }
     var m = LE.modal(html);
     function $(id) { return m.querySelector('#' + id); }
     function money(u) { var p = LE.price(u); return { usd: p.usd, bob: p.bob }; }
     function slugVal() { var v = ($('ckSlug').value || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); return v; }
     function render() {
-      var on = $('ckLink').checked, tot = base + (on ? COMBO : 0), a = money(base), t = money(tot);
+      var on = $('ckLink').checked, tot = linkOnly ? LINK_ALONE : base + (on ? COMBO : 0), a = money(base), t = money(tot);
       $('ckBase').textContent = a.usd; $('ckBaseB').textContent = a.bob;
       $('ckLinkP').textContent = '+' + money(COMBO).usd + ' (después costaría ' + money(C.PRECIO_ENLACE_USD || 0.99).usd + ')';
       $('ckSlugRow').hidden = !on;
@@ -236,6 +228,14 @@
     function err(t) { var e = $('ckErr'); e.textContent = t || ''; e.hidden = !t; }
     $('ckLink').onchange = function () { err(''); render(); if (this.checked) $('ckSlug').focus(); };
     $('ckSlug').oninput = function () { var p = this.selectionStart; this.value = slugVal(); err(''); render(); };
+    if (linkOnly) {
+      m.querySelector('h2').textContent = 'Tu enlace con nombre';
+      m.querySelector('p.muted').textContent = 'Un enlace corto y fácil de decir para tu página permanente.';
+      var ul = m.querySelector('ul.ticks'); if (ul) ul.remove();
+      m.querySelector('.ck-opt').style.display = 'none'; $('ckLink').checked = true;
+      var nm = m.querySelector('.ck-sum b'); if (nm) nm.textContent = 'Enlace /s/tu-nombre';
+    } else if (o.slug) { $('ckLink').checked = true; }
+    if (o.slug) $('ckSlug').value = String(o.slug).toLowerCase().replace(/[^a-z0-9_-]/g, '');
     render();
     /* pago con tarjeta: solo aparece cuando el servidor ya tiene Dodo configurado */
     fetch('/api/checkout').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

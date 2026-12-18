@@ -98,9 +98,9 @@
   }
   function trialFull() { return !PERM && (imgCount(cfg) - baseImg) >= TRIAL_IMG; }
   function lockModal(what) {
-    var mus = what === 'musica', price = tpl && tpl.price ? LE.price(tpl.price).usd : '';
-    var m = LE.modal('<h2>🔒 ' + (mus ? 'Tu propia música es Premium' : 'Más fotos es Premium') + '</h2>' +
-      '<p class="muted" style="margin:0 0 12px">' + (mus ? 'Subir tu canción' : 'Subir más de ' + TRIAL_IMG + ' fotos') + ' se activa cuando haces permanente tu página' + (price ? ' (' + price + ', pago único)' : '') +
+    var mus = what === 'musica', enl = what === 'enlace', price = tpl && tpl.price ? LE.price(tpl.price).usd : '';
+    var m = LE.modal('<h2>🔒 ' + (mus ? 'Tu propia música es Premium' : enl ? 'El enlace con tu nombre es Premium' : 'Más fotos es Premium') + '</h2>' +
+      '<p class="muted" style="margin:0 0 12px">' + (mus ? 'Subir tu canción' : enl ? 'Elegir tu enlace (/s/tu-nombre)' : 'Subir más de ' + TRIAL_IMG + ' fotos') + ' se activa cuando haces permanente tu página' + (price ? ' (' + price + ', pago único)' : '') +
       '. Mientras tanto puedes probar todo lo demás gratis por 16 horas.</p>' +
       '<ul class="ticks"><li>Página para siempre, sin etiqueta</li><li>Tu propia música</li><li>Todas las fotos que permite el diseño</li><li>Enlace con tu nombre (opcional)</li></ul>' +
       (editId ? '<button class="btn" id="lkPerm">Hacer permanente</button>' : '<p class="hint" style="margin:0 0 12px">Crea tu página y, desde “Hacer permanente”, se desbloquea todo.</p>') +
@@ -611,6 +611,21 @@
       body.appendChild(rb);
       d.appendChild(body); f.appendChild(d);
     });
+    /* enlace con tu nombre: disponible en todos los diseños */
+    var lg = h('details', 'grp'), lb = h('div', 'body');
+    lg.appendChild(h('summary', '', 'Enlace con tu nombre <span class="gst prem">Premium</span>'));
+    lb.appendChild(h('p', 'muted', 'Cambia el enlace largo por uno corto y fácil de decir, por ejemplo <b>' + E(location.host) + '/s/tu-nombre</b>. Se activa con la página permanente.'));
+    var lr = h('div', 'slugrow'); lr.appendChild(h('span', 'mono', '/s/'));
+    var li = h('input', 'in'); li.maxLength = 32; li.placeholder = 'tu-nombre'; li.setAttribute('autocapitalize', 'off'); li.spellcheck = false;
+    li.oninput = function () { li.value = li.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''); };
+    lr.appendChild(li); lb.appendChild(lr);
+    var lbt = h('button', 'btn ghost sm', PERM ? 'Quiero este enlace' : '🔒 Elegir mi enlace'); lbt.type = 'button';
+    lbt.onclick = function () {
+      if (!editId) return lockModal('enlace');
+      if (li.value.length < 3) { LE.toast('Escribe el nombre de tu enlace (mínimo 3 caracteres).', true); li.focus(); return; }
+      LE.openPermanent({ id: editId, expired: false, price: tpl && tpl.price, name: tpl && tpl.name, slug: li.value, linkOnly: PERM });
+    };
+    lb.appendChild(lbt); lg.appendChild(lb); f.appendChild(lg);
     updateProgress();
   }
 

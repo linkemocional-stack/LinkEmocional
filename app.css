@@ -271,3 +271,5 @@ animation:leAurora 32s ease-in-out infinite alternate;will-change:transform}
 .ck-qr summary,.ck-promo summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
 .ck-qr img{display:block;margin:12px auto 0;max-width:220px;width:100%;border-radius:14px;background:#fff}
 .ck-promo .promo{margin-top:12px}
+.slugrow{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.slugrow .in{flex:1;min-width:0}
+.gst.prem{display:inline-block!important;margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,196,88,.5);color:#ffc458}
