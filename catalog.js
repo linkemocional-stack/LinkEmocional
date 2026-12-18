@@ -1,5 +1,5 @@
 /* ===== Link Emocional: sistema de paginas (crear.html) ===== */
-window.LE_TEMPLATE_SLUGS = ["anniversary-times", "arbol-amor", "buzon-cartas", "caja", "capsula-tiempo", "cielo-farolillos", "constelacion", "constelacion-amor-pro", "corazon-cristal-pro", "corazon-galactico-pro", "cosmos-pro", "cumple-soplar", "fenix", "flores", "flores-amarillas-pro", "frasco-razones", "galaxia-rosa-roja", "girasol-eterno-pro", "linternas-deseo-pro", "luciernagas", "maquina-amor", "mariposa-infinita-pro", "medusa-bio", "nuestra-historia", "nuestro-aniversario", "nuestro-cielo", "regalo-caja-carrusel", "rosa", "rosa-cristal-pro", "rosa-eterna-pro", "rosa-eterna-ultra", "rosa-imperial", "saturno", "tendedero-recuerdos", "teleferico-hasta-ti", "avion-de-papel", "nuestro-mundo", "todo-me-lleva-a-ti", "premios-de-amor", "nuestro-planeta", "el-estreno", "tren-hasta-ti", "caso-abierto", "mi-faro", "llueve-pienso-en-ti", "atrapa-mi-corazon", "amanecer-en-la-colina", "contigo-amanece", "te-dibuje-el-cielo", "hecho-de-nosotros", "la-pocion", "la-feria-de-nosotros", "el-libro-que-cobra-vida", "nuestro-videojuego", "el-hilo-rojo", "el-rio-de-nosotros", "nuestra-casita", "nuestra-constelacion", "aventura-8bits", "nuestra-pelicula", "nuestro-tren", "nuestro-acuario", "el-universo-que-hice-para-ti", "calendario-de-sorpresas", "noticiero-del-amor", "nuestro-libro-popup", "nuestro-arbolito", "el-libro-de-nosotros", "la-casita-que-vamos-a-tener", "nuestra-bola-de-cristal", "pinta-nuestro-mundo", "nuestra-reaccion-en-cadena", "nuestra-bola-de-nieve", "ventana-lluvia", "ventana-magica"];
+window.LE_TEMPLATE_SLUGS = ["anniversary-times", "arbol-amor", "buzon-cartas", "caja", "capsula-tiempo", "cielo-farolillos", "constelacion", "constelacion-amor-pro", "corazon-cristal-pro", "corazon-galactico-pro", "cosmos-pro", "cumple-soplar", "fenix", "flores", "flores-amarillas-pro", "frasco-razones", "galaxia-rosa-roja", "girasol-eterno-pro", "linternas-deseo-pro", "luciernagas", "maquina-amor", "mariposa-infinita-pro", "medusa-bio", "nuestra-historia", "nuestro-aniversario", "nuestro-cielo", "regalo-caja-carrusel", "rosa", "rosa-cristal-pro", "rosa-eterna-pro", "rosa-eterna-ultra", "rosa-imperial", "saturno", "tendedero-recuerdos", "teleferico-hasta-ti", "avion-de-papel", "nuestro-mundo", "todo-me-lleva-a-ti", "premios-de-amor", "nuestro-planeta", "el-estreno", "tren-hasta-ti", "caso-abierto", "mi-faro", "llueve-pienso-en-ti", "atrapa-mi-corazon", "amanecer-en-la-colina", "contigo-amanece", "te-dibuje-el-cielo", "hecho-de-nosotros", "la-pocion", "la-feria-de-nosotros", "el-libro-que-cobra-vida", "nuestro-videojuego", "el-hilo-rojo", "el-rio-de-nosotros", "nuestra-casita", "nuestra-constelacion", "aventura-8bits", "nuestra-pelicula", "nuestro-tren", "nuestro-acuario", "el-universo-que-hice-para-ti", "calendario-de-sorpresas", "noticiero-del-amor", "nuestro-libro-popup", "nuestro-arbolito", "el-libro-de-nosotros", "la-casita-que-vamos-a-tener", "nuestra-bola-de-cristal", "pinta-nuestro-mundo", "nuestra-reaccion-en-cadena", "nuestra-bola-de-nieve", "ventana-lluvia", "ventana-magica", "calendario-magico"];
 (function(){var st=document.createElement('style');st.textContent='.le-crear{display:block;width:100%;box-sizing:border-box;text-align:center;margin-bottom:12px;padding:15px 18px;border-radius:16px;font-weight:800;font-size:15px;text-decoration:none;color:#0d0a1e;background:linear-gradient(120deg,#6fd6e8 0%,#8b6ff0 55%,#6f5bc0 100%);box-shadow:0 10px 26px rgba(139,111,240,.28)}.le-crear:active{transform:scale(.97)}';document.head.appendChild(st);})();
 /* ===================== DATOS DE PRODUCTOS ===================== */
 var WHATSAPP_NUMBER = "59178550176";
@@ -1050,6 +1050,23 @@ videoUrl: null,
 isPro: false,
 features: ["Videojuego retro de pixeles para dos jugadores", "4 casitas con recuerdos: tu foto se pixela al estilo 8 bits", "Combate por turnos contra el jefe final", "Cofre del tesoro con la carta", "Se juega con botones táctiles o teclado"],
 preview: "frame-aventura-8bits"
+},
+{
+id: "calendario-magico",
+pagoTakenos: null,
+pagoMeru: null,
+name: "Calendario mágico",
+tag: "Navidad",
+dim: "2D",
+desc: "Un calendario de puertas que se abren una a una con una sorpresa distinta cada día: mensajes, vales, retos y planes, con fotos y efectos de nieve, corazones o confeti. Al abrir la última puerta aparece la carta final.",
+precioPersonalizado: 4.49,
+precioNoPersonalizado: 3.49,
+ordenPersonalizado: -1.2,
+ordenNoPersonalizado: -1.2,
+videoUrl: null,
+isPro: true,
+features: ["De 4 a 31 puertas, cada una con su sorpresa", "Mensajes, vales, retos y planes", "Foto y efecto especial en cada puerta", "Se abren cuando quieras o según la fecha", "Cuenta regresiva a la próxima puerta", "3 temas: Navidad, Amor y Fiesta", "Carta final con fuegos artificiales", "Descarga cada sorpresa como imagen", "Música de fondo opcional"],
+preview: "frame-calendario-magico"
 },
 {
 id: "nuestra-constelacion",

@@ -21517,6 +21517,366 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "calendario-magico",
+   "name": "Calendario mágico",
+   "emoji": "🎄",
+   "tag": "Navidad",
+   "dim": "2D",
+   "desc": "Un calendario de puertas para Navidad, para el amor o para una fiesta: cada puerta esconde un mensaje, un vale, un reto o un plan, y al abrirla estalla su propio efecto (nieve, corazones, confeti, fuegos artificiales…). Se abren libres o una por día con cuenta regresiva a la siguiente. Al final llega una carta.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "edit": false,
+    "tema": "navidad",
+    "titulo": "Mi calendario de Navidad",
+    "nombre": "Mi amor",
+    "firma": "Con todo mi cariño",
+    "modo": "libre",
+    "inicio": "",
+    "dias": [
+     {
+      "tp": "msg",
+      "t": "Empezó diciembre y yo ya estoy contando los días para verte. Abre una puerta por día, sin hacer trampa.",
+      "img": "",
+      "fx": "nieve"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por un chocolate caliente hecho por mí, con todos los malvaviscos que quieras.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "reto",
+      "t": "Reto: pon una canción navideña y baila conmigo, aunque nos dé vergüenza.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Tres cosas que me encantan de ti: tu risa, tu abrazo y cómo me miras cuando crees que no me doy cuenta.",
+      "img": "",
+      "fx": "corazones"
+     },
+     {
+      "tp": "plan",
+      "t": "Plan: noche de galletas. Tú eliges la receta y yo pongo el desastre.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por un masaje de 15 minutos, sin quejas y sin mirar el reloj.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Si la Navidad fuera una persona, tendría tu sonrisa.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "reto",
+      "t": "Reto: escribe tres deseos para este año y guárdalos hasta el 31.",
+      "img": "",
+      "fx": "estrellas"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por una película de tu elección, con mantita y todo.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Gracias por hacer que lo normal se sienta especial.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "plan",
+      "t": "Plan: salir a ver las luces de la ciudad con algo caliente en la mano.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "reto",
+      "t": "Reto: mándame una foto de lo más bonito que veas hoy.",
+      "img": "",
+      "fx": "luciernagas"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por una cena preparada por mí. Sin garantías, pero con mucho cariño.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Me acordé de la primera vez que te vi y volví a sonreír como entonces.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "plan",
+      "t": "Plan: armar juntos algo para el árbol y colgarlo donde se vea más.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "reto",
+      "t": "Reto: dime una canción que me recuerde a ti, y por qué.",
+      "img": "",
+      "fx": "globos"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por un día entero en el que decides tú todo, hasta lo que cenamos.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Contigo el invierno se siente más cerca de un abrazo que del frío.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "plan",
+      "t": "Plan: escribirnos una carta cada uno y leerla en voz alta.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por un abrazo largo, de esos que arreglan el día.",
+      "img": "",
+      "fx": "confeti"
+     },
+     {
+      "tp": "reto",
+      "t": "Reto: cuéntame tu mejor recuerdo de nosotros en este año.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Falta poco. Lo que más quiero para esta Navidad es pasarla contigo.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "vale",
+      "t": "Vale por un desayuno en la cama y la tele para ti solo.",
+      "img": "",
+      "fx": "auto"
+     },
+     {
+      "tp": "msg",
+      "t": "Llegamos al final del calendario. Lo mejor de este diciembre fuiste tú.",
+      "img": "",
+      "fx": "fuegos"
+     }
+    ],
+    "carta": "Si llegaste hasta aquí, abriste las 24 puertas. Cada una era una excusa para pensar en ti, y cada día me gustó más que el anterior.\n\nGracias por ser mi mejor regalo de este año. Que esta Navidad tenga muchos abrazos, mucha risa y un millón de días más a tu lado.",
+    "musica": "",
+    "musicaName": ""
+   },
+   "groups": [
+    {
+     "title": "Portada",
+     "fields": [
+      {
+       "key": "tema",
+       "label": "Tema del calendario",
+       "type": "select",
+       "options": [
+        {
+         "v": "navidad",
+         "l": "Navidad (Adviento)"
+        },
+        {
+         "v": "amor",
+         "l": "Amor"
+        },
+        {
+         "v": "fiesta",
+         "l": "Fiesta y cumpleaños"
+        }
+       ]
+      },
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "firma",
+       "label": "Tu firma",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Cómo se abren",
+     "fields": [
+      {
+       "key": "modo",
+       "label": "Modo",
+       "type": "select",
+       "options": [
+        {
+         "v": "libre",
+         "l": "Libre: abre las puertas cuando quiera"
+        },
+        {
+         "v": "fecha",
+         "l": "Una puerta por día desde una fecha"
+        }
+       ]
+      },
+      {
+       "key": "inicio",
+       "label": "Fecha de la puerta 1 (solo para \"una puerta por día\")",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "title": "Las sorpresas",
+     "fields": [
+      {
+       "key": "dias",
+       "label": "Una sorpresa por puerta: elige el tipo y el efecto que aparece al abrirla",
+       "type": "cards",
+       "of": [
+        {
+         "key": "tp",
+         "label": "Tipo",
+         "type": "select",
+         "options": [
+          {
+           "v": "msg",
+           "l": "Mensaje"
+          },
+          {
+           "v": "vale",
+           "l": "Vale (cupón)"
+          },
+          {
+           "v": "reto",
+           "l": "Reto"
+          },
+          {
+           "v": "plan",
+           "l": "Plan o cita"
+          }
+         ]
+        },
+        {
+         "key": "t",
+         "label": "Sorpresa",
+         "type": "textarea",
+         "max": 160,
+         "rows": 3
+        },
+        {
+         "key": "img",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        },
+        {
+         "key": "fx",
+         "label": "Efecto al abrir",
+         "type": "select",
+         "options": [
+          {
+           "v": "auto",
+           "l": "Automático (según el tema)"
+          },
+          {
+           "v": "corazones",
+           "l": "Lluvia de corazones"
+          },
+          {
+           "v": "nieve",
+           "l": "Nieve"
+          },
+          {
+           "v": "confeti",
+           "l": "Confeti"
+          },
+          {
+           "v": "estrellas",
+           "l": "Estrellas que titilan"
+          },
+          {
+           "v": "globos",
+           "l": "Globos que suben"
+          },
+          {
+           "v": "fuegos",
+           "l": "Fuegos artificiales"
+          },
+          {
+           "v": "luciernagas",
+           "l": "Luciérnagas"
+          },
+          {
+           "v": "ninguno",
+           "l": "Sin efecto"
+          }
+         ]
+        }
+       ],
+       "max": 31,
+       "min": 3,
+       "itemLabel": "Puerta",
+       "addLabel": "Agregar puerta",
+       "def_item": {
+        "tp": "msg",
+        "t": "Nueva sorpresa",
+        "img": "",
+        "fx": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta final",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Se muestra al abrir todas las puertas",
+       "type": "textarea",
+       "max": 700,
+       "rows": 7
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicaName"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
