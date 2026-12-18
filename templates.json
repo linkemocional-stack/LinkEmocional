@@ -22121,6 +22121,4356 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "nuestro-cine",
+   "name": "Nuestro cine",
+   "emoji": "🍿",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Su historia como una serie de streaming: eligen su perfil, ven la portada, el avance y cada episodio con subtítulos, su foto y hasta su propia voz. Al final hay créditos, un Top 10 de lo que más amas, regalos y una invitación a la próxima temporada.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "editor": false,
+    "platform": "Cine Amor",
+    "title": "Ana & Leo",
+    "tagline": "La historia que nadie más podía escribir",
+    "syn": "Dos personas que no se buscaban terminaron encontrándose. Entre risas, viajes y días difíciles, descubren que lo mejor de la vida es tener con quién contarla. Una serie original basada en hechos reales: la de ustedes.",
+    "genres": "Romántica|Aventura|Final feliz",
+    "rating": "Solo para ti",
+    "year": "2026",
+    "match": "99",
+    "season": "Temporada 1",
+    "cover": "",
+    "cz": 1,
+    "cx": 0,
+    "cy": 0,
+    "openDate": "",
+    "accent": "#ff3b5c",
+    "p1": {
+     "beard": "",
+     "name": "Ana",
+     "hair": "largo",
+     "hc": "#4a2a1c",
+     "pic": "",
+     "pz": 1,
+     "px": 0,
+     "py": 0,
+     "skin": "#f4c29a",
+     "shirt": "#e8546a",
+     "pants": "#3a4a8a",
+     "skirt": false,
+     "glasses": false,
+     "face": "",
+     "fz": 1,
+     "fx": 0,
+     "fy": 0
+    },
+    "p2": {
+     "beard": "",
+     "name": "Leo",
+     "hair": "corto",
+     "hc": "#241a22",
+     "pic": "",
+     "pz": 1,
+     "px": 0,
+     "py": 0,
+     "skin": "#dca072",
+     "shirt": "#3a8a7a",
+     "pants": "#2a3458",
+     "skirt": false,
+     "glasses": false,
+     "face": "",
+     "fz": 1,
+     "fx": 0,
+     "fy": 0
+    },
+    "pet": {
+     "pic": "",
+     "pz": 1,
+     "px": 0,
+     "py": 0,
+     "on": true,
+     "kind": "perro",
+     "name": "Toby",
+     "color": "#e8a860"
+    },
+    "pet2": {
+     "pic": "",
+     "pz": 1,
+     "px": 0,
+     "py": 0,
+     "on": false,
+     "kind": "gato",
+     "name": "Michi",
+     "color": "#f4ead8"
+    },
+    "mem": [
+     {
+      "t": "Piloto",
+      "d": "El día que nos conocimos",
+      "m": "Ese día no sabía que ibas a ser mi persona favorita. Todavía me acuerdo de lo nervioso que estaba. Si pudiera volver, lo viviría exactamente igual.",
+      "ic": "🎬",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "La primera cita",
+      "d": "Y no quería que acabara",
+      "m": "Se nos pasaron las horas hablando. Cuando miré el reloj ya era de noche y yo seguía sin querer irme. Ahí supe que esto iba en serio.",
+      "ic": "🌹",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Nuestro primer viaje",
+      "d": "Lejos de todo",
+      "m": "Aprendí que contigo hasta perderse es bonito. Me quedo con todas las risas del camino y con tu mano en la mía.",
+      "ic": "✈️",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "El capítulo difícil",
+      "d": "Y no nos soltamos",
+      "m": "No fue fácil, pero elegimos quedarnos. Y volvería a elegirte las veces que hiciera falta.",
+      "ic": "⛈️",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Lo cotidiano",
+      "d": "Lo que más amo",
+      "m": "Tu café, tu risa por la mañana, tu forma de decir mi nombre. Lo simple contigo es mi lugar favorito.",
+      "ic": "☕",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Lo que viene",
+      "d": "Todo lo que falta",
+      "m": "No sé qué nos espera, pero quiero vivirlo todo contigo. Y quiero que sigamos escribiendo esta historia juntos.",
+      "ic": "🌅",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     }
+    ],
+    "topTitle": "Top 10 de lo que más amo de ti",
+    "top": "Tu risa\nTus abrazos\nCómo me cuidas\nTu mirada\nNuestras locuras\nTu forma de apoyarme",
+    "comTitle": "Próximamente en nuestras vidas",
+    "com": "Un viaje a donde tú elijas\nUna noche de películas y pizza\nUn fin de semana sin planes",
+    "galTitle": "Detrás de cámaras",
+    "gal": [
+     {
+      "cap": "Primera foto juntos",
+      "ic": "📸",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "cap": "Ese día de risas",
+      "ic": "😂",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "cap": "Mi favorita",
+      "ic": "💞",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0
+     }
+    ],
+    "credits": "Protagonizada por|{p1} y {p2}\nDirección|El destino\nGuion|Todas nuestras conversaciones\nMúsica original|Nuestra canción\nFotografía|Tus ojos\nEfectos especiales|Mariposas en el estómago\nDoble de riesgo|Nadie, esto es real\nEquipo de apoyo|{pet}\nProducción ejecutiva|{p2}\nNo se maltrató ningún corazón durante esta serie\nGracias por ser mi episodio favorito",
+    "endTitle": "Gracias por ver",
+    "letter": "Gracias por ser mi lugar tranquilo y mi aventura favorita.\nEsta serie no tiene final, porque todavía nos faltan miles de capítulos por escribir.",
+    "coupons": "Una cena a la luz de las velas\nUn día entero sin celular\nTú eliges el próximo plan",
+    "dest": "Cuéntale a los guionistas qué quieres que pase en la próxima temporada",
+    "tx": {
+     "play": "Reproducir",
+     "resume": "Reanudar",
+     "more": "Más información",
+     "list": "Mi lista",
+     "rate": "Calificar",
+     "share": "Compartir",
+     "dl": "Descargar",
+     "skip": "Saltar intro",
+     "next": "Siguiente episodio",
+     "credits": "Ver créditos",
+     "who": "¿Quién está viendo?",
+     "manage": "Administrar perfiles",
+     "enter": "Toca para entrar",
+     "cont": "Continuar viendo para",
+     "special": "Episodio especial",
+     "locked": "Se desbloquea al ver todos los episodios",
+     "cc1": "[ Música suave ]",
+     "cc2": "[ Fin del episodio ]",
+     "s2": "La temporada 2 ya está confirmada",
+     "send": "Enviar solicitud",
+     "sent": "Solicitud enviada a los guionistas ✔",
+     "back": "Volver al inicio",
+     "again": "Ver créditos otra vez",
+     "remind": "Recordarme",
+     "reminded": "Te avisaré",
+     "pres": "presenta"
+    },
+    "sfx": false,
+    "wa": "",
+    "waMsg": "Terminé de ver nuestra serie 🎬❤️",
+    "music": "",
+    "musicName": "",
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial",
+    "p1Name": "Ana",
+    "p1Hair": "largo",
+    "p1Beard": "",
+    "p1Hc": "#4a2a1c",
+    "p1Skin": "#f4c29a",
+    "p1Shirt": "#e8546a",
+    "p1Pants": "#3a4a8a",
+    "p1Skirt": false,
+    "p1Glasses": false,
+    "p1Face": "",
+    "p1Fz": 1,
+    "p1Fx": 0,
+    "p1Fy": 0,
+    "p1Pic": "",
+    "p1Pz": 1,
+    "p1Px": 0,
+    "p1Py": 0,
+    "p2Name": "Leo",
+    "p2Hair": "corto",
+    "p2Beard": "",
+    "p2Hc": "#241a22",
+    "p2Skin": "#dca072",
+    "p2Shirt": "#3a8a7a",
+    "p2Pants": "#2a3458",
+    "p2Skirt": false,
+    "p2Glasses": false,
+    "p2Face": "",
+    "p2Fz": 1,
+    "p2Fx": 0,
+    "p2Fy": 0,
+    "p2Pic": "",
+    "p2Pz": 1,
+    "p2Px": 0,
+    "p2Py": 0,
+    "petOn": true,
+    "petKind": "perro",
+    "petName": "Toby",
+    "petColor": "#e8a860",
+    "petPic": "",
+    "petPz": 1,
+    "petPx": 0,
+    "petPy": 0,
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8",
+    "pet2Pic": "",
+    "pet2Pz": 1,
+    "pet2Px": 0,
+    "pet2Py": 0
+   },
+   "groups": [
+    {
+     "title": "Portada de la serie",
+     "fields": [
+      {
+       "key": "platform",
+       "label": "Nombre de la plataforma",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "title",
+       "label": "Título de la serie",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "tagline",
+       "label": "Frase debajo del título",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "syn",
+       "label": "Sinopsis",
+       "type": "textarea",
+       "max": 320,
+       "rows": 4
+      },
+      {
+       "key": "genres",
+       "label": "Géneros (separados con | )",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "rating",
+       "label": "Clasificación",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "year",
+       "label": "Año",
+       "type": "text",
+       "max": 6
+      },
+      {
+       "key": "match",
+       "label": "% de coincidencia",
+       "type": "text",
+       "max": 3
+      },
+      {
+       "key": "season",
+       "label": "Nombre de la temporada",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "accent",
+       "label": "Color principal",
+       "type": "color"
+      },
+      {
+       "key": "openDate",
+       "label": "No se puede abrir antes del (opcional)",
+       "type": "date"
+      },
+      {
+       "key": "cover",
+       "label": "Portada (si no subes foto se dibuja la pareja)",
+       "type": "photo"
+      },
+      {
+       "key": "cz",
+       "label": "Acercar la portada",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "cx",
+       "label": "Mover: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "cy",
+       "label": "Mover: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Perfil 1",
+     "fields": [
+      {
+       "key": "p1Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "p1Hair",
+       "label": "Peinado",
+       "type": "select",
+       "options": [
+        {
+         "v": "largo",
+         "l": "Largo"
+        },
+        {
+         "v": "corto",
+         "l": "Corto"
+        },
+        {
+         "v": "coleta",
+         "l": "Coleta"
+        },
+        {
+         "v": "rizos",
+         "l": "Rizado"
+        },
+        {
+         "v": "mono",
+         "l": "Moño"
+        }
+       ]
+      },
+      {
+       "key": "p1Beard",
+       "label": "Barba o bigote",
+       "type": "select",
+       "options": [
+        {
+         "v": "",
+         "l": "Sin barba"
+        },
+        {
+         "v": "bigote",
+         "l": "Bigote"
+        },
+        {
+         "v": "barba",
+         "l": "Barba"
+        },
+        {
+         "v": "chivo",
+         "l": "Candado / chivo"
+        }
+       ]
+      },
+      {
+       "key": "p1Hc",
+       "label": "Color de pelo",
+       "type": "color"
+      },
+      {
+       "key": "p1Skin",
+       "label": "Tono de piel",
+       "type": "color"
+      },
+      {
+       "key": "p1Shirt",
+       "label": "Ropa",
+       "type": "color"
+      },
+      {
+       "key": "p1Pants",
+       "label": "Pantalón / falda",
+       "type": "color"
+      },
+      {
+       "key": "p1Skirt",
+       "label": "Usa falda",
+       "type": "switch"
+      },
+      {
+       "key": "p1Glasses",
+       "label": "Usa lentes",
+       "type": "switch"
+      },
+      {
+       "key": "p1Face",
+       "label": "Su cara real (opcional, foto donde se vea una sola cara)",
+       "type": "photo"
+      },
+      {
+       "key": "p1Fz",
+       "label": "Acercar la foto de la cara",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p1Fx",
+       "label": "Mover la foto: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p1Fy",
+       "label": "Mover la foto: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p1Pic",
+       "label": "Foto completa del perfil (reemplaza al muñequito)",
+       "type": "photo"
+      },
+      {
+       "key": "p1Pz",
+       "label": "Acercar la foto del perfil",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p1Px",
+       "label": "Mover: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p1Py",
+       "label": "Mover: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Perfil 2",
+     "fields": [
+      {
+       "key": "p2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "p2Hair",
+       "label": "Peinado",
+       "type": "select",
+       "options": [
+        {
+         "v": "largo",
+         "l": "Largo"
+        },
+        {
+         "v": "corto",
+         "l": "Corto"
+        },
+        {
+         "v": "coleta",
+         "l": "Coleta"
+        },
+        {
+         "v": "rizos",
+         "l": "Rizado"
+        },
+        {
+         "v": "mono",
+         "l": "Moño"
+        }
+       ]
+      },
+      {
+       "key": "p2Beard",
+       "label": "Barba o bigote",
+       "type": "select",
+       "options": [
+        {
+         "v": "",
+         "l": "Sin barba"
+        },
+        {
+         "v": "bigote",
+         "l": "Bigote"
+        },
+        {
+         "v": "barba",
+         "l": "Barba"
+        },
+        {
+         "v": "chivo",
+         "l": "Candado / chivo"
+        }
+       ]
+      },
+      {
+       "key": "p2Hc",
+       "label": "Color de pelo",
+       "type": "color"
+      },
+      {
+       "key": "p2Skin",
+       "label": "Tono de piel",
+       "type": "color"
+      },
+      {
+       "key": "p2Shirt",
+       "label": "Ropa",
+       "type": "color"
+      },
+      {
+       "key": "p2Pants",
+       "label": "Pantalón / falda",
+       "type": "color"
+      },
+      {
+       "key": "p2Skirt",
+       "label": "Usa falda",
+       "type": "switch"
+      },
+      {
+       "key": "p2Glasses",
+       "label": "Usa lentes",
+       "type": "switch"
+      },
+      {
+       "key": "p2Face",
+       "label": "Su cara real (opcional, foto donde se vea una sola cara)",
+       "type": "photo"
+      },
+      {
+       "key": "p2Fz",
+       "label": "Acercar la foto de la cara",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p2Fx",
+       "label": "Mover la foto: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p2Fy",
+       "label": "Mover la foto: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p2Pic",
+       "label": "Foto completa del perfil (reemplaza al muñequito)",
+       "type": "photo"
+      },
+      {
+       "key": "p2Pz",
+       "label": "Acercar la foto del perfil",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p2Px",
+       "label": "Mover: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p2Py",
+       "label": "Mover: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Mascota 1",
+     "fields": [
+      {
+       "key": "petOn",
+       "label": "Con mascota",
+       "type": "switch"
+      },
+      {
+       "key": "petKind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "petName",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "petColor",
+       "label": "Color",
+       "type": "color"
+      },
+      {
+       "key": "petPic",
+       "label": "Foto de la mascota (opcional)",
+       "type": "photo"
+      },
+      {
+       "key": "petPz",
+       "label": "Acercar",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "petPx",
+       "label": "Mover: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "petPy",
+       "label": "Mover: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Mascota 2",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      },
+      {
+       "key": "pet2Pic",
+       "label": "Foto de la mascota (opcional)",
+       "type": "photo"
+      },
+      {
+       "key": "pet2Pz",
+       "label": "Acercar",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "pet2Px",
+       "label": "Mover: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "pet2Py",
+       "label": "Mover: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Episodios",
+     "fields": [
+      {
+       "key": "mem",
+       "label": "Un episodio por recuerdo",
+       "type": "cards",
+       "of": [
+        {
+         "key": "t",
+         "label": "Título del episodio",
+         "type": "text",
+         "max": 26
+        },
+        {
+         "key": "d",
+         "label": "Subtítulo (fecha o detalle)",
+         "type": "text",
+         "max": 34
+        },
+        {
+         "key": "m",
+         "label": "La historia (sale como subtítulos)",
+         "type": "textarea",
+         "max": 400,
+         "rows": 4
+        },
+        {
+         "key": "ic",
+         "label": "Emoji (si no hay foto)",
+         "type": "text",
+         "max": 4
+        },
+        {
+         "key": "img",
+         "label": "Foto del episodio",
+         "type": "photo"
+        },
+        {
+         "key": "z",
+         "label": "Acercar la foto",
+         "type": "range",
+         "min": 1,
+         "max": 6,
+         "step": 0.05
+        },
+        {
+         "key": "x",
+         "label": "Mover: izquierda / derecha",
+         "type": "range",
+         "min": -1,
+         "max": 1,
+         "step": 0.02
+        },
+        {
+         "key": "y",
+         "label": "Mover: arriba / abajo",
+         "type": "range",
+         "min": -1,
+         "max": 1,
+         "step": 0.02
+        },
+        {
+         "key": "v",
+         "label": "Tu voz en este episodio (nota corta, opcional)",
+         "type": "audio",
+         "nameKey": "vn"
+        }
+       ],
+       "max": 12,
+       "min": 2,
+       "itemLabel": "Episodio",
+       "addLabel": "Agregar episodio",
+       "def_item": {
+        "t": "Nuevo episodio",
+        "d": "",
+        "m": "Escribe aquí.",
+        "ic": "💞",
+        "img": "",
+        "z": 1,
+        "x": 0,
+        "y": 0,
+        "v": "",
+        "vn": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Listas",
+     "fields": [
+      {
+       "key": "topTitle",
+       "label": "Título del Top 10",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "top",
+       "label": "Top 10 (uno por renglón, hasta 10)",
+       "type": "textarea",
+       "max": 500,
+       "rows": 6
+      },
+      {
+       "key": "comTitle",
+       "label": "Título de \"Próximamente\"",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "com",
+       "label": "Próximamente (uno por renglón)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 4
+      },
+      {
+       "key": "galTitle",
+       "label": "Título de la galería",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "gal",
+       "label": "Fotos de la galería",
+       "type": "cards",
+       "of": [
+        {
+         "key": "cap",
+         "label": "Pie de foto",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "ic",
+         "label": "Emoji (si no hay foto)",
+         "type": "text",
+         "max": 4
+        },
+        {
+         "key": "img",
+         "label": "Foto",
+         "type": "photo"
+        },
+        {
+         "key": "z",
+         "label": "Acercar la foto",
+         "type": "range",
+         "min": 1,
+         "max": 6,
+         "step": 0.05
+        }
+       ],
+       "max": 10,
+       "min": 0,
+       "itemLabel": "Foto",
+       "addLabel": "Agregar foto",
+       "def_item": {
+        "cap": "Nuevo recuerdo",
+        "ic": "📸",
+        "img": "",
+        "z": 1,
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "credits",
+       "label": "Créditos (uno por renglón: Cargo|Nombre). Puedes usar {p1}, {p2} y {pet}",
+       "type": "textarea",
+       "max": 600,
+       "rows": 6
+      },
+      {
+       "key": "endTitle",
+       "label": "Título del final",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "letter",
+       "label": "Carta final",
+       "type": "textarea",
+       "max": 700,
+       "rows": 6
+      },
+      {
+       "key": "coupons",
+       "label": "Regalos (uno por renglón, hasta 8)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 5
+      },
+      {
+       "key": "dest",
+       "label": "Mensaje antes de pedir la próxima temporada",
+       "type": "textarea",
+       "max": 200,
+       "rows": 3
+      }
+     ]
+    },
+    {
+     "title": "Contacto",
+     "fields": [
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp (código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Sonido",
+     "fields": [
+      {
+       "key": "sfx",
+       "label": "Sonidos suaves de la interfaz",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Candado",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nuestros-farolillos",
+   "name": "Nuestros farolillos",
+   "emoji": "🏮",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Un cielo nocturno donde cada farolillo guarda un recuerdo: se mantienen presionados para encenderlo, leen la historia con su foto y su voz, y lo sueltan para que suba. Al final las luces escriben una frase y llega la carta.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "editor": false,
+    "title": "Nuestros farolillos",
+    "tag": "Cada farolillo lleva un pedacito de lo que vivimos. Vamos a encenderlos uno por uno.",
+    "openDate": "",
+    "sky": "noche",
+    "p1": {
+     "beard": "",
+     "name": "Ana",
+     "hair": "largo",
+     "hc": "#4a2a1c",
+     "skin": "#f4c29a",
+     "shirt": "#e8546a",
+     "pants": "#3a4a8a",
+     "skirt": false,
+     "glasses": false,
+     "face": "",
+     "fz": 1,
+     "fx": 0,
+     "fy": 0
+    },
+    "p2": {
+     "beard": "",
+     "name": "Leo",
+     "hair": "corto",
+     "hc": "#241a22",
+     "skin": "#dca072",
+     "shirt": "#3a8a7a",
+     "pants": "#2a3458",
+     "skirt": false,
+     "glasses": false,
+     "face": "",
+     "fz": 1,
+     "fx": 0,
+     "fy": 0
+    },
+    "pet": {
+     "on": true,
+     "kind": "perro",
+     "name": "Toby",
+     "color": "#e8a860"
+    },
+    "pet2": {
+     "on": false,
+     "kind": "gato",
+     "name": "Michi",
+     "color": "#f4ead8"
+    },
+    "mem": [
+     {
+      "t": "Nos conocimos",
+      "d": "El día que cambió todo",
+      "m": "Ese día no sabía que ibas a ser mi persona favorita. Todavía me acuerdo de lo nervioso que estaba.",
+      "col": "ambar",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Primera cita",
+      "d": "Y no quería que acabara",
+      "m": "Se nos pasaron las horas hablando. Cuando miré el reloj ya era de noche y yo seguía sin querer irme.",
+      "col": "rosa",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Nuestro viaje",
+      "d": "Lejos de todo",
+      "m": "Aprendí que contigo hasta perderse es bonito. Me quedo con todas las risas del camino.",
+      "col": "celeste",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Cuando fue difícil",
+      "d": "Y no nos soltamos",
+      "m": "No fue fácil, pero elegimos quedarnos. Y volvería a elegirte las veces que hiciera falta.",
+      "col": "lila",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Lo cotidiano",
+      "d": "Lo que más amo",
+      "m": "Tu café, tu risa por la mañana, tu forma de decir mi nombre. Lo simple contigo es mi lugar favorito.",
+      "col": "menta",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     },
+     {
+      "t": "Lo que viene",
+      "d": "Todo lo que falta",
+      "m": "No sé qué nos espera, pero quiero vivirlo todo contigo. Este deseo va para el cielo.",
+      "col": "coral",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "v": "",
+      "vn": ""
+     }
+    ],
+    "words": "SIEMPRE\nA TU LADO\nTE AMO",
+    "dest": "Escribe tu deseo para nosotros",
+    "coupons": "Una cena a la luz de las velas\nUn día entero sin celular\nTú eliges el próximo plan",
+    "endTitle": "Todos mis deseos, contigo",
+    "letter": "Gracias por ser mi lugar tranquilo y mi aventura favorita.\nCada farolillo es un recuerdo, y aún nos quedan miles por encender.",
+    "tx": {
+     "start": "Encender el primero",
+     "hold": "Mantén presionado para encenderlo",
+     "release": "Soltar el farolillo",
+     "close": "Cerrar",
+     "n": "Farolillo",
+     "read": "Toca un farolillo para recordarlo",
+     "open": "Abrir mi carta",
+     "tix": "Tus regalos",
+     "send": "Soltar mi deseo",
+     "again": "Ver el cielo otra vez",
+     "voice": "Escuchar mi voz"
+    },
+    "sfx": false,
+    "wa": "",
+    "waMsg": "Ya encendí todos los farolillos 🏮❤️",
+    "accent": "#ffd27a",
+    "music": "",
+    "musicName": "",
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial",
+    "p1Name": "Ana",
+    "p1Hair": "largo",
+    "p1Beard": "",
+    "p1Hc": "#4a2a1c",
+    "p1Skin": "#f4c29a",
+    "p1Shirt": "#e8546a",
+    "p1Pants": "#3a4a8a",
+    "p1Skirt": false,
+    "p1Glasses": false,
+    "p1Face": "",
+    "p1Fz": 1,
+    "p1Fx": 0,
+    "p1Fy": 0,
+    "p2Name": "Leo",
+    "p2Hair": "corto",
+    "p2Beard": "",
+    "p2Hc": "#241a22",
+    "p2Skin": "#dca072",
+    "p2Shirt": "#3a8a7a",
+    "p2Pants": "#2a3458",
+    "p2Skirt": false,
+    "p2Glasses": false,
+    "p2Face": "",
+    "p2Fz": 1,
+    "p2Fx": 0,
+    "p2Fy": 0,
+    "petOn": true,
+    "petKind": "perro",
+    "petName": "Toby",
+    "petColor": "#e8a860",
+    "pet2On": false,
+    "pet2Kind": "gato",
+    "pet2Name": "Michi",
+    "pet2Color": "#f4ead8"
+   },
+   "groups": [
+    {
+     "title": "Inicio",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 28
+      },
+      {
+       "key": "tag",
+       "label": "Frase de entrada",
+       "type": "textarea",
+       "max": 160,
+       "rows": 2
+      },
+      {
+       "key": "sky",
+       "label": "Cielo de la noche",
+       "type": "select",
+       "options": [
+        {
+         "v": "noche",
+         "l": "Noche violeta"
+        },
+        {
+         "v": "medianoche",
+         "l": "Azul medianoche"
+        },
+        {
+         "v": "atardecer",
+         "l": "Atardecer rosa"
+        }
+       ]
+      },
+      {
+       "key": "openDate",
+       "label": "No se puede abrir antes del (opcional)",
+       "type": "date"
+      },
+      {
+       "key": "accent",
+       "label": "Color de los botones",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Quien recibe",
+     "fields": [
+      {
+       "key": "p1Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "p1Hair",
+       "label": "Peinado",
+       "type": "select",
+       "options": [
+        {
+         "v": "largo",
+         "l": "Largo"
+        },
+        {
+         "v": "corto",
+         "l": "Corto"
+        },
+        {
+         "v": "coleta",
+         "l": "Coleta"
+        },
+        {
+         "v": "rizos",
+         "l": "Rizado"
+        },
+        {
+         "v": "mono",
+         "l": "Moño"
+        }
+       ]
+      },
+      {
+       "key": "p1Beard",
+       "label": "Barba o bigote",
+       "type": "select",
+       "options": [
+        {
+         "v": "",
+         "l": "Sin barba"
+        },
+        {
+         "v": "bigote",
+         "l": "Bigote"
+        },
+        {
+         "v": "barba",
+         "l": "Barba"
+        },
+        {
+         "v": "chivo",
+         "l": "Candado / chivo"
+        }
+       ]
+      },
+      {
+       "key": "p1Hc",
+       "label": "Color de pelo",
+       "type": "color"
+      },
+      {
+       "key": "p1Skin",
+       "label": "Tono de piel",
+       "type": "color"
+      },
+      {
+       "key": "p1Shirt",
+       "label": "Ropa",
+       "type": "color"
+      },
+      {
+       "key": "p1Pants",
+       "label": "Pantalón / falda",
+       "type": "color"
+      },
+      {
+       "key": "p1Skirt",
+       "label": "Usa falda",
+       "type": "switch"
+      },
+      {
+       "key": "p1Glasses",
+       "label": "Usa lentes",
+       "type": "switch"
+      },
+      {
+       "key": "p1Face",
+       "label": "Su cara real (opcional, foto donde se vea una sola cara)",
+       "type": "photo"
+      },
+      {
+       "key": "p1Fz",
+       "label": "Acercar la foto de la cara",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p1Fx",
+       "label": "Mover la foto: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p1Fy",
+       "label": "Mover la foto: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Quien regala",
+     "fields": [
+      {
+       "key": "p2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "p2Hair",
+       "label": "Peinado",
+       "type": "select",
+       "options": [
+        {
+         "v": "largo",
+         "l": "Largo"
+        },
+        {
+         "v": "corto",
+         "l": "Corto"
+        },
+        {
+         "v": "coleta",
+         "l": "Coleta"
+        },
+        {
+         "v": "rizos",
+         "l": "Rizado"
+        },
+        {
+         "v": "mono",
+         "l": "Moño"
+        }
+       ]
+      },
+      {
+       "key": "p2Beard",
+       "label": "Barba o bigote",
+       "type": "select",
+       "options": [
+        {
+         "v": "",
+         "l": "Sin barba"
+        },
+        {
+         "v": "bigote",
+         "l": "Bigote"
+        },
+        {
+         "v": "barba",
+         "l": "Barba"
+        },
+        {
+         "v": "chivo",
+         "l": "Candado / chivo"
+        }
+       ]
+      },
+      {
+       "key": "p2Hc",
+       "label": "Color de pelo",
+       "type": "color"
+      },
+      {
+       "key": "p2Skin",
+       "label": "Tono de piel",
+       "type": "color"
+      },
+      {
+       "key": "p2Shirt",
+       "label": "Ropa",
+       "type": "color"
+      },
+      {
+       "key": "p2Pants",
+       "label": "Pantalón / falda",
+       "type": "color"
+      },
+      {
+       "key": "p2Skirt",
+       "label": "Usa falda",
+       "type": "switch"
+      },
+      {
+       "key": "p2Glasses",
+       "label": "Usa lentes",
+       "type": "switch"
+      },
+      {
+       "key": "p2Face",
+       "label": "Su cara real (opcional, foto donde se vea una sola cara)",
+       "type": "photo"
+      },
+      {
+       "key": "p2Fz",
+       "label": "Acercar la foto de la cara",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p2Fx",
+       "label": "Mover la foto: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p2Fy",
+       "label": "Mover la foto: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Mascota 1",
+     "fields": [
+      {
+       "key": "petOn",
+       "label": "Con mascota",
+       "type": "switch"
+      },
+      {
+       "key": "petKind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "petName",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "petColor",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Mascota 2",
+     "fields": [
+      {
+       "key": "pet2On",
+       "label": "Con mascota",
+       "type": "switch"
+      },
+      {
+       "key": "pet2Kind",
+       "label": "Es un",
+       "type": "select",
+       "options": [
+        {
+         "v": "perro",
+         "l": "Perrito"
+        },
+        {
+         "v": "gato",
+         "l": "Gatito"
+        }
+       ]
+      },
+      {
+       "key": "pet2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "pet2Color",
+       "label": "Color",
+       "type": "color"
+      }
+     ]
+    },
+    {
+     "title": "Farolillos",
+     "fields": [
+      {
+       "key": "mem",
+       "label": "Un farolillo por recuerdo",
+       "type": "cards",
+       "of": [
+        {
+         "key": "t",
+         "label": "Lo que dice el farolillo (corto)",
+         "type": "text",
+         "max": 20
+        },
+        {
+         "key": "d",
+         "label": "Fecha o detalle",
+         "type": "text",
+         "max": 26
+        },
+        {
+         "key": "m",
+         "label": "El recuerdo o deseo",
+         "type": "textarea",
+         "max": 300,
+         "rows": 4
+        },
+        {
+         "key": "col",
+         "label": "Color del farolillo",
+         "type": "select",
+         "options": [
+          {
+           "v": "ambar",
+           "l": "Ámbar"
+          },
+          {
+           "v": "coral",
+           "l": "Coral"
+          },
+          {
+           "v": "celeste",
+           "l": "Celeste"
+          },
+          {
+           "v": "menta",
+           "l": "Menta"
+          },
+          {
+           "v": "perla",
+           "l": "Blanco perla"
+          },
+          {
+           "v": "rosa",
+           "l": "Rosa"
+          },
+          {
+           "v": "lila",
+           "l": "Lila"
+          }
+         ]
+        },
+        {
+         "key": "img",
+         "label": "Foto (sale en la tarjeta)",
+         "type": "photo"
+        },
+        {
+         "key": "z",
+         "label": "Acercar la foto",
+         "type": "range",
+         "min": 1,
+         "max": 6,
+         "step": 0.05
+        },
+        {
+         "key": "x",
+         "label": "Mover: izquierda / derecha",
+         "type": "range",
+         "min": -1,
+         "max": 1,
+         "step": 0.02
+        },
+        {
+         "key": "y",
+         "label": "Mover: arriba / abajo",
+         "type": "range",
+         "min": -1,
+         "max": 1,
+         "step": 0.02
+        },
+        {
+         "key": "v",
+         "label": "Tu voz en este farolillo (nota corta, opcional)",
+         "type": "audio",
+         "nameKey": "vn"
+        }
+       ],
+       "max": 10,
+       "min": 2,
+       "itemLabel": "Farolillo",
+       "addLabel": "Agregar farolillo",
+       "def_item": {
+        "t": "Otro recuerdo",
+        "d": "",
+        "m": "Escribe aquí.",
+        "col": "rosa",
+        "img": "",
+        "z": 1,
+        "x": 0,
+        "y": 0,
+        "v": "",
+        "vn": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "words",
+       "label": "Frases que escriben las luces (una por renglón, hasta 6)",
+       "type": "textarea",
+       "max": 200,
+       "rows": 4
+      },
+      {
+       "key": "coupons",
+       "label": "Regalos (uno por renglón, hasta 8)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 5
+      },
+      {
+       "key": "endTitle",
+       "label": "Título de la carta",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 600,
+       "rows": 6
+      },
+      {
+       "key": "dest",
+       "label": "Invitación al deseo",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    },
+    {
+     "title": "Contacto",
+     "fields": [
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp (código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Sonido",
+     "fields": [
+      {
+       "key": "sfx",
+       "label": "Chispas y campanitas",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Candado",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nuestro-chat",
+   "name": "Nuestro chat",
+   "emoji": "💬",
+   "tag": "Amor",
+   "dim": "2D",
+   "desc": "Su historia como una conversación de mensajería: pantalla de bloqueo con notificaciones, mensajes que van llegando, fotos, notas de voz, stickers, un mensaje que se borra y otro que empieza y se arrepiente. Termina con una pregunta que se queda esperando respuesta.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "editor": false,
+    "app": "Nuestro chat",
+    "accent": "#ff4f7b",
+    "theme": "noche",
+    "clock": "21:47",
+    "lockDate": "Jueves, 14 de febrero",
+    "notifs": "Tengo algo que contarte ❤️\nÁbrelo cuando tengas un ratito\nNo tardes mucho 👀",
+    "p1": {
+     "beard": "",
+     "name": "Ana",
+     "hair": "largo",
+     "hc": "#4a2a1c",
+     "skin": "#f4c29a",
+     "shirt": "#e8546a",
+     "pants": "#3a4a8a",
+     "skirt": false,
+     "glasses": false,
+     "face": "",
+     "fz": 1,
+     "fx": 0,
+     "fy": 0
+    },
+    "p2": {
+     "beard": "",
+     "name": "Leo",
+     "hair": "corto",
+     "hc": "#241a22",
+     "skin": "#dca072",
+     "shirt": "#3a8a7a",
+     "pants": "#2a3458",
+     "skirt": false,
+     "glasses": false,
+     "face": "",
+     "fz": 1,
+     "fx": 0,
+     "fy": 0
+    },
+    "msgs": [
+     {
+      "k": "day",
+      "w": 2,
+      "t": "El día que todo empezó",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Hola 👋",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 1,
+      "t": "Hola… ¿nos conocemos?",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Todavía no 😅 pero me gustaría",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 1,
+      "t": "jajaja qué directo",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "img",
+      "w": 2,
+      "t": "Mi primera foto contigo. Todavía no sabías que me gustabas",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "day",
+      "w": 2,
+      "t": "Unos meses después",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "¿Te acuerdas de nuestra primera cita?",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 1,
+      "t": "Claro. Me dolía la cara de tanto reírme",
+      "q": "",
+      "r": "😂",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "voice",
+      "w": 2,
+      "t": "",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 12,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "stk",
+      "w": 2,
+      "t": "",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "both",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 1,
+      "t": "Eso me lo guardé para siempre",
+      "q": "¿Te acuerdas de nuestra primera cita?",
+      "r": "❤️",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "day",
+      "w": 2,
+      "t": "Los días difíciles",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Quiero que sepas algo: aunque no siempre fue fácil, nunca dudé de nosotros.",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 1,
+      "t": "Yo tampoco",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "call",
+      "w": 2,
+      "t": "Llamada perdida",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": "Te llamé y no contestaste 😅"
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Era para decirte que te quiero",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "del",
+      "w": 2,
+      "t": "Perdón por no haber dicho esto antes",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Mejor lo digo bien: gracias por no soltarme",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": true,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "song",
+      "w": 2,
+      "t": "Nuestra canción",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": "La que suena cuando pienso en ti"
+     },
+     {
+      "k": "ghost",
+      "w": 2,
+      "t": "",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "loc",
+      "w": 2,
+      "t": "",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "El lugar donde nos prometimos volver",
+      "pd": "Nuestro rincón de siempre"
+     },
+     {
+      "k": "day",
+      "w": 2,
+      "t": "Hoy",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Hice este chat para contarte lo que a veces no me sale decir en voz alta.",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "t",
+      "w": 2,
+      "t": "Gracias por quedarte, por reírte de mis chistes malos y por ser mi lugar seguro 🏡",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "img",
+      "w": 2,
+      "t": "Mi foto favorita de nosotros",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "💞",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "voice",
+      "w": 2,
+      "t": "",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 9,
+      "ed": false,
+      "sk": "emoji",
+      "e": "❤️",
+      "pl": "",
+      "pd": ""
+     },
+     {
+      "k": "stk",
+      "w": 2,
+      "t": "",
+      "q": "",
+      "r": "",
+      "img": "",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "ic": "📸",
+      "v": "",
+      "vn": "",
+      "dur": 8,
+      "ed": false,
+      "sk": "emoji",
+      "e": "🥹",
+      "pl": "",
+      "pd": ""
+     }
+    ],
+    "finalQ": "Tengo una pregunta importante…\n¿Quieres seguir escribiendo esta historia conmigo? 💞",
+    "chips": "Sí, siempre ❤️\nClaro que sí 💍\n~Mmm… déjame pensarlo 🙈",
+    "closing": "Sabía que ibas a decir eso 🥹\nGracias por existir, en serio\nTe quiero muchísimo ❤️",
+    "endTitle": "Esta conversación sigue",
+    "letter": "Gracias por cada mensaje, cada risa y cada día.\nEsto no termina aquí: todavía nos quedan miles de chats por escribir.",
+    "coupons": "Una cena donde tú elijas\nUn día entero sin celular\nUn abrazo largo, canjeable cuando quieras",
+    "tx": {
+     "del": "Se eliminó este mensaje",
+     "call": "Llamada perdida",
+     "give": "Ok, sí 🥰",
+     "open": "Toca para abrir",
+     "typ": "escribiendo…",
+     "rec": "grabando audio…",
+     "online": "en línea",
+     "enc": "🔒 Los mensajes de este chat están cifrados con amor. Nadie más puede leerlos.",
+     "ph": "Esperando…",
+     "ph2": "Escribe tu respuesta…",
+     "fast": "⏩ Acelerar",
+     "again": "Ver de nuevo",
+     "gifts": "🎁 Tus regalos",
+     "wa": "Responder por WhatsApp",
+     "back": "No te vayas, falta lo mejor 💕",
+     "now": "ahora",
+     "mapT": "Ubicación"
+    },
+    "sfx": false,
+    "wa": "",
+    "waMsg": "Leí nuestro chat ❤️",
+    "music": "",
+    "musicName": "",
+    "lockOn": false,
+    "code": "",
+    "hint": "Nuestra fecha especial",
+    "openDate": "",
+    "p1Name": "Ana",
+    "p1Hair": "largo",
+    "p1Beard": "",
+    "p1Hc": "#4a2a1c",
+    "p1Skin": "#f4c29a",
+    "p1Shirt": "#e8546a",
+    "p1Pants": "#3a4a8a",
+    "p1Skirt": false,
+    "p1Glasses": false,
+    "p1Face": "",
+    "p1Fz": 1,
+    "p1Fx": 0,
+    "p1Fy": 0,
+    "p2Name": "Leo",
+    "p2Hair": "corto",
+    "p2Beard": "",
+    "p2Hc": "#241a22",
+    "p2Skin": "#dca072",
+    "p2Shirt": "#3a8a7a",
+    "p2Pants": "#2a3458",
+    "p2Skirt": false,
+    "p2Glasses": false,
+    "p2Face": "",
+    "p2Fz": 1,
+    "p2Fx": 0,
+    "p2Fy": 0
+   },
+   "groups": [
+    {
+     "title": "Inicio",
+     "fields": [
+      {
+       "key": "app",
+       "label": "Nombre del chat",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "theme",
+       "label": "Colores",
+       "type": "select",
+       "options": [
+        {
+         "v": "noche",
+         "l": "Noche"
+        },
+        {
+         "v": "rosa",
+         "l": "Rosa claro"
+        },
+        {
+         "v": "menta",
+         "l": "Menta"
+        },
+        {
+         "v": "azul",
+         "l": "Azul profundo"
+        }
+       ]
+      },
+      {
+       "key": "accent",
+       "label": "Color de los mensajes y botones",
+       "type": "color"
+      },
+      {
+       "key": "clock",
+       "label": "Hora de la pantalla de bloqueo (ej: 21:47)",
+       "type": "text",
+       "max": 5
+      },
+      {
+       "key": "lockDate",
+       "label": "Fecha de la pantalla de bloqueo",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "notifs",
+       "label": "Notificaciones (hasta 3 renglones)",
+       "type": "textarea",
+       "max": 200,
+       "rows": 3
+      },
+      {
+       "key": "openDate",
+       "label": "No se puede abrir antes del (opcional)",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "title": "Quien recibe el chat (lo lee)",
+     "fields": [
+      {
+       "key": "p1Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "p1Hair",
+       "label": "Peinado",
+       "type": "select",
+       "options": [
+        {
+         "v": "largo",
+         "l": "Largo"
+        },
+        {
+         "v": "corto",
+         "l": "Corto"
+        },
+        {
+         "v": "coleta",
+         "l": "Coleta"
+        },
+        {
+         "v": "rizos",
+         "l": "Rizado"
+        },
+        {
+         "v": "mono",
+         "l": "Moño"
+        }
+       ]
+      },
+      {
+       "key": "p1Beard",
+       "label": "Barba o bigote",
+       "type": "select",
+       "options": [
+        {
+         "v": "",
+         "l": "Sin barba"
+        },
+        {
+         "v": "bigote",
+         "l": "Bigote"
+        },
+        {
+         "v": "barba",
+         "l": "Barba"
+        },
+        {
+         "v": "chivo",
+         "l": "Candado / chivo"
+        }
+       ]
+      },
+      {
+       "key": "p1Hc",
+       "label": "Color de pelo",
+       "type": "color"
+      },
+      {
+       "key": "p1Skin",
+       "label": "Tono de piel",
+       "type": "color"
+      },
+      {
+       "key": "p1Shirt",
+       "label": "Ropa",
+       "type": "color"
+      },
+      {
+       "key": "p1Pants",
+       "label": "Pantalón / falda",
+       "type": "color"
+      },
+      {
+       "key": "p1Skirt",
+       "label": "Usa falda",
+       "type": "switch"
+      },
+      {
+       "key": "p1Glasses",
+       "label": "Usa lentes",
+       "type": "switch"
+      },
+      {
+       "key": "p1Face",
+       "label": "Su cara real (opcional, foto donde se vea una sola cara)",
+       "type": "photo"
+      },
+      {
+       "key": "p1Fz",
+       "label": "Acercar la foto de la cara",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p1Fx",
+       "label": "Mover la foto: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p1Fy",
+       "label": "Mover la foto: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Quien escribe (el que regala)",
+     "fields": [
+      {
+       "key": "p2Name",
+       "label": "Nombre",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "p2Hair",
+       "label": "Peinado",
+       "type": "select",
+       "options": [
+        {
+         "v": "largo",
+         "l": "Largo"
+        },
+        {
+         "v": "corto",
+         "l": "Corto"
+        },
+        {
+         "v": "coleta",
+         "l": "Coleta"
+        },
+        {
+         "v": "rizos",
+         "l": "Rizado"
+        },
+        {
+         "v": "mono",
+         "l": "Moño"
+        }
+       ]
+      },
+      {
+       "key": "p2Beard",
+       "label": "Barba o bigote",
+       "type": "select",
+       "options": [
+        {
+         "v": "",
+         "l": "Sin barba"
+        },
+        {
+         "v": "bigote",
+         "l": "Bigote"
+        },
+        {
+         "v": "barba",
+         "l": "Barba"
+        },
+        {
+         "v": "chivo",
+         "l": "Candado / chivo"
+        }
+       ]
+      },
+      {
+       "key": "p2Hc",
+       "label": "Color de pelo",
+       "type": "color"
+      },
+      {
+       "key": "p2Skin",
+       "label": "Tono de piel",
+       "type": "color"
+      },
+      {
+       "key": "p2Shirt",
+       "label": "Ropa",
+       "type": "color"
+      },
+      {
+       "key": "p2Pants",
+       "label": "Pantalón / falda",
+       "type": "color"
+      },
+      {
+       "key": "p2Skirt",
+       "label": "Usa falda",
+       "type": "switch"
+      },
+      {
+       "key": "p2Glasses",
+       "label": "Usa lentes",
+       "type": "switch"
+      },
+      {
+       "key": "p2Face",
+       "label": "Su cara real (opcional, foto donde se vea una sola cara)",
+       "type": "photo"
+      },
+      {
+       "key": "p2Fz",
+       "label": "Acercar la foto de la cara",
+       "type": "range",
+       "min": 1,
+       "max": 6,
+       "step": 0.05
+      },
+      {
+       "key": "p2Fx",
+       "label": "Mover la foto: izquierda / derecha",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      },
+      {
+       "key": "p2Fy",
+       "label": "Mover la foto: arriba / abajo",
+       "type": "range",
+       "min": -1,
+       "max": 1,
+       "step": 0.02
+      }
+     ]
+    },
+    {
+     "title": "Mensajes",
+     "fields": [
+      {
+       "key": "msgs",
+       "label": "La conversación, en orden",
+       "type": "cards",
+       "of": [
+        {
+         "key": "k",
+         "label": "Tipo de mensaje",
+         "type": "select",
+         "options": [
+          {
+           "v": "t",
+           "l": "Texto"
+          },
+          {
+           "v": "img",
+           "l": "Foto"
+          },
+          {
+           "v": "voice",
+           "l": "Nota de voz"
+          },
+          {
+           "v": "stk",
+           "l": "Sticker"
+          },
+          {
+           "v": "loc",
+           "l": "Ubicación"
+          },
+          {
+           "v": "day",
+           "l": "Separador de día"
+          },
+          {
+           "v": "del",
+           "l": "Mensaje que se borra"
+          },
+          {
+           "v": "call",
+           "l": "Llamada perdida"
+          },
+          {
+           "v": "song",
+           "l": "Canción"
+          },
+          {
+           "v": "ghost",
+           "l": "Empieza a escribir y se arrepiente"
+          }
+         ],
+         "rebuild": true
+        },
+        {
+         "key": "w",
+         "label": "Lo manda",
+         "type": "select",
+         "options": [
+          {
+           "v": "2",
+           "l": "Quien escribe (el que regala)"
+          },
+          {
+           "v": "1",
+           "l": "Quien recibe el chat"
+          }
+         ],
+         "num": true,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "t",
+           "img",
+           "voice",
+           "stk",
+           "loc",
+           "del",
+           "call",
+           "song"
+          ]
+         }
+        },
+        {
+         "key": "t",
+         "label": "Texto del mensaje",
+         "type": "textarea",
+         "max": 200,
+         "rows": 3,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "t",
+           "img",
+           "del",
+           "call",
+           "song",
+           "day"
+          ]
+         }
+        },
+        {
+         "key": "q",
+         "label": "Responde a… (opcional, copia un mensaje anterior)",
+         "type": "text",
+         "max": 80,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "t"
+          ]
+         }
+        },
+        {
+         "key": "ed",
+         "label": "Marcar como editado",
+         "type": "switch",
+         "showIf": {
+          "key": "k",
+          "in": [
+           "t"
+          ]
+         }
+        },
+        {
+         "key": "pd",
+         "label": "Detalle",
+         "type": "text",
+         "max": 60,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "call",
+           "song",
+           "loc"
+          ]
+         }
+        },
+        {
+         "key": "pl",
+         "label": "Nombre del lugar",
+         "type": "text",
+         "max": 50,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "loc"
+          ]
+         }
+        },
+        {
+         "key": "img",
+         "label": "Foto",
+         "type": "photo",
+         "showIf": {
+          "key": "k",
+          "in": [
+           "img"
+          ]
+         }
+        },
+        {
+         "key": "ic",
+         "label": "Emoji si no hay foto",
+         "type": "text",
+         "max": 4,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "img"
+          ]
+         }
+        },
+        {
+         "key": "dur",
+         "label": "Duración de la nota (segundos)",
+         "type": "range",
+         "min": 1,
+         "max": 60,
+         "step": 1,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "voice"
+          ]
+         }
+        },
+        {
+         "key": "v",
+         "label": "Tu audio de verdad (opcional)",
+         "type": "audio",
+         "nameKey": "vn",
+         "showIf": {
+          "key": "k",
+          "in": [
+           "voice"
+          ]
+         }
+        },
+        {
+         "key": "sk",
+         "label": "Sticker",
+         "type": "select",
+         "options": [
+          {
+           "v": "emoji",
+           "l": "Emoji grande"
+          },
+          {
+           "v": "p1",
+           "l": "Muñequito de quien recibe"
+          },
+          {
+           "v": "p2",
+           "l": "Muñequito de quien escribe"
+          },
+          {
+           "v": "both",
+           "l": "Los dos abrazados"
+          }
+         ],
+         "showIf": {
+          "key": "k",
+          "in": [
+           "stk"
+          ]
+         }
+        },
+        {
+         "key": "e",
+         "label": "Emoji del sticker",
+         "type": "text",
+         "max": 4,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "stk"
+          ]
+         }
+        },
+        {
+         "key": "r",
+         "label": "Reacción (emoji, opcional)",
+         "type": "text",
+         "max": 3,
+         "showIf": {
+          "key": "k",
+          "in": [
+           "t",
+           "img",
+           "voice",
+           "stk",
+           "loc",
+           "del",
+           "call",
+           "song"
+          ]
+         }
+        }
+       ],
+       "max": 80,
+       "min": 1,
+       "itemLabel": "Mensaje",
+       "addLabel": "Agregar mensaje",
+       "def_item": {
+        "k": "t",
+        "w": 2,
+        "t": "Escribe aquí",
+        "q": "",
+        "r": "",
+        "img": "",
+        "z": 1,
+        "x": 0,
+        "y": 0,
+        "ic": "📸",
+        "v": "",
+        "vn": "",
+        "dur": 8,
+        "ed": false,
+        "sk": "emoji",
+        "e": "❤️",
+        "pl": "",
+        "pd": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "finalQ",
+       "label": "La pregunta del final (un mensaje por renglón)",
+       "type": "textarea",
+       "max": 300,
+       "rows": 3
+      },
+      {
+       "key": "chips",
+       "label": "Respuestas rápidas (una por renglón, hasta 4). Si empieza con ~ el botón se escapa del dedo",
+       "type": "textarea",
+       "max": 200,
+       "rows": 4
+      },
+      {
+       "key": "closing",
+       "label": "Lo que contesta después (un mensaje por renglón)",
+       "type": "textarea",
+       "max": 300,
+       "rows": 4
+      },
+      {
+       "key": "endTitle",
+       "label": "Título de la despedida",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "letter",
+       "label": "Carta final",
+       "type": "textarea",
+       "max": 600,
+       "rows": 5
+      },
+      {
+       "key": "coupons",
+       "label": "Regalos canjeables (uno por renglón, hasta 8)",
+       "type": "textarea",
+       "max": 400,
+       "rows": 5
+      }
+     ]
+    },
+    {
+     "title": "Contacto",
+     "fields": [
+      {
+       "key": "wa",
+       "label": "Tu WhatsApp (código de país, sin +)",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "waMsg",
+       "label": "Mensaje que te llegará",
+       "type": "text",
+       "max": 90
+      }
+     ]
+    },
+    {
+     "title": "Sonido",
+     "fields": [
+      {
+       "key": "sfx",
+       "label": "Sonidos suaves de mensajes",
+       "type": "switch"
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    },
+    {
+     "title": "Candado",
+     "fields": [
+      {
+       "key": "lockOn",
+       "label": "Pedir un código para abrir",
+       "type": "switch"
+      },
+      {
+       "key": "code",
+       "label": "Código",
+       "type": "text",
+       "max": 20
+      },
+      {
+       "key": "hint",
+       "label": "Pista del código",
+       "type": "text",
+       "max": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nuestro-futuro",
+   "name": "Nuestro futuro",
+   "emoji": "🏝️",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Una isla en miniatura donde se construye todo lo que van a vivir: una casita, una cafetería, un perrito, un viaje, un bebé. El contador de años avanza y cada sueño aparece en la isla cuando llega su año.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "title": "Nuestro futuro",
+    "subtitle": "Una isla en miniatura con todo lo que vamos a construir juntos",
+    "name": "Mi amor",
+    "from": "Yo",
+    "button": "Empezar a construir",
+    "since": "2023-02-14",
+    "dreams": [
+     {
+      "type": "casa",
+      "title": "Nuestra casita",
+      "year": 2,
+      "note": "Con ventanas grandes y un sillón donde quepamos los dos."
+     },
+     {
+      "type": "perro",
+      "title": "Nuestro perrito",
+      "year": 3,
+      "note": "Dormirá en nuestra cama, aunque digamos que no."
+     },
+     {
+      "type": "viaje",
+      "title": "El primer viaje juntos",
+      "year": 4,
+      "note": "Con maleta pequeña y mil fotos."
+     },
+     {
+      "type": "jardin",
+      "title": "Nuestro jardín",
+      "year": 5,
+      "note": "Sembramos un árbol el primer día. Hoy da sombra."
+     },
+     {
+      "type": "boda",
+      "title": "Nuestra boda",
+      "year": 6,
+      "note": "El día que le dijimos al mundo lo que ya sabíamos."
+     },
+     {
+      "type": "cafe",
+      "title": "Café de las 7",
+      "year": 8,
+      "note": "El negocio que soñamos, con tu receta favorita."
+     },
+     {
+      "type": "telescopio",
+      "title": "Noches de estrellas",
+      "year": 10,
+      "note": "Contar estrellas juntos y pedir el mismo deseo."
+     }
+    ],
+    "accent": "#ff7a59",
+    "shirtA": "#3b6fd8",
+    "shirtB": "#e8467c",
+    "start": "mañana",
+    "finalTitle": "Y esto es solo lo que imaginamos hoy",
+    "finalText": "Todavía faltan mil sueños por inventar.\nPero en todos, absolutamente en todos,\nestás tú a mi lado."
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "textarea",
+       "max": 90,
+       "rows": 2
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "from",
+       "label": "De parte de",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 26
+      },
+      {
+       "key": "since",
+       "label": "Desde cuándo están juntos (cuenta los años del futuro)",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "title": "Los sueños",
+     "fields": [
+      {
+       "key": "dreams",
+       "label": "Un sueño por cada cosa que van a construir",
+       "type": "cards",
+       "of": [
+        {
+         "key": "type",
+         "label": "Qué es",
+         "type": "select",
+         "options": [
+          {
+           "v": "casa",
+           "l": "Casa"
+          },
+          {
+           "v": "cafe",
+           "l": "Cafetería"
+          },
+          {
+           "v": "perro",
+           "l": "Perrito"
+          },
+          {
+           "v": "gato",
+           "l": "Gatito"
+          },
+          {
+           "v": "jardin",
+           "l": "Jardín"
+          },
+          {
+           "v": "auto",
+           "l": "Auto"
+          },
+          {
+           "v": "viaje",
+           "l": "Viaje"
+          },
+          {
+           "v": "telescopio",
+           "l": "Estrellas"
+          },
+          {
+           "v": "bebe",
+           "l": "Bebé"
+          },
+          {
+           "v": "boda",
+           "l": "Boda"
+          },
+          {
+           "v": "estrella",
+           "l": "Sueño libre"
+          }
+         ]
+        },
+        {
+         "key": "title",
+         "label": "Nombre",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "year",
+         "label": "Año en que se cumple",
+         "type": "range",
+         "min": 1,
+         "max": 40,
+         "step": 1
+        },
+        {
+         "key": "note",
+         "label": "Frase (aparece al tocarlo)",
+         "type": "textarea",
+         "max": 120,
+         "rows": 2
+        }
+       ],
+       "max": 14,
+       "min": 1,
+       "itemLabel": "Sueño",
+       "addLabel": "Agregar sueño",
+       "def_item": {
+        "type": "estrella",
+        "title": "Un sueño más",
+        "year": 5,
+        "note": "Escribe aquí lo que imaginan."
+       }
+      }
+     ]
+    },
+    {
+     "title": "El final",
+     "fields": [
+      {
+       "key": "finalTitle",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "finalText",
+       "label": "Texto final",
+       "type": "textarea",
+       "max": 400,
+       "rows": 6
+      }
+     ]
+    },
+    {
+     "title": "Estilo",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color principal",
+       "type": "select",
+       "options": [
+        {
+         "v": "#ff7a59",
+         "l": "Coral"
+        },
+        {
+         "v": "#ff5fa2",
+         "l": "Rosa"
+        },
+        {
+         "v": "#ffc23a",
+         "l": "Dorado"
+        },
+        {
+         "v": "#4cc2ff",
+         "l": "Celeste"
+        },
+        {
+         "v": "#a77bff",
+         "l": "Violeta"
+        },
+        {
+         "v": "#3fe0a5",
+         "l": "Menta"
+        }
+       ]
+      },
+      {
+       "key": "shirtA",
+       "label": "Ropa de él",
+       "type": "select",
+       "options": [
+        {
+         "v": "#3b6fd8",
+         "l": "Azul"
+        },
+        {
+         "v": "#3fae7a",
+         "l": "Verde"
+        },
+        {
+         "v": "#5d6577",
+         "l": "Gris"
+        },
+        {
+         "v": "#d8473b",
+         "l": "Rojo"
+        },
+        {
+         "v": "#26262d",
+         "l": "Negro"
+        }
+       ]
+      },
+      {
+       "key": "shirtB",
+       "label": "Ropa de ella",
+       "type": "select",
+       "options": [
+        {
+         "v": "#e8467c",
+         "l": "Rosa"
+        },
+        {
+         "v": "#f5b83d",
+         "l": "Amarillo"
+        },
+        {
+         "v": "#9b6be0",
+         "l": "Lila"
+        },
+        {
+         "v": "#2fb5b0",
+         "l": "Turquesa"
+        },
+        {
+         "v": "#f2eee8",
+         "l": "Blanco"
+        }
+       ]
+      },
+      {
+       "key": "start",
+       "label": "Momento del día con el que empieza",
+       "type": "select",
+       "options": [
+        {
+         "v": "mañana",
+         "l": "Mañana"
+        },
+        {
+         "v": "atardecer",
+         "l": "Atardecer"
+        },
+        {
+         "v": "noche",
+         "l": "Noche"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nuestra-playlist",
+   "name": "Nuestra playlist",
+   "emoji": "🎧",
+   "tag": "Música",
+   "dim": "2D",
+   "desc": "Una app de música hecha solo para ustedes: inicio, buscador, biblioteca y un reproductor con vinilo que gira. Cada canción tiene su portada, su audio y una dedicatoria que se lee como letra. Al final llega un Wrapped con los números de la relación.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "title": "Nuestra playlist",
+    "subtitle": "Canciones que son solo nuestras",
+    "name": "Mi amor",
+    "from": "Yo",
+    "button": "Abrir playlist",
+    "tracks": [
+     {
+      "title": "Cuando te vi",
+      "artist": "Los dos",
+      "tag": "Nuestra primera canción",
+      "dedication": "Te vi y el mundo se puso lento.\nNo sabía tu nombre y ya quería saberlo todo.\nAhí empezó esta canción.\nY todavía no termina.",
+      "cover": "",
+      "audio": "",
+      "audioName": "",
+      "art": 0
+     },
+     {
+      "title": "Bajo la luna",
+      "artist": "Los dos",
+      "tag": "Las noches largas",
+      "dedication": "Hay noches que no se olvidan.\nLa luna era testigo de que contigo\nel silencio también es una canción.",
+      "cover": "",
+      "audio": "",
+      "audioName": "",
+      "art": 1
+     },
+     {
+      "title": "Tu risa",
+      "artist": "Los dos",
+      "tag": "Mi sonido favorito",
+      "dedication": "Si pudiera elegir un solo sonido para siempre,\nsería tu risa.\nLa he escuchado mil veces\ny cada vez es la primera.",
+      "cover": "",
+      "audio": "",
+      "audioName": "",
+      "art": 3
+     },
+     {
+      "title": "Contigo",
+      "artist": "Los dos",
+      "tag": "Lo que somos",
+      "dedication": "Contigo aprendí que casa\nno es un lugar.\nEs alguien.\nEres tú.",
+      "cover": "",
+      "audio": "",
+      "audioName": "",
+      "art": 4
+     },
+     {
+      "title": "Quédate",
+      "artist": "Los dos",
+      "tag": "Lo que viene",
+      "dedication": "Quédate.\nPara los días buenos y los días grises.\nPara las canciones que faltan por escribir.\nQuédate, que lo mejor viene en camino.",
+      "cover": "",
+      "audio": "",
+      "audioName": "",
+      "art": 5
+     }
+    ],
+    "accent": "#1ed760",
+    "theme": "oscuro",
+    "wMin": "12480",
+    "wPlays": "482",
+    "wGenre": "Amor",
+    "wFinal": "Si esta fuera una playlist real,\ntú serías la canción que no quiero saltar."
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título de la playlist",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "subtitle",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "from",
+       "label": "De parte de",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 24
+      }
+     ]
+    },
+    {
+     "title": "Canciones",
+     "fields": [
+      {
+       "key": "tracks",
+       "label": "Una canción por cada recuerdo (audio corto: la página admite unos 2 MB de música en total)",
+       "type": "cards",
+       "of": [
+        {
+         "key": "title",
+         "label": "Título de la canción",
+         "type": "text",
+         "max": 34
+        },
+        {
+         "key": "artist",
+         "label": "Artista",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "tag",
+         "label": "Etiqueta (ej: Nuestra primera canción)",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "dedication",
+         "label": "Dedicatoria (se lee como letra)",
+         "type": "textarea",
+         "max": 320,
+         "rows": 5
+        },
+        {
+         "key": "cover",
+         "label": "Portada (opcional)",
+         "type": "photo"
+        },
+        {
+         "key": "audio",
+         "label": "Audio de la canción (MP3 corto)",
+         "type": "audio",
+         "nameKey": "audioName"
+        },
+        {
+         "key": "art",
+         "label": "Dibujo de portada si no hay foto",
+         "type": "select",
+         "options": [
+          {
+           "v": "0",
+           "l": "Atardecer"
+          },
+          {
+           "v": "1",
+           "l": "Luna"
+          },
+          {
+           "v": "2",
+           "l": "Ondas"
+          },
+          {
+           "v": "3",
+           "l": "Corazón"
+          },
+          {
+           "v": "4",
+           "l": "Casa"
+          },
+          {
+           "v": "5",
+           "l": "Estrellas"
+          }
+         ],
+         "num": true
+        }
+       ],
+       "max": 8,
+       "min": 1,
+       "itemLabel": "Canción",
+       "addLabel": "Agregar canción",
+       "def_item": {
+        "title": "Nueva canción",
+        "artist": "Los dos",
+        "tag": "Para ti",
+        "dedication": "Escribe aquí lo que quieres decirle.",
+        "cover": "",
+        "audio": "",
+        "audioName": "",
+        "art": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "Wrapped",
+     "fields": [
+      {
+       "key": "wMin",
+       "label": "Minutos escuchando juntos",
+       "type": "text",
+       "max": 12
+      },
+      {
+       "key": "wPlays",
+       "label": "Veces que sonó la canción #1",
+       "type": "text",
+       "max": 10
+      },
+      {
+       "key": "wGenre",
+       "label": "Género favorito",
+       "type": "text",
+       "max": 22
+      },
+      {
+       "key": "wFinal",
+       "label": "Mensaje final del Wrapped",
+       "type": "textarea",
+       "max": 220,
+       "rows": 4
+      }
+     ]
+    },
+    {
+     "title": "Estilo",
+     "fields": [
+      {
+       "key": "accent",
+       "label": "Color principal",
+       "type": "select",
+       "options": [
+        {
+         "v": "#1ed760",
+         "l": "Verde"
+        },
+        {
+         "v": "#ff4fa3",
+         "l": "Rosa"
+        },
+        {
+         "v": "#2f9dff",
+         "l": "Celeste"
+        },
+        {
+         "v": "#ffb43a",
+         "l": "Dorado"
+        },
+        {
+         "v": "#a06bff",
+         "l": "Violeta"
+        },
+        {
+         "v": "#ff3b4e",
+         "l": "Rojo"
+        }
+       ]
+      },
+      {
+       "key": "theme",
+       "label": "Fondo",
+       "type": "select",
+       "options": [
+        {
+         "v": "oscuro",
+         "l": "Oscuro clásico"
+        },
+        {
+         "v": "medianoche",
+         "l": "Azul medianoche"
+        },
+        {
+         "v": "ciruela",
+         "l": "Ciruela"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ultima-hora-te-amo",
+   "name": "Última hora: te amo",
+   "emoji": "📺",
+   "tag": "Humor",
+   "dim": "3D",
+   "desc": "Un noticiero de televisión en 3D con su logo, su estudio y su cintillo que corre: cada recuerdo es una noticia con foto, hay pronóstico del clima del amor y una encuesta nacional. Termina con una noticia de último momento y la carta.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "title": "Última hora: te amo",
+    "subtitle": "Edición especial del corazón",
+    "name": "Mi amor",
+    "from": "Yo",
+    "button": "Ver el noticiero",
+    "channel": "Canal Amor 24H",
+    "headline": "Hoy la noticia eres tú",
+    "intro": "Buenas noches. Esta es la noticia que todos esperaban.",
+    "ticker": [
+     "ÚLTIMA HORA: se confirma que hoy es un excelente día para decir te quiero",
+     "Fuentes cercanas aseguran que alguien no puede dejar de pensar en ti",
+     "Meteorología: 100% de probabilidad de abrazos toda la semana",
+     "Se busca cita para esta noche. Datos al corazón más cercano"
+    ],
+    "memories": [
+     {
+      "tag": "IMÁGENES EXCLUSIVAS",
+      "title": "El primer encuentro",
+      "text": "Las cámaras captaron el momento exacto en que todo cambió.",
+      "photo": ""
+     },
+     {
+      "tag": "EN VIVO",
+      "title": "La primera cita",
+      "text": "Fuentes cercanas aseguran que todo parecía calma. Por dentro, una explosión.",
+      "photo": ""
+     },
+     {
+      "tag": "EL CLIMA DEL AMOR",
+      "title": "Las risas",
+      "text": "Pronóstico: carcajadas con alta probabilidad de abrazos.",
+      "photo": ""
+     },
+     {
+      "tag": "ENTREVISTA EXCLUSIVA",
+      "title": "Los días difíciles",
+      "text": "“Ahí confirmé que contigo puedo con todo.”",
+      "photo": ""
+     },
+     {
+      "tag": "ENCUESTA NACIONAL",
+      "title": "Lo que viene",
+      "text": "El 100% de los encuestados quiere seguir con esta historia.",
+      "photo": ""
+     }
+    ],
+    "poll": [
+     "Mucho",
+     "Muchísimo",
+     "Infinito"
+    ],
+    "breaking": "Se confirma: te quiero muchísimo",
+    "breakingSub": "Noticia en desarrollo… y no piensa terminar.",
+    "letterTitle": "Un mensaje de último momento",
+    "letter": "Interrumpimos esta transmisión para informarte algo importante.\nNo hay mejor noticia en mi vida que tú.\nGracias por ser mi titular favorito, hoy y todos los días.",
+    "sign": "Tu corresponsal favorito",
+    "letterPhoto": "",
+    "accent": "#ff2d4a",
+    "look": "moderno",
+    "music": "",
+    "musicName": "",
+    "forecastL": [
+     {
+      "d": "Hoy",
+      "t": "Abrazos con sol"
+     },
+     {
+      "d": "Mañana",
+      "t": "Besos dispersos"
+     },
+     {
+      "d": "Siempre",
+      "t": "Cielo despejado de amor"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Título del noticiero",
+       "type": "text",
+       "max": 34
+      },
+      {
+       "key": "subtitle",
+       "label": "Etiqueta de abajo",
+       "type": "text",
+       "max": 44
+      },
+      {
+       "key": "name",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "from",
+       "label": "De parte de",
+       "type": "text",
+       "max": 18
+      },
+      {
+       "key": "button",
+       "label": "Texto del botón",
+       "type": "text",
+       "max": 24
+      }
+     ]
+    },
+    {
+     "title": "El canal y el estudio",
+     "fields": [
+      {
+       "key": "channel",
+       "label": "Nombre del canal",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "headline",
+       "label": "Titular de apertura",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "intro",
+       "label": "Bajada",
+       "type": "textarea",
+       "max": 90,
+       "rows": 2
+      },
+      {
+       "key": "ticker",
+       "label": "Frases del cintillo que corre abajo",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 100
+      }
+     ]
+    },
+    {
+     "title": "Las noticias",
+     "fields": [
+      {
+       "key": "memories",
+       "label": "Cinco noticias, una por escena (cada una con foto)",
+       "type": "cards",
+       "of": [
+        {
+         "key": "tag",
+         "label": "Etiqueta roja",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "title",
+         "label": "Titular",
+         "type": "text",
+         "max": 30
+        },
+        {
+         "key": "text",
+         "label": "Bajada",
+         "type": "textarea",
+         "max": 110,
+         "rows": 3
+        },
+        {
+         "key": "photo",
+         "label": "Foto de la noticia",
+         "type": "photo"
+        }
+       ],
+       "max": 5,
+       "min": 5,
+       "itemLabel": "Noticia",
+       "addLabel": "Agregar",
+       "def_item": {
+        "tag": "EN VIVO",
+        "title": "Otra noticia",
+        "text": "Escribe aquí.",
+        "photo": ""
+       }
+      },
+      {
+       "key": "forecastL",
+       "label": "Pronóstico del clima del amor (escena 3)",
+       "type": "cards",
+       "of": [
+        {
+         "key": "d",
+         "label": "Día",
+         "type": "text",
+         "max": 12
+        },
+        {
+         "key": "t",
+         "label": "Pronóstico",
+         "type": "text",
+         "max": 36
+        }
+       ],
+       "max": 3,
+       "min": 3,
+       "itemLabel": "Día",
+       "addLabel": "Agregar",
+       "def_item": {
+        "d": "Hoy",
+        "t": "Abrazos con sol"
+       }
+      },
+      {
+       "key": "poll",
+       "label": "Barras de la encuesta (escena 5)",
+       "type": "list",
+       "fixed": true,
+       "itemMax": 14
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "breaking",
+       "label": "Titular final",
+       "type": "text",
+       "max": 70
+      },
+      {
+       "key": "breakingSub",
+       "label": "Bajada",
+       "type": "text",
+       "max": 80
+      },
+      {
+       "key": "letterTitle",
+       "label": "Encabezado de la carta",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "letter",
+       "label": "Carta",
+       "type": "textarea",
+       "max": 900,
+       "rows": 7
+      },
+      {
+       "key": "sign",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "letterPhoto",
+       "label": "Foto de la carta (opcional)",
+       "type": "photo"
+      }
+     ]
+    },
+    {
+     "title": "Estilo",
+     "fields": [
+      {
+       "key": "look",
+       "label": "Look del noticiero",
+       "type": "select",
+       "options": [
+        {
+         "v": "moderno",
+         "l": "Moderno (azul)"
+        },
+        {
+         "v": "calido",
+         "l": "Cálido (dorado)"
+        },
+        {
+         "v": "clasico",
+         "l": "Blanco y negro retro"
+        },
+        {
+         "v": "rosa",
+         "l": "Romántico"
+        }
+       ]
+      },
+      {
+       "key": "accent",
+       "label": "Color del canal y los gráficos",
+       "type": "select",
+       "options": [
+        {
+         "v": "#ff2d4a",
+         "l": "Rojo"
+        },
+        {
+         "v": "#ffb43a",
+         "l": "Dorado"
+        },
+        {
+         "v": "#ff6aa8",
+         "l": "Rosa"
+        },
+        {
+         "v": "#2f9dff",
+         "l": "Celeste"
+        },
+        {
+         "v": "#2fd07a",
+         "l": "Verde"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "music",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicName"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "jardin-de-papel",
+   "name": "Jardín de papel",
+   "emoji": "🌷",
+   "tag": "Amor",
+   "dim": "3D",
+   "desc": "Un jardín hecho de papel recortado en 3D: capas de colinas que se levantan, flores de origami que se abren al tocarlas y guardan un recuerdo en una tarjeta plegable. Pueden tocar el sol, el conejo y el cielo para que cambie de día a noche, y al completar el jardín aparece su nombre con mariposas y la carta.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "edit": false,
+    "titulo": "Jardín de papel",
+    "nombre": "Mi amor",
+    "sub": "Cada flor guarda un recuerdo",
+    "paleta": 0,
+    "audio": "",
+    "flores": [
+     {
+      "n": "El primer día",
+      "t": "Ahí empezó todo, aunque aún no lo sabíamos.",
+      "img": ""
+     },
+     {
+      "n": "Nuestra primera cita",
+      "t": "Los nervios fueron el mejor adorno de la noche.",
+      "img": ""
+     },
+     {
+      "n": "Un día cualquiera",
+      "t": "Contigo hasta lo simple es especial.",
+      "img": ""
+     },
+     {
+      "n": "El viaje",
+      "t": "Perdernos juntos fue encontrarnos.",
+      "img": ""
+     },
+     {
+      "n": "Hoy",
+      "t": "Y aquí seguimos, floreciendo.",
+      "img": ""
+     }
+    ],
+    "carta": "Quise hacerte un jardín que no se marchitara.\nPor eso es de papel: cada pliegue es un recuerdo y cada capa, un día contigo.\nRiégalo todos los días con un abrazo.",
+    "firma": "Tu persona favorita",
+    "audioName": ""
+   },
+   "groups": [
+    {
+     "title": "La portada",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "sub",
+       "label": "Frase de abajo",
+       "type": "text",
+       "max": 60
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es (se escribe al final con mariposas)",
+       "type": "text",
+       "max": 16
+      },
+      {
+       "key": "paleta",
+       "label": "Colores del jardín",
+       "type": "select",
+       "options": [
+        {
+         "v": "0",
+         "l": "Primavera rosa"
+        },
+        {
+         "v": "1",
+         "l": "Noche de lavanda"
+        },
+        {
+         "v": "2",
+         "l": "Atardecer de otoño"
+        },
+        {
+         "v": "3",
+         "l": "Cielo celeste"
+        }
+       ],
+       "num": true
+      }
+     ]
+    },
+    {
+     "title": "Las 5 flores",
+     "fields": [
+      {
+       "key": "flores",
+       "label": "Cada flor guarda un recuerdo en su tarjeta",
+       "type": "cards",
+       "of": [
+        {
+         "key": "n",
+         "label": "Título del recuerdo",
+         "type": "text",
+         "max": 28
+        },
+        {
+         "key": "t",
+         "label": "Frase",
+         "type": "textarea",
+         "max": 140,
+         "rows": 3
+        },
+        {
+         "key": "img",
+         "label": "Foto (si no, se dibuja una escena)",
+         "type": "photo"
+        }
+       ],
+       "max": 5,
+       "min": 5,
+       "itemLabel": "Flor",
+       "addLabel": "Agregar",
+       "def_item": {
+        "n": "Otro recuerdo",
+        "t": "Escribe aquí.",
+        "img": ""
+       }
+      }
+     ]
+    },
+    {
+     "title": "Carta final",
+     "fields": [
+      {
+       "key": "carta",
+       "label": "Carta (se escribe sola)",
+       "type": "textarea",
+       "max": 500,
+       "rows": 5
+      },
+      {
+       "key": "firma",
+       "label": "Firma",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "audio",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "audioName"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
