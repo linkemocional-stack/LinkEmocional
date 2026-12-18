@@ -64,7 +64,7 @@ const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const TS=16,VW=13,VH=15,MW=30,MH=30;cv.width=VW*TS;cv.height=VH*TS;g.imageSmoothingEnabled=false;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 /* sonido */
-let ac,mute=false;function pip(f,d=.08,tp='square',v=.05,f2){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),G=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f,ac.currentTime);if(f2)o.frequency.linearRampToValueAtTime(f2,ac.currentTime+d);G.gain.setValueAtTime(v,ac.currentTime);G.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(G).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let ac,mute=true;function pip(f,d=.08,tp='square',v=.05,f2){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),G=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f,ac.currentTime);if(f2)o.frequency.linearRampToValueAtTime(f2,ac.currentTime+d);G.gain.setValueAtTime(v,ac.currentTime);G.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(G).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const SFX={paso:()=>pip(120,.04,'triangle',.03),blip:()=>pip(520,.03),ok:()=>{pip(660,.08);setTimeout(()=>pip(880,.12),90)},golpe:()=>pip(200,.25,'sawtooth',.06,60),win:()=>[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>pip(f,.18),i*140)),cofre:()=>[392,523,659,784].forEach((f,i)=>setTimeout(()=>pip(f,.12),i*90))};
 /* mapa */
 const T={G:0,P:1,A:2,B:3,F:4,H:5,W:6,C:7};const mapa=Array.from({length:MH},()=>Array(MW).fill(T.G)),solido=Array.from({length:MH},()=>Array(MW).fill(false));
