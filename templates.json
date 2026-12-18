@@ -21877,6 +21877,250 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "lienzo-link",
+   "name": "Lienzo Link",
+   "emoji": "🎨",
+   "tag": "Arte",
+   "dim": "2D",
+   "desc": "Una tarjeta animada pintada en acuarela: cada página se llena de color con un pincel que se expande, escribe tu mensaje palabra por palabra y hace crecer flores, ramas, corazones o estrellas dibujados a mano. Con tus fotos, tu música y un contador de días.",
+   "price": 4.49,
+   "kind": "st",
+   "defaults": {
+    "edit": false,
+    "paleta": "atardecer",
+    "letra": "manuscrita",
+    "marco": "polaroid",
+    "titulo": "Un lienzo para ti",
+    "nombre": "Mi amor",
+    "escenas": [
+     {
+      "t": "Hay días que no tienen nada especial, hasta que aparece tu nombre en mi pantalla.",
+      "img": "",
+      "ad": "flores"
+     },
+     {
+      "t": "Me gusta cómo haces simple lo difícil. Contigo todo pesa menos.",
+      "img": "",
+      "ad": "corazones"
+     },
+     {
+      "t": "Si me preguntan cuál es mi lugar favorito, pienso en tu hombro.",
+      "img": "",
+      "ad": "estrellas"
+     },
+     {
+      "t": "Gracias por quedarte en los días largos y por reírte de mis chistes malos.",
+      "img": "",
+      "ad": "hojas"
+     },
+     {
+      "t": "Lo que más quiero es seguir sumando tardes iguales a esta, solo que contigo.",
+      "img": "",
+      "ad": "auto"
+     }
+    ],
+    "final": "Pintaría mil lienzos más con tal de que todos terminaran contigo.",
+    "firma": "Con cariño",
+    "fecha": "",
+    "fechaTxt": "Llevamos juntos",
+    "musica": "",
+    "musicaName": ""
+   },
+   "groups": [
+    {
+     "title": "Portada",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 24
+      }
+     ]
+    },
+    {
+     "title": "Estilo",
+     "fields": [
+      {
+       "key": "paleta",
+       "label": "Colores de la acuarela",
+       "type": "select",
+       "options": [
+        {
+         "v": "atardecer",
+         "l": "Atardecer"
+        },
+        {
+         "v": "rosa",
+         "l": "Rosa"
+        },
+        {
+         "v": "jardin",
+         "l": "Jardín"
+        },
+        {
+         "v": "oceano",
+         "l": "Océano"
+        },
+        {
+         "v": "lavanda",
+         "l": "Lavanda"
+        },
+        {
+         "v": "dorado",
+         "l": "Dorado"
+        }
+       ]
+      },
+      {
+       "key": "letra",
+       "label": "Tipo de letra",
+       "type": "select",
+       "options": [
+        {
+         "v": "manuscrita",
+         "l": "Manuscrita"
+        },
+        {
+         "v": "elegante",
+         "l": "Elegante"
+        }
+       ]
+      },
+      {
+       "key": "marco",
+       "label": "Marco de las fotos",
+       "type": "select",
+       "options": [
+        {
+         "v": "polaroid",
+         "l": "Foto con borde"
+        },
+        {
+         "v": "redondo",
+         "l": "Redonda"
+        },
+        {
+         "v": "libre",
+         "l": "Sin marco"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Las páginas",
+     "fields": [
+      {
+       "key": "escenas",
+       "label": "Cada página pinta un fondo nuevo, con su texto, su foto y su adorno",
+       "type": "cards",
+       "of": [
+        {
+         "key": "t",
+         "label": "Texto",
+         "type": "textarea",
+         "max": 220,
+         "rows": 4
+        },
+        {
+         "key": "img",
+         "label": "Foto (opcional)",
+         "type": "photo"
+        },
+        {
+         "key": "ad",
+         "label": "Adorno",
+         "type": "select",
+         "options": [
+          {
+           "v": "auto",
+           "l": "Automático (varía en cada página)"
+          },
+          {
+           "v": "flores",
+           "l": "Flores que crecen"
+          },
+          {
+           "v": "corazones",
+           "l": "Corazones que suben"
+          },
+          {
+           "v": "estrellas",
+           "l": "Estrellas que titilan"
+          },
+          {
+           "v": "hojas",
+           "l": "Ramas con hojas"
+          },
+          {
+           "v": "ninguno",
+           "l": "Sin adorno"
+          }
+         ]
+        }
+       ],
+       "max": 12,
+       "min": 1,
+       "itemLabel": "Página",
+       "addLabel": "Agregar página",
+       "def_item": {
+        "t": "Escribe aquí tu mensaje",
+        "img": "",
+        "ad": "auto"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Final",
+     "fields": [
+      {
+       "key": "final",
+       "label": "Mensaje de cierre",
+       "type": "textarea",
+       "max": 200,
+       "rows": 3
+      },
+      {
+       "key": "firma",
+       "label": "Tu firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "fecha",
+       "label": "Fecha para contar los días (opcional)",
+       "type": "date"
+      },
+      {
+       "key": "fechaTxt",
+       "label": "Texto del contador",
+       "type": "text",
+       "max": 30
+      }
+     ]
+    },
+    {
+     "title": "Música",
+     "fields": [
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicaName"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
