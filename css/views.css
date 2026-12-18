@@ -567,3 +567,25 @@ html:not(.fx-scrolled) #viewHome .lp-links .lu-menu a:not(.lp-login):hover{backg
 /* v14: 3 niveles */
 @media(min-width:1021px){#viewPlanes .pz-tiers{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:700px) and (max-width:1020px){#viewPlanes .pz-tiers{grid-template-columns:repeat(3,1fr);gap:12px}}
+
+/* v14: precios en celular, más compactos */
+@media(max-width:700px){
+  #viewPlanes .pz-rise{flex-direction:column;align-items:stretch;gap:12px;margin:18px 0 4px}
+  #viewPlanes .pz-rise::before,#viewPlanes .pz-rise::after{display:none}
+  #viewPlanes .pz-rise>span{text-align:center}
+  #viewPlanes .pz-cur{width:100%;max-width:300px;margin:0 auto;box-sizing:border-box}
+  #viewPlanes .pz-cur button{min-width:0}
+  #viewPlanes .pz-tiers{gap:14px;padding-top:16px}
+  #viewPlanes .pz-t{padding:10px 10px 14px;gap:6px}
+  #viewPlanes .pz-t .lt{aspect-ratio:16/7;border-radius:14px}
+  #viewPlanes .pz-t h3{font-size:21px}
+  #viewPlanes .pz-t ul li:nth-child(3){display:none}
+  #viewPlanes .pz-inc{gap:8px}
+  #viewPlanes .pz-inc span{padding:11px 13px;font-size:13.5px}
+}
+@media(max-width:700px){
+  #viewPlanes .pz-t .lt{aspect-ratio:16/7!important;height:auto!important;max-height:150px}
+  #viewPlanes .pz-cur{display:grid!important;width:100%!important;max-width:300px!important;margin:0 auto!important}
+  #viewPlanes .pz-rise>div.pz-cur{justify-self:center}
+}
+@media(max-width:700px){#viewPlanes .pz-rise>.pz-cur{align-self:center!important}}
