@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[preview] Mi calendario de Navidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fredoka:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#12503a;--bg2:#07131c;--a:#d6322e;--b:#f4c15d;--rb:#f4c15d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;color:#fff6ea;font-family:Fredoka,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 15% 0,var(--bg1) 0,transparent 60%),radial-gradient(ellipse at 90% 55%,color-mix(in srgb,var(--a) 38%,#000) 0,transparent 55%),linear-gradient(var(--bg2),#04080d);background-attachment:fixed;overflow-x:hidden}
+#fondo,#fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fxc{z-index:4}
+header{position:relative;text-align:center;padding:calc(22px + env(safe-area-inset-top,0px)) 16px 4px}
+#ico{font-size:30px;line-height:1;filter:drop-shadow(0 0 14px var(--b))}
+h1{font:400 clamp(40px,11.5vw,66px)/1.08 'Great Vibes',cursive;text-shadow:0 0 26px color-mix(in srgb,var(--a) 70%,transparent);margin-top:2px}
+#sub{font-size:16px;opacity:.92;letter-spacing:.2px}
+#prog{width:min(300px,72%);height:8px;margin:12px auto 6px;background:#ffffff22;border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .8s}
+#cont{font-size:14.5px;opacity:.9;min-height:20px}
+#next{font-size:13.5px;opacity:.82;min-height:18px;font-variant-numeric:tabular-nums}
+.luces{position:relative;height:30px;margin:4px 0 0}
+.luces i{position:absolute;top:0;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:par 2.4s infinite}
+.luces:before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#ffffff30}
+@keyframes par{50%{opacity:.35;transform:scale(.82)}}
+#grid{position:relative;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:clamp(8px,2.2vw,14px);max-width:540px;margin:10px auto 110px;padding:0 clamp(12px,4vw,22px)}
+.dia{position:relative;aspect-ratio:1;perspective:520px;cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.puerta{position:absolute;inset:0;border-radius:14px;transform-origin:left center;transition:transform .8s cubic-bezier(.3,1.2,.4,1);display:flex;align-items:center;justify-content:center;font:600 clamp(20px,6vw,28px) Fredoka;box-shadow:0 6px 14px #0006,inset 0 1px 0 #ffffff55,inset 0 -3px 0 #0003;overflow:hidden}
+.puerta:before{content:"";position:absolute;left:0;right:0;top:45%;height:13%;background:var(--rb);opacity:.5}
+.puerta:after{content:"";position:absolute;top:0;bottom:0;left:45%;width:13%;background:var(--rb);opacity:.5}
+.puerta b{position:relative;z-index:1;background:#000a;border-radius:50%;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;font-size:.82em;box-shadow:0 0 0 2px #ffffff40}
+.dentro{position:absolute;inset:0;border-radius:14px;background:radial-gradient(#fff8d0,var(--b));display:flex;align-items:center;justify-content:center;font-size:clamp(24px,7vw,32px);box-shadow:inset 0 4px 10px #0007}
+.dia.abierto .puerta{transform:rotateY(-118deg)}
+.dia.abierto .dentro{animation:late 1.8s infinite}
+@keyframes late{50%{transform:scale(1.06)}}
+.dia.bloq .puerta{filter:saturate(.3) brightness(.62)}
+.dia.bloq .puerta b:after{content:"🔒";position:absolute;right:-.75em;top:-.75em;font-size:.72em}
+.dia.hoy .puerta{animation:hoy 1.6s infinite}
+@keyframes hoy{50%{transform:translateY(-4px) scale(1.05);box-shadow:inset 0 0 0 3px #fff,0 0 28px var(--b)}}
+.dia.sacude{animation:sac .45s}
+@keyframes sac{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+#velo{position:fixed;inset:0;z-index:5;display:flex;padding:20px 14px;overflow:auto;background:#050a12b0}
+#carta{margin:auto;width:min(390px,100%);border-radius:20px;padding:20px;text-align:center;color:#2a1a24;background:#fff9ef;box-shadow:0 0 0 6px var(--k,#ff7aa8),0 0 70px color-mix(in srgb,var(--k,#ff7aa8) 80%,transparent);animation:sale .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes sale{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+#etq{display:inline-block;font:600 13.5px Fredoka;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;background:var(--k,#ff7aa8);color:#fff;margin-bottom:8px}
+#num{font:400 54px 'Great Vibes',cursive;color:var(--k,#ff7aa8);line-height:1}
+#img{width:100%;max-height:40vh;object-fit:cover;border-radius:12px;margin:8px 0;transform:rotate(-1.5deg);box-shadow:0 8px 20px #0003}
+#txt{font:600 clamp(20px,5.6vw,25px)/1.4 Caveat,cursive;white-space:pre-wrap;margin:8px 0 14px;min-height:60px}
+#txt.vale{border:3px dashed var(--k);border-radius:14px;padding:14px 10px;background:repeating-linear-gradient(135deg,#fff 0 12px,#fff4f2 12px 24px)}
+button.b{font:600 16.5px Fredoka;border:0;border-radius:40px;padding:10px 24px;margin:3px;background:var(--k,#ff7aa8);color:#fff;cursor:pointer;box-shadow:0 5px 0 #0003}
+button.b.s{background:#2a1a24}
+button.b:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+#fin{position:fixed;inset:0;z-index:8;display:flex;padding:20px 14px;overflow:auto;background:radial-gradient(color-mix(in srgb,var(--a) 50%,#000d),#04080df2)}
+#fin .k{margin:auto;width:min(420px,100%);padding:28px 24px;background:#fbf3e4;color:#2a1a24;border-radius:8px;font-size:21px;line-height:1.55;box-shadow:0 0 80px var(--a);text-align:left;animation:sale .8s}
+#fin h2,#fin .f{font:400 40px 'Great Vibes',cursive;color:var(--a)}
+#fin .f{text-align:right}
+#ct{white-space:pre-wrap;margin:8px 0}
+#mus{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:6;width:40px;height:40px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(4px)}
+.no{display:none!important}
+</style><style id="pv-hide">html,body{pointer-events:none!important}#bt{display:none!important}</style><script src="../protection.js"></script></head><body>
+<canvas id="fondo"></canvas><canvas id="fxc"></canvas>
+<button id="mus" class="no" aria-label="Música">🔊</button>
+<header><div id="ico"></div><h1 id="h1"></h1><div id="sub"></div><div id="prog"><i></i></div><div id="cont"></div><div id="next"></div></header>
+<div class="luces" id="luces"></div>
+<div id="grid"></div>
+<div id="velo" class="no"><div id="carta"><span id="etq"></span><div id="num"></div><img id="img" class="no" alt=""><div id="txt"></div><div id="bt"></div></div></div>
+<div id="fin" class="no"><div class="k"><h2 id="fp"></h2><div id="ct"></div><div class="f" id="ff"></div><button class="b" id="cerrarFin" style="--k:var(--a)">Volver al calendario</button></div></div>
+<script id="st" type="application/json">{"edit": false, "tema": "navidad", "titulo": "Mi calendario de Navidad", "nombre": "Mi amor", "firma": "Con todo mi cariño", "modo": "libre", "inicio": "", "dias": [{"tp": "msg", "t": "Empezó diciembre y yo ya estoy contando los días para verte. Abre una puerta por día, sin hacer trampa.", "img": "", "fx": "nieve"}, {"tp": "vale", "t": "Vale por un chocolate caliente hecho por mí, con todos los malvaviscos que quieras.", "img": "", "fx": "auto"}, {"tp": "reto", "t": "Reto: pon una canción navideña y baila conmigo, aunque nos dé vergüenza.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Tres cosas que me encantan de ti: tu risa, tu abrazo y cómo me miras cuando crees que no me doy cuenta.", "img": "", "fx": "corazones"}, {"tp": "plan", "t": "Plan: noche de galletas. Tú eliges la receta y yo pongo el desastre.", "img": "", "fx": "auto"}, {"tp": "vale", "t": "Vale por un masaje de 15 minutos, sin quejas y sin mirar el reloj.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Si la Navidad fuera una persona, tendría tu sonrisa.", "img": "", "fx": "auto"}, {"tp": "reto", "t": "Reto: escribe tres deseos para este año y guárdalos hasta el 31.", "img": "", "fx": "estrellas"}, {"tp": "vale", "t": "Vale por una película de tu elección, con mantita y todo.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Gracias por hacer que lo normal se sienta especial.", "img": "", "fx": "auto"}, {"tp": "plan", "t": "Plan: salir a ver las luces de la ciudad con algo caliente en la mano.", "img": "", "fx": "auto"}, {"tp": "reto", "t": "Reto: mándame una foto de lo más bonito que veas hoy.", "img": "", "fx": "luciernagas"}, {"tp": "vale", "t": "Vale por una cena preparada por mí. Sin garantías, pero con mucho cariño.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Me acordé de la primera vez que te vi y volví a sonreír como entonces.", "img": "", "fx": "auto"}, {"tp": "plan", "t": "Plan: armar juntos algo para el árbol y colgarlo donde se vea más.", "img": "", "fx": "auto"}, {"tp": "reto", "t": "Reto: dime una canción que me recuerde a ti, y por qué.", "img": "", "fx": "globos"}, {"tp": "vale", "t": "Vale por un día entero en el que decides tú todo, hasta lo que cenamos.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Contigo el invierno se siente más cerca de un abrazo que del frío.", "img": "", "fx": "auto"}, {"tp": "plan", "t": "Plan: escribirnos una carta cada uno y leerla en voz alta.", "img": "", "fx": "auto"}, {"tp": "vale", "t": "Vale por un abrazo largo, de esos que arreglan el día.", "img": "", "fx": "confeti"}, {"tp": "reto", "t": "Reto: cuéntame tu mejor recuerdo de nosotros en este año.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Falta poco. Lo que más quiero para esta Navidad es pasarla contigo.", "img": "", "fx": "auto"}, {"tp": "vale", "t": "Vale por un desayuno en la cama y la tele para ti solo.", "img": "", "fx": "auto"}, {"tp": "msg", "t": "Llegamos al final del calendario. Lo mejor de este diciembre fuiste tú.", "img": "", "fx": "fuegos"}], "carta": "Si llegaste hasta aquí, abriste las 24 puertas. Cada una era una excusa para pensar en ti, y cada día me gustó más que el anterior.\n\nGracias por ser mi mejor regalo de este año. Que esta Navidad tenga muchos abrazos, mucha risa y un millón de días más a tu lado.", "musica": "", "musicaName": ""}</script>
+<script>
+const $=i=>document.getElementById(i),D=JSON.parse($('st').textContent);
+const TH={
+ navidad:{e:'🎄',tag:'Calendario de Adviento',bg:['#12503a','#07131c'],a:'#d6322e',b:'#f4c15d',rb:'#f4c15d',fx:'nieve',pal:[['#c62f2f','#86171f'],['#237f52','#14573a'],['#dfa63a','#b0761a'],['#2e6db3','#1b4a82']]},
+ amor:{e:'💗',tag:'Calendario del amor',bg:['#5b1b4c','#190a26'],a:'#ff5c8a',b:'#ffc94a',rb:'#ffe6ee',fx:'corazones',pal:[['#ff6f9c','#c63a78'],['#b06cff','#7a3fcf'],['#ff9a6c','#d65a5a'],['#ff5c8a','#a02060']]},
+ fiesta:{e:'🎉',tag:'Cuenta regresiva de sorpresas',bg:['#2d1b70','#12082e'],a:'#ff7a3c',b:'#6be0c4',rb:'#ffffff',fx:'confeti',pal:[['#ff7a3c','#d9451f'],['#2fc4a0','#1c8f75'],['#a97cff','#6a45d1'],['#ffc94a','#e09a1a']]}
+};
+const T=TH[D.tema]||TH.navidad;
+{const r=document.documentElement.style;r.setProperty('--bg1',T.bg[0]);r.setProperty('--bg2',T.bg[1]);r.setProperty('--a',T.a);r.setProperty('--b',T.b);r.setProperty('--rb',T.rb)}
+const TIPOS={msg:['💌','Mensaje',T.a],vale:['🎟','Vale','#ff7a3c'],reto:['🎯','Reto','#2f9bff'],plan:['🗓','Plan','#2fb584'],foto:['📸','Recuerdo','#a97cff']};
+const tipo=d=>d.img?'foto':(TIPOS[d.tp]?d.tp:'msg');
+const N=D.dias.length;
+$('grid').style.setProperty('--cols',N<=24?4:5);
+let abiertos=new Set(),tecl,clave='calm_'+D.titulo+'_'+D.nombre+'_'+N;
+try{abiertos=new Set(JSON.parse(localStorage.getItem(clave)||'[]'))}catch(e){}
+const guardar=()=>{try{localStorage.setItem(clave,JSON.stringify([...abiertos]))}catch(e){}};
+function inicio0(){return D.modo=='fecha'&&D.inicio?new Date(D.inicio+'T00:00:00'):null}
+function hoyN(){const d0=inicio0();if(!d0)return 99;return Math.floor((new Date().setHours(0,0,0,0)-d0)/864e5)+1}
+/* ---------- calendario ---------- */
+function pintar(){
+ const g=$('grid'),hoy=hoyN();g.innerHTML='';
+ D.dias.forEach((d,i)=>{
+  const n=i+1,b=document.createElement('button'),p=T.pal[i%T.pal.length];
+  b.className='dia'+(abiertos.has(i)?' abierto':'')+(n>hoy?' bloq':'')+(n==hoy?' hoy':'');
+  b.setAttribute('aria-label','Puerta '+n);
+  const dn=document.createElement('div');dn.className='dentro';dn.textContent=TIPOS[tipo(d)][0];
+  const pu=document.createElement('div');pu.className='puerta';pu.style.background='linear-gradient(145deg,'+p[0]+','+p[1]+')';
+  const nb=document.createElement('b');nb.textContent=n;pu.append(nb);b.append(dn,pu);
+  b.onclick=()=>abrir(i,b);g.append(b)});
+ const k=abiertos.size;$('prog').firstChild.style.width=k/N*100+'%';
+ $('cont').textContent=k+' de '+N+' sorpresas abiertas'+(hoy<99&&hoy>=1&&hoy<=N?'  ·  hoy toca la '+hoy:'');
+ $('sub').textContent='Para '+D.nombre+(inicio0()?' · una puerta por día':' · abre las puertas a tu ritmo')}
+function cuenta(){
+ const d0=inicio0(),el=$('next');if(!d0){el.textContent='';return}
+ const hoy=hoyN();
+ if(hoy<1){el.textContent='Empieza el '+d0.toLocaleDateString('es',{day:'numeric',month:'long'});return}
+ if(hoy>=N){el.textContent='';return}
+ const m=new Date();m.setHours(24,0,0,0);let s=Math.max(0,Math.floor((m-new Date())/1e3));
+ const f=x=>String(x).padStart(2,'0');
+ el.textContent='La puerta '+(hoy+1)+' se abre en '+f(Math.floor(s/3600))+':'+f(Math.floor(s%3600/60))+':'+f(s%60)}
+setInterval(cuenta,1000);
+function abrir(i,b,forzar){
+ const hoy=hoyN();
+ if(i+1>hoy&&!forzar){b.classList.remove('sacude');b.offsetWidth;b.classList.add('sacude');navigator.vibrate&&navigator.vibrate(40);
+  const f=i+1-hoy;$('cont').textContent='Todavía no… esta puerta se abre en '+f+(f==1?' día':' días');return}
+ musica();
+ const d=D.dias[i],t=TIPOS[tipo(d)],nueva=!abiertos.has(i);
+ if(nueva){abiertos.add(i);guardar();b&&b.classList.add('abierto');navigator.vibrate&&navigator.vibrate(30)}
+ const k=d.fx&&d.fx!='auto'?d.fx:T.fx;if(k!='ninguno')burst(k);
+ setTimeout(()=>{
+  const c=$('carta');c.style.setProperty('--k',t[2]);c.style.animation='none';c.offsetWidth;c.style.animation='';
+  $('velo').classList.remove('no');$('etq').textContent=t[0]+' '+t[1];$('num').textContent='Día '+(i+1);
+  const im=$('img');if(d.img){im.src=d.img;im.classList.remove('no')}else im.classList.add('no');
+  const X=$('txt');X.className=tipo(d)=='vale'?'vale':'';X.textContent='';clearInterval(tecl);let n=0;
+  tecl=setInterval(()=>{X.textContent=d.t.slice(0,++n);if(n>=d.t.length)clearInterval(tecl)},26);
+  const bt=$('bt');bt.innerHTML='';
+  const x=document.createElement('button');x.className='b';x.textContent='¡Qué lindo! ♥';
+  x.onclick=()=>{cerrar();pintar();if(abiertos.size==N)final()};bt.append(x);
+  if(tipo(d)=='vale'||d.img){const s=document.createElement('button');s.className='b s';s.textContent='Guardar imagen';s.onclick=()=>exportar(i);bt.append(s)}
+  pintar()},nueva?600:0)}
+function cerrar(){$('velo').classList.add('no');clearInterval(tecl)}
+$('velo').onclick=e=>{if(e.target==$('velo')){cerrar();pintar();if(abiertos.size==N&&!window.__fin)final()}};
+function final(){window.__fin=1;burst('fuegos');setTimeout(()=>{
+ $('fp').textContent='Para '+D.nombre;$('ff').textContent='— '+D.firma;$('fin').classList.remove('no');
+ const X=$('ct');X.textContent='';let n=0;clearInterval(tecl);tecl=setInterval(()=>{X.textContent=D.carta.slice(0,++n);if(n>=D.carta.length)clearInterval(tecl)},22)},1400)}
+$('cerrarFin').onclick=()=>{$('fin').classList.add('no');window.__fin=0};
+/* ---------- guardar imagen ---------- */
+function exportar(i){
+ const d=D.dias[i],t=TIPOS[tipo(d)],c=document.createElement('canvas');c.width=900;c.height=1100;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,900,1100);g.addColorStop(0,T.bg[1]);g.addColorStop(1,t[2]);x.fillStyle=g;x.fillRect(0,0,900,1100);
+ x.fillStyle='#fff9ef';x.beginPath();x.roundRect(60,60,780,980,36);x.fill();
+ x.textAlign='center';x.fillStyle=t[2];x.font='600 34px Fredoka,sans-serif';x.fillText((t[1]).toUpperCase(),450,150);
+ x.font="96px 'Great Vibes',cursive";x.fillText('Día '+(i+1),450,250);
+ const fin=()=>{x.fillStyle='#2a1a24';x.font='600 52px Caveat,cursive';let y=d.img?880:420,l='';
+  for(const p of d.t.split(' ')){if(x.measureText(l+p).width>660){x.fillText(l,450,y);y+=62;l=''}l+=p+' '}x.fillText(l,450,y);
+  x.fillStyle='#8a6f7c';x.font='500 26px Fredoka,sans-serif';x.fillText('Para '+D.nombre+' · '+D.firma,450,1000);
+  const a=document.createElement('a');a.download='dia-'+(i+1)+'.png';a.href=c.toDataURL('image/png');a.click()};
+ if(d.img){const im=new Image();im.onload=()=>{const k=Math.max(700/im.width,480/im.height);x.save();x.beginPath();x.roundRect(100,300,700,480,20);x.clip();x.drawImage(im,450-im.width*k/2,540-im.height*k/2,im.width*k,im.height*k);x.restore();fin()};im.onerror=fin;im.src=d.img}else fin()}
+/* ---------- música ---------- */
+let aud=null;
+function musica(){if(!D.musica||aud)return;aud=new Audio(D.musica);aud.loop=true;aud.volume=.6;aud.play().catch(()=>{});$('mus').textContent='🔊'}
+if(D.musica){$('mus').classList.remove('no');$('mus').onclick=()=>{if(!aud){musica();return}if(aud.paused){aud.play();$('mus').textContent='🔊'}else{aud.pause();$('mus').textContent='🔇'}}}
+/* ---------- efectos al abrir cada puerta ---------- */
+const fc=$('fxc'),fx=fc.getContext('2d');let FP=[],raf=0,last=0,FW=0,FH=0;
+function fsize(){const d=Math.min(2,devicePixelRatio||1);FW=innerWidth;FH=innerHeight;fc.width=FW*d;fc.height=FH*d;fx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',fsize);fsize();
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const COLS=['#ff5c8a','#ffc94a','#4fb0ff','#a97cff','#2fc58a','#ff9a3c','#ffffff'];
+function boom(x,y){const c=pick(COLS);for(let i=0;i<34;i++){const a=i/34*6.283,v=R(70,230);FP.push({k:'fw',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:R(2,3.4),life:R(.9,1.5),max:1.5,col:c})}}
+function burst(k){
+ const W=FW,H=FH;
+ if(k=='corazones')for(let i=0;i<46;i++)FP.push({k:'t',ch:pick(['♥','♥','💗','💖']),x:R(0,W),y:H+R(10,120),vx:R(-18,18),vy:-R(70,170),s:R(16,34),col:pick(['#ff5c8a','#ff8fb2','#ffd1df','#ff3d77']),w:R(0,6),life:R(2.6,4.2),max:4.2});
+ else if(k=='nieve')for(let i=0;i<80;i++)FP.push({k:'t',ch:pick(['❄','❅','•','•']),x:R(0,W),y:-R(10,200),vx:R(-24,24),vy:R(60,150),s:R(10,24),col:'#eaf6ff',w:R(0,6),life:R(3,5),max:5});
+ else if(k=='confeti')for(let i=0;i<100;i++)FP.push({k:'r',x:R(0,W),y:-R(10,200),vx:R(-70,70),vy:R(120,280),s:R(6,11),col:pick(COLS),r:R(0,6),vr:R(-9,9),life:R(2.6,4),max:4});
+ else if(k=='estrellas')for(let i=0;i<46;i++)FP.push({k:'t',ch:pick(['✦','★','✧','✦']),x:R(0,W),y:R(0,H),vx:0,vy:R(-6,6),s:R(12,30),col:pick(['#ffe9a3','#fff','#ffd36b']),w:R(0,6),tw:1,life:R(1.6,3.6),max:3.6});
+ else if(k=='globos')for(let i=0;i<20;i++)FP.push({k:'g',x:R(0,W),y:H+R(40,260),vx:R(-14,14),vy:-R(90,180),s:R(20,34),col:pick(COLS.slice(0,6)),w:R(0,6),life:R(4,6),max:6});
+ else if(k=='fuegos')for(let i=0;i<6;i++)setTimeout(()=>{boom(R(W*.15,W*.85),R(H*.12,H*.5));start()},i*430);
+ else if(k=='luciernagas')for(let i=0;i<38;i++)FP.push({k:'l',x:R(0,W),y:R(H*.2,H),vx:R(-20,20),vy:R(-20,20),s:R(2.5,5),col:pick(['#fff3a0','#d5ff8a','#ffe08a']),w:R(0,6),life:R(3.2,5),max:5});
+ start()}
+function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+function loop(t){
+ const dt=Math.min(.05,(t-last)/1e3);last=t;fx.clearRect(0,0,FW,FH);
+ FP=FP.filter(p=>(p.life-=dt)>0);
+ for(const p of FP){
+  const a=Math.max(0,Math.min(1,p.life/.7,(p.max-p.life)/.25));p.w=(p.w||0)+dt*2.4;
+  if(p.k=='fw'){p.vy+=140*dt;p.vx*=.985;p.vy*=.985}
+  if(p.k=='l'){p.vx+=Math.cos(p.w*1.7)*30*dt;p.vy+=Math.sin(p.w*1.3)*30*dt}
+  p.x+=p.vx*dt+(p.k=='t'||p.k=='g'?Math.sin(p.w)*18*dt:0);p.y+=p.vy*dt;
+  fx.globalAlpha=p.tw?a*(.45+.55*Math.abs(Math.sin(p.w*2))):a;
+  if(p.k=='t'){fx.font=p.s+'px serif';fx.fillStyle=p.col;fx.textAlign='center';fx.fillText(p.ch,p.x,p.y)}
+  else if(p.k=='r'){p.r+=p.vr*dt;fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.col;fx.fillRect(-p.s/2,-p.s*.8,p.s,p.s*1.6);fx.restore()}
+  else if(p.k=='g'){fx.strokeStyle='#ffffff90';fx.lineWidth=1;fx.beginPath();fx.moveTo(p.x,p.y+p.s*1.2);fx.quadraticCurveTo(p.x+6*Math.sin(p.w*2),p.y+p.s*2,p.x,p.y+p.s*3);fx.stroke();
+   fx.fillStyle=p.col;fx.beginPath();fx.ellipse(p.x,p.y,p.s*.8,p.s,0,0,6.283);fx.fill();fx.fillStyle='#ffffff55';fx.beginPath();fx.ellipse(p.x-p.s*.28,p.y-p.s*.35,p.s*.2,p.s*.32,.5,0,6.283);fx.fill()}
+  else if(p.k=='fw'){fx.fillStyle=p.col;fx.beginPath();fx.arc(p.x,p.y,p.s,0,6.283);fx.fill()}
+  else if(p.k=='l'){const gr=fx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*5);gr.addColorStop(0,p.col);gr.addColorStop(1,'transparent');fx.fillStyle=gr;fx.beginPath();fx.arc(p.x,p.y,p.s*5,0,6.283);fx.fill()}
+ }
+ fx.globalAlpha=1;
+ if(FP.length)raf=requestAnimationFrame(loop);else{raf=0;fx.clearRect(0,0,FW,FH)}}
+/* ---------- fondo suave ---------- */
+{const c=$('fondo'),x=c.getContext('2d');let W,H;
+ const P=Array.from({length:48},()=>({x:Math.random(),y:Math.random(),v:.018+Math.random()*.045,s:1.5+Math.random()*3.5,p:Math.random()*6}));
+ const rs=()=>{const d=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ (function f(t){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v*.016;p.x+=Math.sin(t/1500+p.p)*.0003;if(p.y>1.02)p.y=-.02;const X=p.x*W,Y=p.y*H;x.globalAlpha=.5;
+  if(D.tema=='amor'){x.fillStyle='#ffb3cb';x.font=(p.s*4)+'px serif';x.fillText('♥',X,Y)}
+  else if(D.tema=='fiesta'){x.fillStyle=COLS[Math.floor(p.p)%7];x.fillRect(X,Y,p.s*1.4,p.s*.8)}
+  else{x.fillStyle='#fff';x.beginPath();x.arc(X,Y,p.s*.7,0,6.283);x.fill()}});requestAnimationFrame(f)})(0)}
+/* ---------- luces y textos ---------- */
+$('luces').innerHTML=Array.from({length:Math.ceil(innerWidth/32)},(_,i)=>{const c=T.pal[i%4][0];return '<i style="left:'+(i*32+8)+'px;background:'+c+';box-shadow:0 0 14px '+c+';animation-delay:'+(i*.2)+'s"></i>'}).join('');
+function textos(){$('h1').textContent=D.titulo;$('ico').textContent=T.e;document.title=D.titulo}
+textos();pintar();cuenta();document.fonts&&document.fonts.load("60px 'Great Vibes'").then(textos);
+window.Cal={open:i=>abrir(i,$('grid').children[i],true),close:()=>{cerrar();pintar()},burst};
+</script><script>
+(function(){
+function at(ms,f){setTimeout(f,ms)}
+function run(){
+ [2,6,10].forEach(function(k,j){
+  at(1500+j*5200,function(){try{Cal.open(k)}catch(e){}});
+  at(1500+j*5200+3800,function(){try{Cal.close()}catch(e){}});
+ });
+ at(18000,function(){location.reload()});
+}
+if(document.readyState==='complete')setTimeout(run,700);else addEventListener('load',function(){setTimeout(run,700)});
+})();
+</script></body></html>
