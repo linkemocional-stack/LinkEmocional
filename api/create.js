@@ -8,12 +8,22 @@ module.exports = L.wrap(async function (req, res) {
   const b = L.readBody(req);
   const tpl = L.templateBySlug(String(b.slug || ''));
   if (!tpl) throw new L.HttpError(400, 'bad_template', 'Ese diseño no existe.');
-  const config = L.trialClamp(tpl, L.sanitizeConfig(tpl, b.config));   // prueba: máx. 3 fotos y sin música propia
+  const isPower = tpl.kind === 'power';
+  const config = isPower ? L.trialClampPower(L.sanitizePower(tpl, b.config))
+    : L.trialClamp(tpl, L.sanitizeConfig(tpl, b.config));   // prueba: máx. 3 fotos y sin música propia
 
   const user = await L.getUser(req);
   const ip = L.ipHash(req);
 
-  const qt = await L.quota(req, user);
+  if (isPower) {   // producto Pro: pide cuenta y no gasta el cupo de páginas gratis (máx. 2 sin pagar a la vez)
+    if (!user) throw new L.HttpError(401, 'auth', 'Inicia sesión para guardar tu creación.', { needLogin: true });
+    if (!L.isAdmin(user)) {
+      const open = await L.db('GET', 'paginas?select=id&owner=eq.' + user.id + '&is_permanent=eq.false&expires_at=gt.' +
+        L.q(new Date().toISOString()) + '&plantilla=in.(calendario-pro,power-link)&limit=5');
+      if (open && open.length >= 2) throw new L.HttpError(429, 'limit', 'Ya tienes 2 creaciones Pro en prueba. Haz permanente una o espera a que venza.');
+    }
+  }
+  const qt = isPower ? { remaining: null } : await L.quota(req, user);
   if (qt.remaining !== null && qt.remaining <= 0) {
     if (!user) {
       throw new L.HttpError(429, 'limit', 'Ya usaste tu página de prueba. Inicia sesión para seguir creando más páginas.',

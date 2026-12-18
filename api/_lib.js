@@ -19,7 +19,7 @@ const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '').toLowerCase().split(',').m
 const WHATSAPP = process.env.WHATSAPP || '59178550176';
 const MAX_BODY_CHARS = 3900000;   // Vercel acepta hasta ~4.5 MB por peticion
 const MAX_IMG = 450 * 1024;       // tamano maximo de cada foto (en caracteres base64)
-const HIDDEN = new Set(['cam', 'q']);
+const HIDDEN = new Set(['cam', 'q', 'tx']);
 const MAX_AUDIO = 2850 * 1024;     // musica (MP3) en base64: ~2 MB de audio
 const MAX_TOTAL = 4100000;        // tope de la pagina ya armada (limite de respuesta de Vercel ~4.5 MB)
 const AUDIO_RE = /^data:audio\/(?:mpeg|mp3|mp4|x-m4a|aac|ogg|wav|x-wav|webm);base64,[A-Za-z0-9+/=]+$/;
@@ -275,8 +275,8 @@ function sanitizeConfig(tpl, cfg) {
 
 /* Prueba gratis: hasta TRIAL_PHOTOS fotos propias y sin musica propia. Con la pagina permanente no se limita nada. */
 const TRIAL_PHOTOS = Number(process.env.TRIAL_PHOTOS || 3);
-function trialClamp(tpl, out) {
-  let n = 0;
+function trialClamp(tpl, out, ctr) {
+  let n = ctr ? ctr.n : 0;
   const isUser = (v, d) => typeof v === 'string' && /^data:/i.test(v) && v !== d;
   const dflt = d => (typeof d === 'string' && !/^data:/i.test(d)) ? d : '';
   (function walk(o, d) {
@@ -293,11 +293,55 @@ function trialClamp(tpl, out) {
       } else if (v && typeof v === 'object') walk(v, dv);
     });
   })(out, tpl.defaults);
+  if (ctr) ctr.n = n;
   return out;
 }
 
+/* ---------- productos "power" (Calendario Pro y Power Link) ----------
+   Guardan una lista de escenas; cada escena es un diseño normal con su propia configuracion. */
+function stripAudio(o) {
+  if (Array.isArray(o)) { o.forEach(stripAudio); return o; }
+  if (o && typeof o === 'object') Object.keys(o).forEach(k => {
+    if (typeof o[k] === 'string') { if (/^data:audio\//i.test(o[k])) o[k] = ''; } else stripAudio(o[k]);
+  });
+  return o;
+}
+function powerAllowed(tpl, ct) {
+  if (!ct || ct.kind === 'power') return false;
+  const a = tpl.power && tpl.power.allow;
+  return a === 'all' || (Array.isArray(a) && a.indexOf(ct.slug) >= 0);
+}
+function sanitizePower(tpl, cfg) {
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) throw new HttpError(400, 'bad_config', 'Configuración inválida.');
+  if (JSON.stringify(cfg).length > MAX_BODY_CHARS) throw new HttpError(413, 'too_big', 'Pesa demasiado. Prueba con menos fotos.');
+  const P = tpl.power || { min: 1, max: 12, allow: 'all' };
+  const out = san(tpl.defaults, cfg, '', collectSpecs(tpl), 0);
+  const list = Array.isArray(cfg.escenas) ? cfg.escenas.slice(0, P.max) : [];
+  if (list.length < P.min) throw new HttpError(400, 'few_scenes', 'Agrega al menos ' + P.min + (P.min === 1 ? ' escena.' : ' escenas.'));
+  out.escenas = list.map(e => {
+    e = e && typeof e === 'object' ? e : {};
+    const ct = templateBySlug(String(e.slug || ''));
+    if (!powerAllowed(tpl, ct)) throw new HttpError(400, 'bad_scene', 'Una de las escenas usa un diseño que no está disponible aquí.');
+    return { slug: ct.slug, label: cleanStr(e.label, 40), cfg: stripAudio(sanitizeConfig(ct, e.cfg || {})) };
+  });
+  if (JSON.stringify(out).length > MAX_BODY_CHARS) throw new HttpError(413, 'too_big', 'Pesa demasiado. Prueba con menos fotos.');
+  return out;
+}
+function trialClampPower(out) {
+  const ctr = { n: 0 };
+  out.escenas.forEach(e => { e.cfg = trialClamp(templateBySlug(e.slug), e.cfg, ctr); });
+  return out;
+}
+/* Lo que necesita el reproductor (sin las configuraciones pesadas) */
+function powerMeta(row, tpl) {
+  const c = row.config || {}, m = Object.assign({}, c);
+  m.id = row.id; m.tipo = tpl.power ? tpl.power.mode : 'power';
+  m.escenas = (c.escenas || []).map(e => { const t = templateBySlug(e.slug) || {}; return { slug: e.slug, name: t.name || '', emoji: t.emoji || '', label: e.label || '' }; });
+  return m;
+}
+
 module.exports = {
-  trialClamp,
+  trialClamp, sanitizePower, trialClampPower, powerMeta, powerAllowed,
   HttpError, send, sendHtml, wrap, readBody, db, q, getUser, isAdmin, getPage,
   baseUrl, ipHash, deviceHash, humanLeft, randomId, randomKey, safeEq, pageState, templateBySlug, loadTemplateHtml,
   sanitizeConfig, TEMPLATES,

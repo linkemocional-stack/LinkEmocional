@@ -92,10 +92,10 @@ module.exports = L.wrap(async function (req, res) {
   const now = Date.now();
   if (L.pageState(row, now) === 'expired') return L.sendHtml(res, 200, expiredPage(row, tpl));
 
-  const html = tpl ? L.loadTemplateHtml(tpl.slug) : null;
+  const html = tpl ? L.loadTemplateHtml(tpl.kind === 'power' ? (tpl.player || 'power-player') : tpl.slug) : null;
   if (!html) return L.sendHtml(res, 500, shell('Error', '<main class="card"><h1>Diseño no disponible</h1><p>Escríbenos por WhatsApp y lo resolvemos.</p></main>'));
 
-  let out = R.render(html, tpl.kind, row.config);
+  let out = tpl.kind === 'power' ? R.render(html, 'st', L.powerMeta(row, tpl)) : R.render(html, tpl.kind, row.config);
   const base = L.baseUrl(req);
   const head = '<meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website">' +
     '<meta property="og:title" content="Alguien te preparó una sorpresa 💗">' +
