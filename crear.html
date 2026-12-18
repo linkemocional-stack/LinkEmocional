@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/fx.css">
 <link rel="stylesheet" href="css/views.css">
 <link rel="stylesheet" href="css/editor.css">
+<style>.is-embed #bDraft,.is-embed #top,.is-embed #qbanner,.is-embed #stars,.is-embed #draftBox{display:none!important}.is-embed .page{padding-top:10px}</style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.148.0/build/three.min.js">
 <script src="protection.js"></script>
@@ -72,12 +73,15 @@
 <script src="ideas.js"></script>
 <script>
 (function () {
-  LE.header('crear');
+  if (new URLSearchParams(location.search).get('embed') !== '1') LE.header('crear');
   var $ = function (i) { return document.getElementById(i); };
   var qs = new URLSearchParams(location.search);
+  var EMBED = qs.get('embed') === '1';
+  if (EMBED) document.documentElement.classList.add('is-embed');
   var TPLS = [], tpl = null, cfg = null, editId = null, HTML = {};
   var PERM = false, TRIAL_IMG = 3, baseImg = 0, pendingImg = 0;   // prueba gratis: hasta 3 fotos y sin música propia
   var PALETTE = ['#ff9ccf', '#ff8fb8', '#c86bff', '#8b6ff0', '#6fd6e8', '#ffd36b', '#ff7a70', '#9dffb0', '#ffffff'];
+  var EMB_LABEL = '';
   var dirty = true, tPrev = 0, tDraft = 0, tab = 'edit';
   var desktop = function () { return window.matchMedia('(min-width:900px)').matches; };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
@@ -358,6 +362,7 @@
         w.appendChild(pc);
       })();
     }
+    else if (type === 'audio' && EMBED) { w.style.display = 'none'; }
     else if (type === 'audio') {
       (function build() {
         var nameKey = spec.nameKey;
@@ -724,7 +729,7 @@
     $('stepEdit').classList.add('hidden'); $('bar').classList.add('hidden'); $('stepPick').classList.remove('hidden');
     var dk = liveDraft(); if (dk) draftCard($('draftPick'), dk, false); else $('draftPick').innerHTML = '';
     var g = $('grid'); g.innerHTML = '';
-    TPLS.forEach(function (t) {
+    TPLS.filter(function (t) { return t.kind !== 'power'; }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return ((a[0].order || 0) - (b[0].order || 0)) || (a[1] - b[1]); }).map(function (x) { return x[0]; }).forEach(function (t) {
       var w = h('div', 'tpw');
       var b = h('button', 'tp', '<span class="lt" data-thumb="' + t.slug + '" data-emoji="' + E(t.emoji || '') + '"></span><b>' + E(t.name) + '</b><small>' + E(t.desc) + '</small>' +
         '<span class="tags"><span class="chip">' + E(t.tag) + '</span><span class="chip">' + E(t.dim) + '</span><span class="chip ok">' + LE.price(t.price).usd + '</span></span>');
@@ -752,11 +757,12 @@
       : 'Completa tus datos y mira cómo queda. Es gratis por ' + (LE.cfg.FREE_HOURS || 16) + ' horas; para dejarla para siempre cuesta <b>' +
         LE.price(tpl.price).usd + ' · ' + LE.price(tpl.price).bob + '</b>, el mismo precio del catálogo. La prueba incluye hasta 3 fotos; tu propia música y más fotos se activan al hacerla permanente.';
     $('bCreate').innerHTML = editId ? '💾 Guardar cambios' : '✨ <span>Crear <span class="mi">mi </span>página</span>';
-    $('bBack').innerHTML = '←<span class="lb"> ' + (editId ? 'Volver' : 'Diseños') + '</span>'; $('bBack').setAttribute('aria-label', editId ? 'Volver' : 'Diseños'); $('bDraft').hidden = !!editId;
+    if (EMBED) { PERM = true; $('bCreate').innerHTML = '✔ Guardar escena'; $('bBack').innerHTML = '✕<span class="lb"> Cancelar</span>'; $('bDraft').hidden = true; var _s = $('edSub'); _s.textContent = 'Personaliza este diseño. Al guardar vuelve a tu ' + (qs.get('prod') === 'calendario' ? 'calendario' : 'Power Link') + '.'; $('edTitle').innerHTML = tpl.emoji + ' ' + E(EMB_LABEL || tpl.name); }
+    else $('bBack').innerHTML = '←<span class="lb"> ' + (editId ? 'Volver' : 'Diseños') + '</span>'; $('bBack').setAttribute('aria-label', editId ? 'Volver' : 'Diseños'); if (!EMBED) $('bDraft').hidden = !!editId;
     buildForm();
     var dx = $('draftBox'); dx.innerHTML = '';
     if (!editId && !config) { var dl = liveDraft(); if (dl && dl.slug === slug) draftCard(dx, dl, true); }
-    if (!editId) history.replaceState(null, '', 'crear.html?t=' + slug);
+    if (!editId && !EMBED) history.replaceState(null, '', 'crear.html?t=' + slug);
     window.scrollTo(0, 0);
     if (desktop()) buildPreview();
     syncFab();
@@ -770,6 +776,7 @@
     setTimeout(function () { b.classList.remove('saved'); sp.innerHTML = old; }, 2200);
   };
   $('bBack').onclick = function () {
+    if (EMBED) { parent.postMessage({ type: 'le-scene-cancel' }, location.origin); return; }
     if (editId) location.href = 'listo.html?id=' + editId; else showPick();
   };
 
@@ -793,6 +800,7 @@
     });
   }
   $('bCreate').onclick = function () {
+    if (EMBED) { parent.postMessage({ type: 'le-scene-save', cfg: cfg }, location.origin); return; }
     var st = progressState();
     if (!editId && st.total && !st.done) return askSheet('Todavía no editaste nada', 'Cambia al menos el mensaje y los nombres para que sea tuya. ¿Quieres crearla así de todos modos?', [['Seguir editando', true], ['Crear así', false]], function (keep) { if (!keep) doCreate(); });
     doCreate();
@@ -847,9 +855,14 @@
   }
 
   /* ======================= arranque ======================= */
-  showQuota();
+  if (!EMBED) showQuota();
   fetch('templates.json').then(function (r) { return r.json(); }).then(function (d) {
     TPLS = d.templates;
+    if (EMBED) {
+      var go = function (m) { EMB_LABEL = m.label || ''; openEditor(m.slug, m.cfg); };
+      window.addEventListener('message', function (ev) { if (ev.origin === location.origin && ev.data && ev.data.type === 'le-init') go(ev.data); });
+      parent.postMessage({ type: 'le-embed-ready' }, location.origin); return;
+    }
     var editParam = qs.get('edit');
     if (editParam) {
       return LE.api('/api/page?id=' + encodeURIComponent(editParam), { editKey: LE.editKey(editParam) }).then(function (p) {

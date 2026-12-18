@@ -890,7 +890,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.0
   },
   {
    "slug": "nuestro-mundo",
@@ -1462,7 +1463,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.99
   },
   {
    "slug": "rosa-imperial",
@@ -1827,7 +1829,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.98
   },
   {
    "slug": "teleferico-hasta-ti",
@@ -2067,7 +2070,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.97
   },
   {
    "slug": "nuestra-pelicula",
@@ -2387,7 +2391,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.96
   },
   {
    "slug": "nuestro-arbolito",
@@ -3129,7 +3134,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.95
   },
   {
    "slug": "todo-me-lleva-a-ti",
@@ -3394,7 +3400,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.94
   },
   {
    "slug": "la-casita-que-vamos-a-tener",
@@ -3868,7 +3875,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.93
   },
   {
    "slug": "el-universo-que-hice-para-ti",
@@ -4109,7 +4117,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.92
   },
   {
    "slug": "nuestro-acuario",
@@ -4911,7 +4920,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.91
   },
   {
    "slug": "nuestro-tren",
@@ -5711,7 +5721,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.9
   },
   {
    "slug": "la-feria-de-nosotros",
@@ -5865,7 +5876,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.89
   },
   {
    "slug": "el-hilo-rojo",
@@ -6242,7 +6254,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.88
   },
   {
    "slug": "aventura-8bits",
@@ -6441,7 +6454,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.87
   },
   {
    "slug": "premios-de-amor",
@@ -6749,7 +6763,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.86
   },
   {
    "slug": "el-rio-de-nosotros",
@@ -6995,7 +7010,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.85
   },
   {
    "slug": "el-libro-de-nosotros",
@@ -7236,7 +7252,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.84
   },
   {
    "slug": "nuestra-casita",
@@ -8003,7 +8020,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.83
   },
   {
    "slug": "el-libro-que-cobra-vida",
@@ -8209,7 +8227,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.82
   },
   {
    "slug": "el-estreno",
@@ -8531,7 +8550,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.81
   },
   {
    "slug": "nuestro-planeta",
@@ -8664,7 +8684,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.8
   },
   {
    "slug": "nuestra-bola-de-cristal",
@@ -8813,7 +8834,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.79
   },
   {
    "slug": "noticiero-del-amor",
@@ -9131,7 +9153,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.78
   },
   {
    "slug": "nuestra-bola-de-nieve",
@@ -9907,7 +9930,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.77
   },
   {
    "slug": "calendario-de-sorpresas",
@@ -10142,7 +10166,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.76
   },
   {
    "slug": "pinta-nuestro-mundo",
@@ -10270,7 +10295,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.75
   },
   {
    "slug": "nuestra-reaccion-en-cadena",
@@ -11023,7 +11049,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.74
   },
   {
    "slug": "nuestro-libro-popup",
@@ -11830,7 +11857,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.73
   },
   {
    "slug": "hecho-de-nosotros",
@@ -12067,7 +12095,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.72
   },
   {
    "slug": "te-dibuje-el-cielo",
@@ -12382,7 +12411,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.71
   },
   {
    "slug": "la-pocion",
@@ -12727,7 +12757,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.7
   },
   {
    "slug": "mi-faro",
@@ -12991,7 +13022,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.69
   },
   {
    "slug": "llueve-pienso-en-ti",
@@ -13425,7 +13457,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.68
   },
   {
    "slug": "caso-abierto",
@@ -13716,7 +13749,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.67
   },
   {
    "slug": "tren-hasta-ti",
@@ -13855,7 +13889,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.66
   },
   {
    "slug": "atrapa-mi-corazon",
@@ -14254,7 +14289,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.65
   },
   {
    "slug": "avion-de-papel",
@@ -14429,7 +14465,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.64
   },
   {
    "slug": "amanecer-en-la-colina",
@@ -14656,7 +14693,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.63
   },
   {
    "slug": "contigo-amanece",
@@ -14824,7 +14862,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.62
   },
   {
    "slug": "rosa-cristal-pro",
@@ -15130,7 +15169,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.61
   },
   {
    "slug": "girasol-eterno-pro",
@@ -15444,7 +15484,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.6
   },
   {
    "slug": "mariposa-infinita-pro",
@@ -15731,7 +15772,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.59
   },
   {
    "slug": "flores-amarillas-pro",
@@ -15933,7 +15975,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.58
   },
   {
    "slug": "corazon-galactico-pro",
@@ -16118,7 +16161,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.57
   },
   {
    "slug": "constelacion-amor-pro",
@@ -16405,7 +16449,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.56
   },
   {
    "slug": "rosa-eterna-ultra",
@@ -16770,7 +16815,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.55
   },
   {
    "slug": "linternas-deseo-pro",
@@ -17060,7 +17106,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.54
   },
   {
    "slug": "medusa-bio",
@@ -17373,7 +17420,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.53
   },
   {
    "slug": "rosa-eterna-pro",
@@ -17676,7 +17724,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.52
   },
   {
    "slug": "galaxia-rosa-roja",
@@ -17810,7 +17859,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.51
   },
   {
    "slug": "cosmos-pro",
@@ -18034,7 +18084,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.5
   },
   {
    "slug": "anniversary-times",
@@ -18331,7 +18382,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.49
   },
   {
    "slug": "rosa",
@@ -18481,7 +18533,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.48
   },
   {
    "slug": "saturno",
@@ -18635,7 +18688,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.47
   },
   {
    "slug": "constelacion",
@@ -18732,7 +18786,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.46
   },
   {
    "slug": "nuestro-cielo",
@@ -18881,7 +18936,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.45
   },
   {
    "slug": "nuestra-historia",
@@ -19264,7 +19320,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.44
   },
   {
    "slug": "nuestro-aniversario",
@@ -19392,7 +19449,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.43
   },
   {
    "slug": "fenix",
@@ -19541,7 +19599,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.42
   },
   {
    "slug": "luciernagas",
@@ -19628,7 +19687,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.41
   },
   {
    "slug": "regalo-caja-carrusel",
@@ -19750,7 +19810,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.4
   },
   {
    "slug": "ventana-lluvia",
@@ -19865,7 +19926,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.39
   },
   {
    "slug": "caja",
@@ -20014,7 +20076,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.38
   },
   {
    "slug": "maquina-amor",
@@ -20206,7 +20269,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.37
   },
   {
    "slug": "cielo-farolillos",
@@ -20283,7 +20347,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.36
   },
   {
    "slug": "buzon-cartas",
@@ -20372,7 +20437,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.35
   },
   {
    "slug": "frasco-razones",
@@ -20438,7 +20504,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.34
   },
   {
    "slug": "capsula-tiempo",
@@ -20536,7 +20603,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.33
   },
   {
    "slug": "flores",
@@ -20584,7 +20652,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.32
   },
   {
    "slug": "tendedero-recuerdos",
@@ -20690,7 +20759,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.31
   },
   {
    "slug": "ventana-magica",
@@ -20814,7 +20884,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.3
   },
   {
    "slug": "arbol-amor",
@@ -20952,7 +21023,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.29
   },
   {
    "slug": "cumple-soplar",
@@ -21038,7 +21110,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -0.28
   },
   {
    "slug": "corazon-cristal-pro",
@@ -21350,7 +21423,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": 0.45
   },
   {
    "slug": "nuestra-constelacion",
@@ -21516,7 +21590,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": 999.0
   },
   {
    "slug": "calendario-magico",
@@ -21876,7 +21951,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.2
   },
   {
    "slug": "lienzo-link",
@@ -22120,7 +22196,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.3
   },
   {
    "slug": "nuestro-cine",
@@ -23199,7 +23276,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.9
   },
   {
    "slug": "nuestros-farolillos",
@@ -23969,7 +24047,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.8499999999999999
   },
   {
    "slug": "nuestro-chat",
@@ -25340,7 +25419,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.7999999999999998
   },
   {
    "slug": "nuestro-futuro",
@@ -25672,7 +25752,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.75
   },
   {
    "slug": "nuestra-playlist",
@@ -25963,7 +26044,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.7
   },
   {
    "slug": "ultima-hora-te-amo",
@@ -26305,7 +26387,8 @@
       }
      ]
     }
-   ]
+   ],
+   "order": -1.65
   },
   {
    "slug": "jardin-de-papel",
@@ -26467,6 +26550,271 @@
        "label": "Música de fondo",
        "type": "audio",
        "nameKey": "audioName"
+      }
+     ]
+    }
+   ],
+   "order": -1.5999999999999999
+  },
+  {
+   "slug": "calendario-pro",
+   "name": "Calendario Pro",
+   "emoji": "🎁",
+   "tag": "Pro",
+   "dim": "Pro",
+   "desc": "Un calendario donde cada día abre un diseño completo de Link Emocional, distinto y personalizado: un jardín, un cielo de farolillos, una carta, una sorpresa. Cada puerta se abre cuando tú quieras o en su fecha.",
+   "price": 12.99,
+   "kind": "power",
+   "player": "power-player",
+   "power": {
+    "mode": "calendario",
+    "min": 4,
+    "max": 31,
+    "allow": [
+     "nuestro-videojuego",
+     "rosa-imperial",
+     "nuestro-arbolito",
+     "nuestro-acuario",
+     "nuestro-tren",
+     "la-feria-de-nosotros",
+     "aventura-8bits",
+     "nuestra-casita",
+     "el-libro-que-cobra-vida",
+     "el-estreno",
+     "nuestro-planeta",
+     "nuestra-bola-de-cristal",
+     "noticiero-del-amor",
+     "nuestra-bola-de-nieve",
+     "pinta-nuestro-mundo",
+     "nuestra-reaccion-en-cadena",
+     "nuestro-libro-popup",
+     "la-pocion",
+     "caso-abierto",
+     "tren-hasta-ti",
+     "atrapa-mi-corazon",
+     "avion-de-papel",
+     "amanecer-en-la-colina",
+     "contigo-amanece",
+     "rosa-cristal-pro",
+     "mariposa-infinita-pro",
+     "flores-amarillas-pro",
+     "constelacion-amor-pro",
+     "rosa-eterna-ultra",
+     "linternas-deseo-pro",
+     "medusa-bio",
+     "rosa-eterna-pro",
+     "galaxia-rosa-roja",
+     "cosmos-pro",
+     "anniversary-times",
+     "rosa",
+     "saturno",
+     "constelacion",
+     "nuestro-cielo",
+     "nuestra-historia",
+     "nuestro-aniversario",
+     "fenix",
+     "luciernagas",
+     "regalo-caja-carrusel",
+     "ventana-lluvia",
+     "caja",
+     "maquina-amor",
+     "cielo-farolillos",
+     "buzon-cartas",
+     "frasco-razones",
+     "capsula-tiempo",
+     "flores",
+     "tendedero-recuerdos",
+     "ventana-magica",
+     "arbol-amor",
+     "cumple-soplar",
+     "corazon-cristal-pro",
+     "nuestra-constelacion",
+     "lienzo-link",
+     "nuestro-cine",
+     "nuestros-farolillos",
+     "nuestro-chat",
+     "jardin-de-papel"
+    ]
+   },
+   "defaults": {
+    "titulo": "Mi calendario de sorpresas",
+    "nombre": "Mi amor",
+    "firma": "Con todo mi cariño",
+    "tema": "navidad",
+    "modo": "libre",
+    "inicio": "",
+    "final": "Gracias por abrir cada día conmigo. Esto fue solo el comienzo.",
+    "musica": "",
+    "musicaName": ""
+   },
+   "groups": [
+    {
+     "title": "General",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "firma",
+       "label": "Tu firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "tema",
+       "label": "Estilo del fondo",
+       "type": "select",
+       "options": [
+        {
+         "v": "navidad",
+         "l": "Navidad"
+        },
+        {
+         "v": "amor",
+         "l": "Amor"
+        },
+        {
+         "v": "fiesta",
+         "l": "Fiesta"
+        },
+        {
+         "v": "noche",
+         "l": "Noche estrellada"
+        },
+        {
+         "v": "primavera",
+         "l": "Primavera"
+        }
+       ]
+      },
+      {
+       "key": "modo",
+       "label": "Cómo se abren las puertas",
+       "type": "select",
+       "options": [
+        {
+         "v": "libre",
+         "l": "Cuando quiera, en cualquier orden"
+        },
+        {
+         "v": "fecha",
+         "l": "Una por día, desde la fecha de inicio"
+        }
+       ]
+      },
+      {
+       "key": "inicio",
+       "label": "Fecha de la primera puerta",
+       "type": "date"
+      },
+      {
+       "key": "final",
+       "label": "Mensaje final",
+       "type": "textarea",
+       "max": 700,
+       "rows": 4
+      },
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicaName"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "power-link",
+   "name": "Power Link",
+   "emoji": "⚡",
+   "tag": "Pro",
+   "dim": "Pro",
+   "desc": "Arma tu propia experiencia: encadena hasta 12 escenas, cada una con un diseño de Link Emocional a tu elección y con todas sus opciones de personalización. Un solo enlace, un recorrido hecho a tu medida.",
+   "price": 19.99,
+   "kind": "power",
+   "player": "power-player",
+   "power": {
+    "mode": "power",
+    "min": 1,
+    "max": 12,
+    "allow": "all"
+   },
+   "defaults": {
+    "titulo": "Una experiencia para ti",
+    "nombre": "Mi amor",
+    "firma": "Con cariño",
+    "tema": "noche",
+    "final": "",
+    "musica": "",
+    "musicaName": ""
+   },
+   "groups": [
+    {
+     "title": "General",
+     "fields": [
+      {
+       "key": "titulo",
+       "label": "Título",
+       "type": "text",
+       "max": 40
+      },
+      {
+       "key": "nombre",
+       "label": "Para quién es",
+       "type": "text",
+       "max": 24
+      },
+      {
+       "key": "firma",
+       "label": "Tu firma",
+       "type": "text",
+       "max": 30
+      },
+      {
+       "key": "tema",
+       "label": "Estilo del fondo",
+       "type": "select",
+       "options": [
+        {
+         "v": "noche",
+         "l": "Noche estrellada"
+        },
+        {
+         "v": "amor",
+         "l": "Amor"
+        },
+        {
+         "v": "primavera",
+         "l": "Primavera"
+        },
+        {
+         "v": "navidad",
+         "l": "Navidad"
+        }
+       ]
+      },
+      {
+       "key": "final",
+       "label": "Mensaje final",
+       "type": "textarea",
+       "max": 700,
+       "rows": 4
+      },
+      {
+       "key": "musica",
+       "label": "Música de fondo",
+       "type": "audio",
+       "nameKey": "musicaName"
       }
      ]
     }

@@ -72,7 +72,7 @@
       '<div class="stack" style="margin-bottom:14px">' +
         '<a class="btn" id="bView" href="' + LE.esc(customUrl || url) + '" target="_blank" rel="noopener">👁 Ver página</a>' +
         '<a class="btn wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Mira lo que preparé para ti 💗 ' + (customUrl || url)) + '">Enviar por WhatsApp</a>' +
-        '<div class="row"><a class="btn ghost" href="crear.html?edit=' + id + '">✏️ Editar</a><a class="btn ghost" href="mis-paginas.html">📂 Mis páginas</a></div></div>' +
+        '<div class="row"><a class="btn ghost" href="' + (/^(calendario-pro|power-link)$/.test(info.plantilla || '') ? 'estudio.html' : 'crear.html') + '?edit=' + id + '">✏️ Editar</a><a class="btn ghost" href="mis-paginas.html">📂 Mis páginas</a></div></div>' +
 
       '<section class="card center" id="cdCard"></section>' +
 

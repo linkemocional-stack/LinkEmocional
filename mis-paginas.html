@@ -54,7 +54,7 @@
       '<div class="actions">' +
         (exp ? '' : '<a class="btn ghost sm" href="' + E(url) + '" target="_blank" rel="noopener">👁 Ver</a>') +
         '<button class="btn ghost sm" data-a="copy" data-u="' + E(url) + '">🔗 Copiar</button>' +
-        '<a class="btn ghost sm" href="crear.html?edit=' + p.id + '">✏️ Editar</a>' +
+        '<a class="btn ghost sm" href="' + (/^(calendario-pro|power-link)$/.test(p.plantilla || '') ? 'estudio.html' : 'crear.html') + '?edit=' + p.id + '">✏️ Editar</a>' +
         '<a class="btn ghost sm" href="listo.html?id=' + p.id + '">📱 QR</a>' +
       '</div>' +
       '<div class="actions">' +
