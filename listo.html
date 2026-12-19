@@ -74,12 +74,12 @@
 
       '<section class="card center" id="cdCard"></section>' +
 
-      '<section class="card"><h2>🔗 Enlace personalizado <span class="chip">PREMIUM</span></h2>' +
+      '<section class="card"><h2>🔗 Enlace personalizado <span class="chip">GRATIS</span></h2>' +
         (customUrl
           ? '<p class="hint">Tu enlace personalizado está activo.</p>'
           : '<p class="hint">Elige un nombre fácil de recordar, por ejemplo <span class="mono">/s/ParaMiAmor</span>.</p>' +
             '<div class="linkrow"><span class="mono muted" style="flex:none">/s/</span><input class="in" id="slug" maxlength="32" placeholder="tu-nombre" autocapitalize="off" autocomplete="off"></div>' +
-            '<p class="hint" style="margin:8px 0 12px">Gratis al hacer permanente tu página (después cuesta ' + P.usd + ' · ' + P.bob + ').</p>' +
+            '<p class="hint" style="margin:8px 0 12px">' + (perm ? 'Es gratis: escribe el nombre que quieras y listo.' : 'Es gratis al hacer permanente tu página: lo eliges en el pago.') + '</p>' +
             '<button class="btn ghost" id="bSlug">Lo quiero</button>') + '</section>';
 
     // QR
@@ -115,7 +115,11 @@
       $('bSlug').onclick = function () {
         var s = $('slug').value;
         if (s.length < 3) return LE.toast('Usa al menos 3 letras o números', true);
-        window.open(LE.wa('Hola! Quiero el enlace personalizado /s/' + s + ' 💗\nID de mi página: ' + id + '\n' + url), '_blank');
+        if (!perm) return LE.openPermanent({ id: id, url: url, expired: exp, price: info.price, name: info.template_name, slug: s });
+        var bs = $('bSlug'); bs.disabled = true; bs.textContent = 'Guardando…';
+        LE.api('/api/page?id=' + id, { method: 'PUT', body: { slug: s }, editKey: LE.editKey(id) }).then(function () {
+          LE.toast('¡Listo! Tu enlace con nombre está activo.'); return load();
+        }).then(function () { render(); }).catch(function (e) { bs.disabled = false; bs.textContent = 'Lo quiero'; LE.toast(e.message || 'No se pudo guardar el enlace.', true); });
       };
     }
     renderCountdown();
