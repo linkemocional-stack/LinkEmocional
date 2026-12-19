@@ -18,6 +18,7 @@ module.exports = L.wrap(async function (req, res) {
     titulo: row.config && row.config.titulo ? row.config.titulo : '',
     slug: row.slug || null,
     is_permanent: row.is_permanent,
+    pending: !row.is_permanent && (new Date(row.expires_at) - new Date(row.created_at) < 60000),   // guardada, a la espera de pago
     created_at: row.created_at,
     expires_at: row.expires_at,
     state: L.pageState(row, now),

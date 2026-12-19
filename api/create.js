@@ -22,7 +22,17 @@ module.exports = L.wrap(async function (req, res) {
       if (open && open.length >= 3) throw new L.HttpError(429, 'limit', 'Ya tienes 3 creaciones Pro pendientes de pago. Activa una o bórrala desde Mis páginas.');
     }
   }
-  const qt = isPower ? { remaining: null } : await L.quota(req, user);
+  /* "Crear y pagar": se guarda inactiva hasta pagar y no gasta el cupo gratis (requiere cuenta, máx. 3 pendientes de pago) */
+  const payFirst = !isPower && b.pay === true;
+  if (payFirst) {
+    if (!user) throw new L.HttpError(401, 'auth', 'Inicia sesión para pagar y guardar tu página.', { needLogin: true });
+    if (!L.isAdmin(user)) {
+      const recent = await L.db('GET', 'paginas?select=created_at,expires_at&owner=eq.' + user.id + '&is_permanent=eq.false&created_at=gte.' + L.q(new Date(Date.now() - 86400000).toISOString()) + '&limit=30');
+      const pend = (recent || []).filter(r => new Date(r.expires_at) - new Date(r.created_at) < 60000).length;
+      if (pend >= 3) throw new L.HttpError(429, 'limit', 'Ya tienes 3 páginas pendientes de pago. Paga una o bórrala desde Mis páginas.');
+    }
+  }
+  const qt = (isPower || payFirst) ? { remaining: null } : await L.quota(req, user);
   if (qt.remaining !== null && qt.remaining <= 0) {
     if (!user) {
       throw new L.HttpError(429, 'limit', 'Ya usaste tu página de prueba. Inicia sesión para seguir creando más páginas.',
@@ -30,7 +40,7 @@ module.exports = L.wrap(async function (req, res) {
     }
     const left = qt.resetAt ? L.humanLeft(new Date(qt.resetAt).getTime() - Date.now()) : null;
     throw new L.HttpError(429, 'limit', (qt.limit === 1 ? 'Ya usaste tu página gratis.' : 'Ya usaste tus páginas gratis.') + (left ? ' Puedes crear otra en ' + left + '.' : '') +
-      ' Mientras tanto puedes hacer permanente alguna de las tuyas.', { needLogin: false, resetAt: qt.resetAt });
+      ' Mientras tanto puedes hacer permanente alguna de las tuyas o comprar esta con «Crear y pagar».', { needLogin: false, resetAt: qt.resetAt });
   }
 
   const row = {
@@ -44,7 +54,7 @@ module.exports = L.wrap(async function (req, res) {
     guest: !user,
     edit_key: L.randomKey(),
     is_permanent: false,
-    expires_at: new Date(Date.now() + (isPower ? -1000 : L.FREE_HOURS * 3600 * 1000)).toISOString()   // Pro: inactiva hasta pagar
+    expires_at: new Date(Date.now() + ((isPower || payFirst) ? -1000 : L.FREE_HOURS * 3600 * 1000)).toISOString()   // Pro / pagar primero: inactiva hasta pagar
   };
   let out;
   try {
