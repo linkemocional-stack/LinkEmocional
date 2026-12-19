@@ -37,6 +37,7 @@
 
   function stateChip(p) {
     if (p.state === 'permanent') return '<span class="chip ok">PERMANENTE</span>';
+    if (p.pending) return '<span class="chip warn">PENDIENTE DE PAGO</span>';
     if (p.state === 'expired') return '<span class="chip bad">EXPIRADA</span>';
     return '<span class="chip warn">ACTIVA · <span class="cd" data-exp="' + new Date(p.expires_at).getTime() + '">--</span></span>';
   }
@@ -49,13 +50,13 @@
       '<div>' + stateChip(p) + (p.slug ? ' <span class="chip">/s/' + E(p.slug) + '</span>' : '') + '</div>' +
       (p.state !== 'permanent' && p.state !== 'expired' ? '<div class="ex" data-exp="' + new Date(p.expires_at).getTime() + '" data-start="' + new Date(p.created_at).getTime() + '"><div class="ex-bar"><i></i></div><p class="ex-msg" hidden>⚠️ ¡Se vence pronto! Hazla permanente para que tu regalo no se caiga.</p></div>' : '') +
       '<div class="actions">' +
-        (exp ? '' : '<a class="btn ghost sm" href="' + E(url) + '" target="_blank" rel="noopener">👁 Ver</a>') +
+        ((exp || p.pending) ? '' : '<a class="btn ghost sm" href="' + E(url) + '" target="_blank" rel="noopener">👁 Ver</a>') +
         '<button class="btn ghost sm" data-a="copy" data-u="' + E(url) + '">🔗 Copiar</button>' +
         '<a class="btn ghost sm" href="' + (/^(calendario-pro|power-link)$/.test(p.plantilla || '') ? 'estudio.html' : 'crear.html') + '?edit=' + p.id + '">✏️ Editar</a>' +
         '<a class="btn ghost sm" href="listo.html?id=' + p.id + '">📱 QR</a>' +
       '</div>' +
       '<div class="actions">' +
-        (perm ? '' : '<button class="btn sm" data-a="perm" data-exp="' + (exp ? 1 : 0) + '" data-price="' + (p.price || '') + '" data-name="' + E(p.template_name) + '">' + (exp ? '🔁 Reactivar' : '💫 Hacer permanente') + '</button>') +
+        (perm ? '' : '<button class="btn sm" data-a="perm" data-exp="' + (exp ? 1 : 0) + '" data-price="' + (p.price || '') + '" data-name="' + E(p.template_name) + '">' + (p.pending ? '💳 Pagar y activar' : exp ? '🔁 Reactivar' : '💫 Hacer permanente') + '</button>') +
         '<button class="btn danger sm" data-a="del">🗑 Eliminar</button>' +
       '</div></article>';
   }

@@ -140,7 +140,7 @@
     }
     if (st === 'expired') {
       var pend2 = /^(calendario-pro|power-link)$/.test(info.plantilla || '') || !!info.pending;
-      c.innerHTML = pend2 ? '<div style="font-weight:800;font-size:17px;margin-bottom:6px">Falta activarla</div><p class="hint">Tu enlace se abre en cuanto completes el pago. Después queda permanente.</p><button class="btn" id="bPerm">✨ Activar mi creación</button>' : '<div style="font-weight:800;color:var(--bad);font-size:17px;margin-bottom:6px">⛔ Esta página expiró</div><p class="hint">Quien abra el enlace verá una pantalla de “página expirada”.</p><button class="btn" id="bPerm">🔁 Reactivar mi página</button>';
+      c.innerHTML = pend2 ? '<div style="font-weight:800;font-size:17px;margin-bottom:6px">Falta activarla</div><p class="hint">Tu enlace se abre en cuanto completes el pago y después queda permanente. Mientras tanto la encuentras en <a href="mis-paginas.html">Mis páginas</a>, dentro de tu cuenta.</p><button class="btn" id="bPerm">✨ Activar mi creación</button>' : '<div style="font-weight:800;color:var(--bad);font-size:17px;margin-bottom:6px">⛔ Esta página expiró</div><p class="hint">Quien abra el enlace verá una pantalla de “página expirada”.</p><button class="btn" id="bPerm">🔁 Reactivar mi página</button>';
       $('bPerm').onclick = function () { LE.openPermanent({ id: id, url: url, expired: true, price: info.price, name: info.template_name }); };
       return;
     }

@@ -59,7 +59,7 @@
 <div class="bar hidden" id="bar">
   <button class="btn ghost" id="bBack">← Diseños</button>
   <button class="btn ghost" id="bDraft" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Guardar <i>borrador</i></span></button>
-  <button class="btn ghost" id="bPay" type="button" hidden>💫 <span class="lb">Crear y </span>pagar</button>
+  <button class="btn ghost" id="bPay" type="button" hidden>💫 <span class="lb">Crear y pagar</span><span class="mb">Comprar</span></button>
   <button class="btn" id="bCreate">✨ <span>Crear <span class="mi">mi </span>página</span></button>
 </div>
 
@@ -596,7 +596,7 @@
     f.innerHTML = '';
     tpl.groups.forEach(function (g, gi) {
       var d = h('details', 'grp'); d.open = was ? !!was[gi] : gi === 0;
-      d.appendChild(h('summary', '', E(g.title) + '<span class="gst" hidden></span>'));
+      d.appendChild(h('summary', '', E(g.title) + '<span class="gst" hidden></span>' + ((!PERM && !EMBED && g.fields.some(function (x) { return x.type === 'audio'; })) ? '<span class="gprem">Premium</span>' : '')));
       var body = h('div', 'body');
       g.fields.forEach(function (sp) { body.appendChild(field(sp, sp.obj && cfg[sp.obj] && typeof cfg[sp.obj] === 'object' ? cfg[sp.obj] : cfg, sp.key)); });
       var rb = h('button', 'restore', 'Restaurar esta sección'); rb.type = 'button'; rb.hidden = true;
@@ -787,7 +787,7 @@
   };
 
   function doCreate(pay) {
-    var b = pay ? $('bPay') : $('bCreate'), txt = b.textContent;
+    var b = pay ? $('bPay') : $('bCreate'), txt = b.innerHTML;
     b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Creando…';
     var req = editId
       ? LE.api('/api/page?id=' + editId, { method: 'PUT', body: { config: cfg }, editKey: LE.editKey(editId) }).then(function () { return { id: editId }; })
@@ -802,7 +802,7 @@
         return;
       }
       LE.toast(e.message || 'No se pudo crear. Prueba de nuevo.', true);
-      b.disabled = false; b.textContent = txt;
+      b.disabled = false; b.innerHTML = txt;
     });
   }
   $('bPay').onclick = function () { doCreate(true); };
