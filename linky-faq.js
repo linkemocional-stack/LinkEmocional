@@ -17,7 +17,7 @@ D.faq = [
  a:"Pasadas las 16 horas, el enlace de una página gratis deja de abrirse y muestra una pantalla de «página expirada». No se pierde: puedes **reactivarla** haciéndola permanente desde [Mis páginas](mis-paginas.html) o desde la pantalla de tu enlace.",
  chips:["Cómo hago permanente"]},
 {id:"permanente",k:"permanente hacer permanente pagar pago activar reactivar comprar como pago metodo de pago tarjeta qr transferencia",
- a:"Para hacerla permanente entra a tu página en [Mis páginas](mis-paginas.html) y toca **Hacer permanente**. Ahí te guiamos con el pago; por ahora se coordina por WhatsApp y te atendemos rápido.\n\nEs un pago único: no hay mensualidad y el enlace deja de expirar.",
+ a:"Para hacerla permanente entra a tu página en [Mis páginas](mis-paginas.html) y toca **Hacer permanente**. Pagas con **tarjeta** y se activa sola, al instante. Si estás en Bolivia también puedes pagar por **QR o transferencia** escribiéndonos por WhatsApp.\n\nEs un pago único: no hay mensualidad y el enlace deja de expirar.",
  act:"wa", chips:["Cuánto cuesta","Cómo edito después"]},
 {id:"precios",k:"precio precios cuanto cuesta costo vale cuanto sale planes tarifa dolares bolivianos bs",
  a:"{{precios}}",

@@ -791,7 +791,7 @@
     b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Creando…';
     var req = editId
       ? LE.api('/api/page?id=' + editId, { method: 'PUT', body: { config: cfg }, editKey: LE.editKey(editId) }).then(function () { return { id: editId }; })
-      : LE.api('/api/create', { method: 'POST', body: { slug: tpl.slug, config: cfg } }).then(function (d) { LE.remember(d.id, d.edit_key); return d; });
+      : LE.api('/api/create', { method: 'POST', body: { slug: tpl.slug, config: cfg, pay: pay === true ? true : undefined } }).then(function (d) { LE.remember(d.id, d.edit_key); return d; });
     req.then(function (d) {
       try { localStorage.removeItem('le_draft'); } catch (e) { }
       location.href = 'listo.html?id=' + d.id + (pay ? '&pagar=1' : '');
@@ -853,7 +853,7 @@
       } else {
         h = q.remaining > 0
           ? '<div class="banner">👤 Sesión iniciada. Tienes <b>' + q.remaining + (q.remaining === 1 ? ' página gratis</b> disponible' : ' páginas gratis</b> disponibles') + ' (' + q.limit + ' ' + cada + ').' + (q.resetAt ? '<br>⏳ Se te recarga <b>1 página</b> en ' + cd(q.resetAt) : '') + '</div>'
-          : '<div class="banner bad">Ya usaste ' + (q.limit === 1 ? 'tu página gratis' : 'tus páginas gratis') + '. Puedes crear otra en ' + (q.resetAt ? cd(q.resetAt) : '<b>unos días</b>') + '. Mientras tanto, puedes hacer permanente alguna de las tuyas.</div>';
+          : '<div class="banner bad">Ya usaste ' + (q.limit === 1 ? 'tu página gratis' : 'tus páginas gratis') + '. Puedes crear otra en ' + (q.resetAt ? cd(q.resetAt) : '<b>unos días</b>') + '. Mientras tanto, puedes hacer permanente alguna de las tuyas o comprar esta directo con <b>«Crear y pagar»</b>.</div>';
       }
       b.innerHTML = h; startCd();
       var ql = $('qLogin');

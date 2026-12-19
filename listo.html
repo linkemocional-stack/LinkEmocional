@@ -51,7 +51,7 @@
 
   function render() {
     var perm = info.state === 'permanent', exp = info.state === 'expired';
-    var PRO = /^(calendario-pro|power-link)$/.test(info.plantilla || ''), pend = PRO && exp;
+    var PRO = /^(calendario-pro|power-link)$/.test(info.plantilla || '') || !!info.pending, pend = PRO && exp;
     var P = LE.price(LE.cfg.PRECIO_ENLACE_USD || 0.99);
     var customUrl = info.slug ? location.origin + '/s/' + info.slug : null;
     $('main').innerHTML =
@@ -139,7 +139,7 @@
       return;
     }
     if (st === 'expired') {
-      var pend2 = /^(calendario-pro|power-link)$/.test(info.plantilla || '');
+      var pend2 = /^(calendario-pro|power-link)$/.test(info.plantilla || '') || !!info.pending;
       c.innerHTML = pend2 ? '<div style="font-weight:800;font-size:17px;margin-bottom:6px">Falta activarla</div><p class="hint">Tu enlace se abre en cuanto completes el pago. Después queda permanente.</p><button class="btn" id="bPerm">✨ Activar mi creación</button>' : '<div style="font-weight:800;color:var(--bad);font-size:17px;margin-bottom:6px">⛔ Esta página expiró</div><p class="hint">Quien abra el enlace verá una pantalla de “página expirada”.</p><button class="btn" id="bPerm">🔁 Reactivar mi página</button>';
       $('bPerm').onclick = function () { LE.openPermanent({ id: id, url: url, expired: true, price: info.price, name: info.template_name }); };
       return;

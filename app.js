@@ -207,9 +207,12 @@
       '<p class="ck-err" id="ckErr" hidden></p>' +
       '<div class="ck-total"><span>Total</span><div><strong id="ckTot"></strong><small id="ckTotB"></small></div></div>' +
       '<button class="btn" id="ckCard" hidden>Pagar con tarjeta</button>' +
-      '<a class="btn wa" id="ckWa" target="_blank" rel="noopener" href="#">Pagar por WhatsApp</a>' +
-      '<p class="ck-how" id="ckHow">Pagas por QR o transferencia, nos envías el comprobante con el ID <b>' + LE.esc(o.id) + '</b> y la activamos en minutos. Desde otro país también te ayudamos.</p>' +
-      (C.QR_PAGO ? '<details class="ck-qr"><summary>Ver QR de pago (Bolivia)</summary><img src="' + LE.esc(C.QR_PAGO) + '" alt="QR de pago"><p class="hint">Después del pago, envíanos el comprobante con el ID <b>' + LE.esc(o.id) + '</b>.</p></details>' : '');
+      '<p class="ck-note" id="ckNote" hidden>Se activa al instante, desde cualquier país.</p>' +
+      '<details class="ck-alt" id="ckAlt"><summary id="ckAltS">Prefiero pagar por QR o transferencia (Bolivia)</summary>' +
+      '<p class="ck-how" id="ckHow">Te escribimos por WhatsApp con el QR. Pagas, nos mandas el comprobante con el ID <b>' + LE.esc(o.id) + '</b> y activamos tu página en minutos.</p>' +
+      '<a class="btn wa" id="ckWa" target="_blank" rel="noopener" href="#">Pedir el QR por WhatsApp</a>' +
+      (C.QR_PAGO ? '<details class="ck-qr"><summary>Ver QR de pago (Bolivia)</summary><img src="' + LE.esc(C.QR_PAGO) + '" alt="QR de pago"><p class="hint">Después del pago, envíanos el comprobante con el ID <b>' + LE.esc(o.id) + '</b>.</p></details>' : '') +
+      '</details>';
     var m = LE.modal(html);
     function $(id) { return m.querySelector('#' + id); }
     function money(u) { var p = LE.price(u); return { usd: p.usd, bob: p.bob }; }
@@ -238,10 +241,12 @@
     if (o.slug) $('ckSlug').value = String(o.slug).toLowerCase().replace(/[^a-z0-9_-]/g, '');
     render();
     /* pago con tarjeta: solo aparece cuando el servidor ya tiene Dodo configurado */
+    $('ckAlt').open = true; $('ckAltS').style.display = 'none'; $('ckWa').textContent = 'Pagar por WhatsApp';
     fetch('/api/checkout').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || !d.enabled) return;
-      var b = $('ckCard'); b.hidden = false;
-      $('ckWa').className = 'btn ghost'; $('ckWa').textContent = 'Pagar por WhatsApp o QR';
+      $('ckAlt').open = false; $('ckAltS').style.display = ''; $('ckWa').textContent = 'Pedir el QR por WhatsApp';
+      var b = $('ckCard'); b.hidden = false; $('ckNote').hidden = false;
+      $('ckWa').className = 'btn ghost';
       b.onclick = function () {
         var sl = $('ckLink').checked ? slugVal() : '';
         if ($('ckLink').checked && sl.length < 3) return err('Escribe el nombre de tu enlace (mínimo 3 letras o números).');
