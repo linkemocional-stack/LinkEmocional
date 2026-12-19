@@ -83,3 +83,5 @@
   #bCreate .mi{display:none}
 }
 [hidden]{display:none!important}
+#bPay .mb{display:none}
+@media(max-width:600px){#bPay .mb{display:inline}}
