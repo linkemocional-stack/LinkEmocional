@@ -43,7 +43,6 @@ module.exports = L.wrap(async function (req, res) {
     let config;
     if (tpl.kind === 'power') {
       config = L.sanitizePower(tpl, body.config);
-      if (!row.is_permanent) config = L.trialClampPower(config);
     } else {
       config = L.sanitizeConfig(tpl, body.config);
       if (!row.is_permanent) config = L.trialClamp(tpl, config);   // prueba: máx. 3 fotos y sin música propia

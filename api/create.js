@@ -9,18 +9,17 @@ module.exports = L.wrap(async function (req, res) {
   const tpl = L.templateBySlug(String(b.slug || ''));
   if (!tpl) throw new L.HttpError(400, 'bad_template', 'Ese diseño no existe.');
   const isPower = tpl.kind === 'power';
-  const config = isPower ? L.trialClampPower(L.sanitizePower(tpl, b.config))
+  const config = isPower ? L.sanitizePower(tpl, b.config)   // Pro: sin prueba gratis, todas las fotos desde el inicio
     : L.trialClamp(tpl, L.sanitizeConfig(tpl, b.config));   // prueba: máx. 3 fotos y sin música propia
 
   const user = await L.getUser(req);
   const ip = L.ipHash(req);
 
-  if (isPower) {   // producto Pro: pide cuenta y no gasta el cupo de páginas gratis (máx. 2 sin pagar a la vez)
+  if (isPower) {   // producto Pro: pide cuenta, no gasta el cupo gratis y no se activa hasta pagar (máx. 3 pendientes de pago)
     if (!user) throw new L.HttpError(401, 'auth', 'Inicia sesión para guardar tu creación.', { needLogin: true });
     if (!L.isAdmin(user)) {
-      const open = await L.db('GET', 'paginas?select=id&owner=eq.' + user.id + '&is_permanent=eq.false&expires_at=gt.' +
-        L.q(new Date().toISOString()) + '&plantilla=in.(calendario-pro,power-link)&limit=5');
-      if (open && open.length >= 2) throw new L.HttpError(429, 'limit', 'Ya tienes 2 creaciones Pro en prueba. Haz permanente una o espera a que venza.');
+      const open = await L.db('GET', 'paginas?select=id&owner=eq.' + user.id + '&is_permanent=eq.false&plantilla=in.(calendario-pro,power-link)&limit=5');
+      if (open && open.length >= 3) throw new L.HttpError(429, 'limit', 'Ya tienes 3 creaciones Pro pendientes de pago. Activa una o bórrala desde Mis páginas.');
     }
   }
   const qt = isPower ? { remaining: null } : await L.quota(req, user);
@@ -45,7 +44,7 @@ module.exports = L.wrap(async function (req, res) {
     guest: !user,
     edit_key: L.randomKey(),
     is_permanent: false,
-    expires_at: new Date(Date.now() + L.FREE_HOURS * 3600 * 1000).toISOString()
+    expires_at: new Date(Date.now() + (isPower ? -1000 : L.FREE_HOURS * 3600 * 1000)).toISOString()   // Pro: inactiva hasta pagar
   };
   let out;
   try {
