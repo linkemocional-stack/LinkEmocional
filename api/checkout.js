@@ -10,7 +10,7 @@ const KEY = process.env.DODO_API_KEY || '';
 const PRODUCT = process.env.DODO_PRODUCT_ID || '';
 const HOST = (process.env.DODO_ENV || 'live') === 'test' ? 'https://test.dodopayments.com' : 'https://live.dodopayments.com';
 const LINK_ALONE = 1.49;    // enlace con tu nombre, solo
-const LINK_COMBO = 0.99;    // enlace con tu nombre junto con la página
+const LINK_COMBO = 0;       // enlace con tu nombre: incluido gratis junto con la página
 const SLUG_RE = /^[a-z0-9_-]{3,32}$/;
 const RESERVED = ['api', 'admin', 'crear', 'listo', 'login', 'p', 's', 'mis-paginas', 'terminos', 'privacidad', 'reembolsos'];
 
