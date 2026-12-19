@@ -70,7 +70,7 @@
 @media(max-width:600px){#bDraft{padding:15px 14px}#bDraft i{display:none}}
 .draft a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:0;width:auto}
 .bar .btn{white-space:nowrap}
-@media(max-width:600px){#bBack .lb{display:none}#bBack{padding:15px 16px}}
+@media(max-width:600px){#bBack .lb,#bPay .lb,#bDraft span{display:none}#bBack,#bDraft{padding:15px 0!important;width:48px!important;min-width:0!important;flex:0 0 48px!important}#bPay{padding:15px 12px}.bar{gap:8px}.bar #bCreate{white-space:nowrap;padding-left:10px;padding-right:10px}}
 
 /* barra inferior: alineada al contenido y sin cortes */
 #bDraft i{font-style:normal}
