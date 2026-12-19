@@ -668,5 +668,6 @@ window.addEventListener('resize',function(){if(window.innerWidth>860)set(false)}
 })();
 </script>
 <script>fetch('templates.json').then(function(r){return r.json()}).then(function(d){d.templates.forEach(function(t){if(t.kind!=='power')return;var e=document.querySelector('[data-pro="'+t.slug+'"]');if(e&&window.LE&&LE.price)e.textContent=LE.price(t.price).usd})}).catch(function(){})</script>
+<script src="linky-data.js"></script><script src="linky-faq.js"></script><script src="linky.js" defer></script>
 </body>
 </html>
