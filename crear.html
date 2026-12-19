@@ -616,8 +616,8 @@
     });
     /* enlace con tu nombre: disponible en todos los diseños */
     var lg = h('details', 'grp'), lb = h('div', 'body');
-    lg.appendChild(h('summary', '', 'Enlace con tu nombre <span class="gst prem">Gratis</span>'));
-    lb.appendChild(h('p', 'muted', 'Cambia el enlace largo por uno corto y fácil de decir, por ejemplo <b>' + E(location.host) + '/s/tu-nombre</b>. ' + (PERM ? 'Es gratis: elígelo y listo.' : 'Es <b>gratis</b> al hacer permanente tu página.')));
+    lg.appendChild(h('summary', '', 'Enlace con tu nombre' + (PERM ? '' : ' <span class="gst prem">Premium</span>')));
+    lb.appendChild(h('p', 'muted', 'Cambia el enlace largo por uno corto y fácil de decir, por ejemplo <b>' + E(location.host) + '/s/tu-nombre</b>. ' + (PERM ? 'Elígelo y listo, ya está incluido en tu página.' : 'Se activa al hacer permanente tu página, sin costo extra.')));
     var lr = h('div', 'slugrow'); lr.appendChild(h('span', 'mono', '/s/'));
     var li = h('input', 'in'); li.maxLength = 32; li.placeholder = 'tu-nombre'; li.setAttribute('autocapitalize', 'off'); li.spellcheck = false;
     li.oninput = function () { li.value = li.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''); };

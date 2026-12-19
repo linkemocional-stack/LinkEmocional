@@ -74,12 +74,12 @@
 
       '<section class="card center" id="cdCard"></section>' +
 
-      '<section class="card"><h2>🔗 Enlace personalizado <span class="chip">GRATIS</span></h2>' +
+      '<section class="card"><h2>🔗 Enlace personalizado' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
         (customUrl
           ? '<p class="hint">Tu enlace personalizado está activo.</p>'
           : '<p class="hint">Elige un nombre fácil de recordar, por ejemplo <span class="mono">/s/ParaMiAmor</span>.</p>' +
             '<div class="linkrow"><span class="mono muted" style="flex:none">/s/</span><input class="in" id="slug" maxlength="32" placeholder="tu-nombre" autocapitalize="off" autocomplete="off"></div>' +
-            '<p class="hint" style="margin:8px 0 12px">' + (perm ? 'Es gratis: escribe el nombre que quieras y listo.' : 'Es gratis al hacer permanente tu página: lo eliges en el pago.') + '</p>' +
+            '<p class="hint" style="margin:8px 0 12px">' + (perm ? 'Escribe el nombre que quieras y listo, ya está incluido.' : 'Se activa al hacer permanente tu página, sin costo extra: lo eliges en el pago.') + '</p>' +
             '<button class="btn ghost" id="bSlug">Lo quiero</button>') + '</section>';
 
     // QR
