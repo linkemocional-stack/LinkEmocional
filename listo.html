@@ -79,7 +79,7 @@
           ? '<p class="hint">Tu enlace personalizado está activo.</p>'
           : '<p class="hint">Elige un nombre fácil de recordar, por ejemplo <span class="mono">/s/ParaMiAmor</span>.</p>' +
             '<div class="linkrow"><span class="mono muted" style="flex:none">/s/</span><input class="in" id="slug" maxlength="32" placeholder="tu-nombre" autocapitalize="off" autocomplete="off"></div>' +
-            '<p class="hint" style="margin:8px 0 12px">Se activa por WhatsApp · ' + P.usd + ' · ' + P.bob + '</p>' +
+            '<p class="hint" style="margin:8px 0 12px">Gratis al hacer permanente tu página (después cuesta ' + P.usd + ' · ' + P.bob + ').</p>' +
             '<button class="btn ghost" id="bSlug">Lo quiero</button>') + '</section>';
 
     // QR
@@ -143,7 +143,7 @@
     c.innerHTML = '<div class="ring" id="ring"><svg viewBox="0 0 160 160"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd6e8"/><stop offset=".6" stop-color="#8b6ff0"/><stop offset="1" stop-color="#ff7ab8"/></linearGradient></defs>' +
       '<circle class="tr" cx="80" cy="80" r="70" fill="none" stroke-width="9"/><circle class="pg" id="pg" cx="80" cy="80" r="70" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="0"/></svg>' +
       '<div class="mid"><small>Expira en</small><b id="hms">--:--:--</b></div></div>' +
-      '<p class="hint" style="margin:0 0 14px">Después de ese tiempo, quien abra el enlace verá una página expirada. Hazla permanente y se queda para siempre.</p>' +
+      '<p class="hint" style="margin:0 0 14px"><b>Es gratis 16 horas.</b> Hazla permanente para que no expire; además eliges tu enlace con tu nombre gratis.</p>' +
       '<button class="btn" id="bPerm">💫 Hacer permanente</button>';
     $('bPerm').onclick = function () { LE.openPermanent({ id: id, url: url, expired: false, price: info.price, name: info.template_name }); };
     function tick() {
@@ -157,7 +157,13 @@
     tick(); timer = setInterval(tick, 1000);
   }
 
-  load().then(function () { render(); }, function (e) { fail(e.message); });
+  load().then(function () {
+    render();
+    if (qs.get('pagar') === '1') {
+      try { history.replaceState(null, '', location.pathname + '?id=' + id); } catch (e) { }
+      var bp = $('bPerm'); if (info.state !== 'permanent' && bp) setTimeout(function () { bp.click(); }, 350);
+    }
+  }, function (e) { fail(e.message); });
 })();
 </script>
 <script src="theme.js"></script>

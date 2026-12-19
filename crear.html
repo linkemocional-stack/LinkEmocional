@@ -59,6 +59,7 @@
 <div class="bar hidden" id="bar">
   <button class="btn ghost" id="bBack">← Diseños</button>
   <button class="btn ghost" id="bDraft" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Guardar <i>borrador</i></span></button>
+  <button class="btn ghost" id="bPay" type="button" hidden>💫 <span class="lb">Crear y </span>pagar</button>
   <button class="btn" id="bCreate">✨ <span>Crear <span class="mi">mi </span>página</span></button>
 </div>
 
@@ -753,6 +754,7 @@
       ? 'Los cambios se guardan en el mismo enlace.'
       : 'Completa tus datos y mira cómo queda. Es gratis por ' + (LE.cfg.FREE_HOURS || 16) + ' horas; para dejarla para siempre cuesta <b>' +
         LE.price(tpl.price).usd + ' · ' + LE.price(tpl.price).bob + '</b>, el mismo precio del catálogo. La prueba incluye hasta 3 fotos; tu propia música y más fotos se activan al hacerla permanente.';
+    $('bPay').hidden = !!(editId || EMBED || !(Number(tpl.price) > 0));
     $('bCreate').innerHTML = editId ? '💾 Guardar cambios' : '✨ <span>Crear <span class="mi">mi </span>página</span>';
     if (EMBED) { PERM = true; $('bCreate').innerHTML = '✔ Guardar escena'; $('bBack').innerHTML = '✕<span class="lb"> Cancelar</span>'; $('bDraft').hidden = true; var _s = $('edSub'); _s.textContent = 'Personaliza este diseño. Al guardar vuelve a tu ' + (qs.get('prod') === 'calendario' ? 'calendario' : 'Power Link') + '.'; $('edTitle').innerHTML = tpl.emoji + ' ' + E(EMB_LABEL || tpl.name); }
     else $('bBack').innerHTML = '←<span class="lb"> ' + (editId ? 'Volver' : 'Diseños') + '</span>'; $('bBack').setAttribute('aria-label', editId ? 'Volver' : 'Diseños'); if (!EMBED) $('bDraft').hidden = !!editId;
@@ -777,15 +779,15 @@
     if (editId) location.href = 'listo.html?id=' + editId; else showPick();
   };
 
-  function doCreate() {
-    var b = $('bCreate'), txt = b.textContent;
+  function doCreate(pay) {
+    var b = pay ? $('bPay') : $('bCreate'), txt = b.textContent;
     b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Creando…';
     var req = editId
       ? LE.api('/api/page?id=' + editId, { method: 'PUT', body: { config: cfg }, editKey: LE.editKey(editId) }).then(function () { return { id: editId }; })
       : LE.api('/api/create', { method: 'POST', body: { slug: tpl.slug, config: cfg } }).then(function (d) { LE.remember(d.id, d.edit_key); return d; });
     req.then(function (d) {
       try { localStorage.removeItem('le_draft'); } catch (e) { }
-      location.href = 'listo.html?id=' + d.id;
+      location.href = 'listo.html?id=' + d.id + (pay ? '&pagar=1' : '');
     }).catch(function (e) {
       if (e.data && e.data.needLogin) {
         saveDraft();
@@ -796,6 +798,7 @@
       b.disabled = false; b.textContent = txt;
     });
   }
+  $('bPay').onclick = function () { doCreate(true); };
   $('bCreate').onclick = function () {
     if (EMBED) { parent.postMessage({ type: 'le-scene-save', cfg: cfg }, location.origin); return; }
     var st = progressState();
