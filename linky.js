@@ -116,7 +116,7 @@
       var C = window.LE_CONFIG || {};
       if (a.indexOf('{{precios}}') >= 0) {
         var N = C.NIVELES || [], l = N.map(function (n) { return '- **' + n.nombre + '**: desde ' + fmtPrice(n.min); }).join('\n');
-        a = 'Los precios son **únicos** (sin mensualidad) y dependen del diseño:\n' + (l || '- Mira la sección [Planes](index.html#planes)') + '\n\nEl enlace con tu nombre es un extra de ' + fmtPrice(C.ENLACE_COMBO_USD || .99) + ' junto con un diseño. Todos los precios se ven en dólares y en bolivianos en [Planes](index.html#planes).';
+        a = 'Los precios son **únicos** (sin mensualidad) y dependen del diseño:\n' + (l || '- Mira la sección [Planes](index.html#planes)') + '\n\nEl **enlace con tu nombre es gratis** al hacer permanente tu página. Todos los precios se ven en dólares y en bolivianos en [Planes](index.html#planes).';
       }
       if (a.indexOf('{{preciospro}}') >= 0) {
         var cal = tplBy('calendario-pro'), pw = tplBy('power-link');

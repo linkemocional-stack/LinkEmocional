@@ -26,7 +26,7 @@ D.faq = [
  a:"Los niveles dependen del diseño:\n- **Esencial**: diseños sencillos y bonitos, ideales para un mensaje rápido.\n- **Especial**: más animaciones y detalles.\n- **Pro**: los más completos, con 3D, más efectos y más cosas para personalizar.\n\nEl nivel de cada diseño lo ves en el catálogo. Todos incluyen editor, y el precio es único.",
  chips:["Cuánto cuesta","¿Qué diseño elijo?"]},
 {id:"enlace-nombre",k:"enlace personalizado link con mi nombre url corto nombre en el enlace direccion slug",
- a:"Puedes tener un enlace con tu nombre, por ejemplo `/s/para-ana`, en lugar de uno con números. Se agrega como extra al crear tu página y queda más bonito para compartir.",
+ a:"Puedes tener un enlace con tu nombre, por ejemplo `/s/para-ana`, en lugar de uno con números. Es **gratis** al hacer permanente tu página: lo eliges en el momento del pago y queda más bonito para compartir.",
  chips:["Cuánto cuesta","Cómo comparto"]},
 {id:"compartir",k:"compartir enviar mandar enlace whatsapp instagram link como comparto como envio copiar",
  a:"Cuando creas tu página te sale la pantalla de «¡Lista!» con tu enlace. Ahí puedes **copiarlo** o enviarlo directo por **WhatsApp**. Funciona en cualquier celular, sin instalar nada.\n\nTip: mándalo con una frase misteriosa tipo «abre esto cuando estés solo o sola» para que se emocione más.",

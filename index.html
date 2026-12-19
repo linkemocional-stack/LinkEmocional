@@ -289,7 +289,7 @@ set('lpLink',Number(lk).toFixed(2));set('lpLinkBs','≈ Bs '+(lk*fx).toFixed(2))
 <div class="pz-bar" aria-hidden="true"><svg class="ic"><use href="#i-link"/></svg><span class="pz-dom">link-emocional.vercel.app/s/</span><b id="pzTyped"></b><span class="pz-caret"></span><span class="pz-ok" id="pzOk">Disponible</span></div>
 <ul class="pz-bl"><li>Se escribe y se dicta fácil por WhatsApp o en persona</li><li>Queda bonito en el QR y en tus historias</li><li>Elige el nombre que quieras mientras esté libre</li></ul>
 <div class="pz-lab">Ideas de nombres</div><div class="pz-ideas"><span>/mi-familia</span><span>/te-amo-sofi</span><span>/nuestro-dia</span><span>/para-ti</span><span>/feliz-cumple-ana</span></div>
-<div class="pz-lp"><s id="pzLinkOld">Bs 10</s><strong id="pzLinkNew">Bs 5</strong><small>si lo pides junto con tu diseño</small></div>
+<div class="pz-lp"><s id="pzLinkOld">Bs 10</s><strong id="pzLinkNew">Bs 5</strong><small>incluido con tu página permanente</small></div>
 </div>
 <div class="pz-card b pz-calc" id="pzCalcCard">
 <span class="pz-ib"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span>
@@ -443,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('pzCN').innerHTML = tiers.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === sel) + '">' + esc(x.n.nombre) + '</button>'; }).join('');
     $('pzPacks').innerHTML = PACKS.map(function (p) { return '<button type="button" data-n="' + p.n + '" aria-pressed="' + (qty === p.n) + '">' + esc(p.nombre) + '<em>−' + p.off + '%</em></button>'; }).join('');
     $('pzQ').textContent = qty;
-    $('pzCLtxt').textContent = 'Con enlace con tu nombre en cada una (+' + main(perLink) + ' c/u)';
+    $('pzCLtxt').textContent = perLink > 0 ? 'Con enlace con tu nombre en cada una (+' + main(perLink) + ' c/u)' : 'Con enlace con tu nombre en cada una (incluido gratis)';
     var base = t.avg * qty, linkTot = withLink ? perLink * qty : 0;
     var sub = base + linkTot, tot = base * (1 - d / 100) + linkTot;
     var saved = sub - tot;
@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderLink() {
-    $('pzLinkOld').textContent = main(LINK); $('pzLinkNew').textContent = main(COMBO);
+    $('pzLinkOld').textContent = main(LINK); $('pzLinkNew').textContent = COMBO > 0 ? main(COMBO) : 'Gratis';
   }
 
   function renderEarn() {

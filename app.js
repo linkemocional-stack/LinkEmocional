@@ -1,7 +1,7 @@
 /* Link Emocional — app.js (utilidades compartidas de las pantallas nuevas) */
 (function () {
   var C = window.LE_CONFIG || {};
-  C.PRECIO_ENLACE_USD = 1.49; C.ENLACE_COMBO_USD = 0.99; C.PROMO_TIKTOK = false; C.PROMO_REFERIDOS = false;   /* precios vigentes (anulan valores viejos de config.js) */
+  C.PRECIO_ENLACE_USD = 1.49; C.ENLACE_COMBO_USD = 0; C.PROMO_TIKTOK = false; C.PROMO_REFERIDOS = false;   /* precios vigentes (anulan valores viejos de config.js) */
   var LE = window.LE = { cfg: C };
 
   /* ---------- fondo de estrellas (igual que el sitio) ---------- */
@@ -217,7 +217,7 @@
     function render() {
       var on = $('ckLink').checked, tot = linkOnly ? LINK_ALONE : base + (on ? COMBO : 0), a = money(base), t = money(tot);
       $('ckBase').textContent = a.usd; $('ckBaseB').textContent = a.bob;
-      $('ckLinkP').textContent = '+' + money(COMBO).usd + ' (después costaría ' + money(C.PRECIO_ENLACE_USD || 0.99).usd + ')';
+      $('ckLinkP').textContent = COMBO > 0 ? '+' + money(COMBO).usd + ' (después costaría ' + money(C.PRECIO_ENLACE_USD || 0.99).usd + ')' : 'Incluido gratis con tu página';
       $('ckSlugRow').hidden = !on;
       $('ckTot').textContent = t.usd; $('ckTotB').textContent = t.bob + ' · referencia';
       var sl = on ? slugVal() : '';
