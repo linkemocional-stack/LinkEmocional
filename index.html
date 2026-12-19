@@ -122,8 +122,8 @@
 <h2>Experiencias <em>Pro</em></h2>
 <p class="lp-sub">Para cuando una sola página se queda corta. Armas una experiencia completa uniendo varios diseños de Link Emocional, cada uno personalizado por ti.</p>
 <div class="pro-grid">
-<a class="pro-card" href="estudio.html?t=calendario-pro"><span class="pro-em">🎁</span><b>Calendario Pro</b><span class="pro-d">Un calendario donde cada día abre un diseño distinto: un jardín, un cielo de farolillos, una carta. Se abren cuando tú quieras o en su fecha.</span><span class="pro-f"><em data-pro="calendario-pro">Desde $12.99</em><i>Crear calendario →</i></span></a>
-<a class="pro-card" href="estudio.html?t=power-link"><span class="pro-em">⚡</span><b>Power Link</b><span class="pro-d">Tu propia presentación: eliges y ordenas hasta 12 diseños, los personalizas uno por uno y los une una sola experiencia con música y mensaje final.</span><span class="pro-f"><em data-pro="power-link">Desde $19.99</em><i>Crear Power Link →</i></span></a>
+<a class="pro-card" href="estudio.html?t=calendario-pro"><span class="pro-vis cal" aria-hidden="true"><i>1</i><i>2</i><i class="o"></i><i>4</i><i>5</i><i class="o"></i><i>7</i><i>8</i></span><b>Calendario Pro</b><span class="pro-d">Hasta 31 puertas y detrás de cada una un diseño distinto de Link Emocional, personalizado por ti. Se abren cuando quieras o en su fecha.</span><ul class="pro-l"><li>Cada día es un diseño completo</li><li>Apertura libre o por fecha</li><li>Música y carta final</li></ul><span class="pro-f"><em data-pro="calendario-pro">$14.99</em><i>Armar mi calendario →</i></span></a>
+<a class="pro-card" href="estudio.html?t=power-link"><span class="pro-vis pow" aria-hidden="true"><i></i><i></i><i></i></span><b>Power Link</b><span class="pro-d">Tu experiencia armada escena por escena, como una presentación. Diseña desde cero con el editor libre (textos, fotos, stickers y animaciones que tú acomodas) o combina cualquiera de nuestros diseños.</span><ul class="pro-l"><li>Editor libre: arrastra, gira y anima</li><li>Hasta 12 escenas en el orden que quieras</li><li>Un solo enlace, con música y mensaje final</li></ul><span class="pro-f"><em data-pro="power-link">$19.99</em><i>Crear mi Power Link →</i></span></a>
 </div></div></section>
 <section class="lp-sec" id="precios"><div class="lp-in"><div class="pz-teaser">
 <div><h2>Precios que <em>no te duelen</em></h2>
@@ -667,6 +667,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 window.addEventListener('resize',function(){if(window.innerWidth>860)set(false)});
 })();
 </script>
-<script>fetch('templates.json').then(function(r){return r.json()}).then(function(d){d.templates.forEach(function(t){if(t.kind!=='power')return;var e=document.querySelector('[data-pro="'+t.slug+'"]');if(e&&window.LE&&LE.price)e.textContent='Desde '+LE.price(t.price).usd})}).catch(function(){})</script>
+<script>fetch('templates.json').then(function(r){return r.json()}).then(function(d){d.templates.forEach(function(t){if(t.kind!=='power')return;var e=document.querySelector('[data-pro="'+t.slug+'"]');if(e&&window.LE&&LE.price)e.textContent=LE.price(t.price).usd})}).catch(function(){})</script>
 </body>
 </html>

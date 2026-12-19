@@ -891,7 +891,7 @@
      ]
     }
    ],
-   "order": -1.0
+   "order": -5.0
   },
   {
    "slug": "nuestro-mundo",
@@ -1464,7 +1464,7 @@
      ]
     }
    ],
-   "order": -0.99
+   "order": -4.9
   },
   {
    "slug": "rosa-imperial",
@@ -1830,7 +1830,7 @@
      ]
     }
    ],
-   "order": -0.98
+   "order": -4.7
   },
   {
    "slug": "teleferico-hasta-ti",
@@ -2071,7 +2071,7 @@
      ]
     }
    ],
-   "order": -0.97
+   "order": -4.6
   },
   {
    "slug": "nuestra-pelicula",
@@ -2392,7 +2392,7 @@
      ]
     }
    ],
-   "order": -0.96
+   "order": -4.4
   },
   {
    "slug": "nuestro-arbolito",
@@ -3135,7 +3135,7 @@
      ]
     }
    ],
-   "order": -0.95
+   "order": -4.3
   },
   {
    "slug": "todo-me-lleva-a-ti",
@@ -3401,7 +3401,7 @@
      ]
     }
    ],
-   "order": -0.94
+   "order": -4.1
   },
   {
    "slug": "la-casita-que-vamos-a-tener",
@@ -3876,7 +3876,7 @@
      ]
     }
    ],
-   "order": -0.93
+   "order": -4.0
   },
   {
    "slug": "el-universo-que-hice-para-ti",
@@ -4118,7 +4118,7 @@
      ]
     }
    ],
-   "order": -0.92
+   "order": -3.9
   },
   {
    "slug": "nuestro-acuario",
@@ -4921,7 +4921,7 @@
      ]
     }
    ],
-   "order": -0.91
+   "order": -3.7
   },
   {
    "slug": "nuestro-tren",
@@ -5722,7 +5722,7 @@
      ]
     }
    ],
-   "order": -0.9
+   "order": -3.6
   },
   {
    "slug": "la-feria-de-nosotros",
@@ -5877,7 +5877,7 @@
      ]
     }
    ],
-   "order": -0.89
+   "order": -3.5
   },
   {
    "slug": "el-hilo-rojo",
@@ -6255,7 +6255,7 @@
      ]
     }
    ],
-   "order": -0.88
+   "order": -3.3
   },
   {
    "slug": "aventura-8bits",
@@ -6455,7 +6455,7 @@
      ]
     }
    ],
-   "order": -0.87
+   "order": -3.2
   },
   {
    "slug": "premios-de-amor",
@@ -6764,7 +6764,7 @@
      ]
     }
    ],
-   "order": -0.86
+   "order": -3.1
   },
   {
    "slug": "el-rio-de-nosotros",
@@ -7011,7 +7011,7 @@
      ]
     }
    ],
-   "order": -0.85
+   "order": -3.0
   },
   {
    "slug": "el-libro-de-nosotros",
@@ -7253,7 +7253,7 @@
      ]
     }
    ],
-   "order": -0.84
+   "order": -2.8
   },
   {
    "slug": "nuestra-casita",
@@ -8021,7 +8021,7 @@
      ]
     }
    ],
-   "order": -0.83
+   "order": -2.7
   },
   {
    "slug": "el-libro-que-cobra-vida",
@@ -8228,7 +8228,7 @@
      ]
     }
    ],
-   "order": -0.82
+   "order": -2.6
   },
   {
    "slug": "el-estreno",
@@ -8551,7 +8551,7 @@
      ]
     }
    ],
-   "order": -0.81
+   "order": -2.5
   },
   {
    "slug": "nuestro-planeta",
@@ -8685,7 +8685,7 @@
      ]
     }
    ],
-   "order": -0.8
+   "order": -2.4
   },
   {
    "slug": "nuestra-bola-de-cristal",
@@ -8835,7 +8835,7 @@
      ]
     }
    ],
-   "order": -0.79
+   "order": -2.2
   },
   {
    "slug": "noticiero-del-amor",
@@ -9154,7 +9154,7 @@
      ]
     }
    ],
-   "order": -0.78
+   "order": -2.1
   },
   {
    "slug": "nuestra-bola-de-nieve",
@@ -9931,7 +9931,7 @@
      ]
     }
    ],
-   "order": -0.77
+   "order": -2.0
   },
   {
    "slug": "calendario-de-sorpresas",
@@ -10167,7 +10167,7 @@
      ]
     }
    ],
-   "order": -0.76
+   "order": -1.9
   },
   {
    "slug": "pinta-nuestro-mundo",
@@ -10296,7 +10296,7 @@
      ]
     }
    ],
-   "order": -0.75
+   "order": -1.8
   },
   {
    "slug": "nuestra-reaccion-en-cadena",
@@ -11050,7 +11050,7 @@
      ]
     }
    ],
-   "order": -0.74
+   "order": -1.7
   },
   {
    "slug": "nuestro-libro-popup",
@@ -11858,7 +11858,7 @@
      ]
     }
    ],
-   "order": -0.73
+   "order": -1.5
   },
   {
    "slug": "hecho-de-nosotros",
@@ -12096,7 +12096,7 @@
      ]
     }
    ],
-   "order": -0.72
+   "order": -1.4
   },
   {
    "slug": "te-dibuje-el-cielo",
@@ -12412,7 +12412,7 @@
      ]
     }
    ],
-   "order": -0.71
+   "order": -1.3
   },
   {
    "slug": "la-pocion",
@@ -12758,7 +12758,7 @@
      ]
     }
    ],
-   "order": -0.7
+   "order": -1.2
   },
   {
    "slug": "mi-faro",
@@ -13023,7 +13023,7 @@
      ]
     }
    ],
-   "order": -0.69
+   "order": -1.1
   },
   {
    "slug": "llueve-pienso-en-ti",
@@ -13458,7 +13458,7 @@
      ]
     }
    ],
-   "order": -0.68
+   "order": -0.9
   },
   {
    "slug": "caso-abierto",
@@ -13750,7 +13750,7 @@
      ]
     }
    ],
-   "order": -0.67
+   "order": -0.8
   },
   {
    "slug": "tren-hasta-ti",
@@ -13890,7 +13890,7 @@
      ]
     }
    ],
-   "order": -0.66
+   "order": -0.7
   },
   {
    "slug": "atrapa-mi-corazon",
@@ -14290,7 +14290,7 @@
      ]
     }
    ],
-   "order": -0.65
+   "order": -0.6
   },
   {
    "slug": "avion-de-papel",
@@ -14466,7 +14466,7 @@
      ]
     }
    ],
-   "order": -0.64
+   "order": -0.5
   },
   {
    "slug": "amanecer-en-la-colina",
@@ -14694,7 +14694,7 @@
      ]
     }
    ],
-   "order": -0.63
+   "order": -0.4
   },
   {
    "slug": "contigo-amanece",
@@ -14863,7 +14863,7 @@
      ]
     }
    ],
-   "order": -0.62
+   "order": -0.3
   },
   {
    "slug": "rosa-cristal-pro",
@@ -15170,7 +15170,7 @@
      ]
     }
    ],
-   "order": -0.61
+   "order": -0.2
   },
   {
    "slug": "girasol-eterno-pro",
@@ -15485,7 +15485,7 @@
      ]
     }
    ],
-   "order": -0.6
+   "order": -0.1
   },
   {
    "slug": "mariposa-infinita-pro",
@@ -15773,7 +15773,7 @@
      ]
     }
    ],
-   "order": -0.59
+   "order": 0.0
   },
   {
    "slug": "flores-amarillas-pro",
@@ -15976,7 +15976,7 @@
      ]
     }
    ],
-   "order": -0.58
+   "order": 0.1
   },
   {
    "slug": "corazon-galactico-pro",
@@ -16162,7 +16162,7 @@
      ]
     }
    ],
-   "order": -0.57
+   "order": 0.2
   },
   {
    "slug": "constelacion-amor-pro",
@@ -16450,7 +16450,7 @@
      ]
     }
    ],
-   "order": -0.56
+   "order": 0.3
   },
   {
    "slug": "rosa-eterna-ultra",
@@ -16816,7 +16816,7 @@
      ]
     }
    ],
-   "order": -0.55
+   "order": 0.4
   },
   {
    "slug": "linternas-deseo-pro",
@@ -17107,7 +17107,7 @@
      ]
     }
    ],
-   "order": -0.54
+   "order": 0.5
   },
   {
    "slug": "medusa-bio",
@@ -17421,7 +17421,7 @@
      ]
     }
    ],
-   "order": -0.53
+   "order": 0.6
   },
   {
    "slug": "rosa-eterna-pro",
@@ -17725,7 +17725,7 @@
      ]
     }
    ],
-   "order": -0.52
+   "order": 0.7
   },
   {
    "slug": "galaxia-rosa-roja",
@@ -17860,7 +17860,7 @@
      ]
     }
    ],
-   "order": -0.51
+   "order": 0.8
   },
   {
    "slug": "cosmos-pro",
@@ -18085,7 +18085,7 @@
      ]
     }
    ],
-   "order": -0.5
+   "order": 0.9
   },
   {
    "slug": "anniversary-times",
@@ -18383,7 +18383,7 @@
      ]
     }
    ],
-   "order": -0.49
+   "order": 1.0
   },
   {
    "slug": "rosa",
@@ -18534,7 +18534,7 @@
      ]
     }
    ],
-   "order": -0.48
+   "order": 1.1
   },
   {
    "slug": "saturno",
@@ -18689,7 +18689,7 @@
      ]
     }
    ],
-   "order": -0.47
+   "order": 1.2
   },
   {
    "slug": "constelacion",
@@ -18787,7 +18787,7 @@
      ]
     }
    ],
-   "order": -0.46
+   "order": 1.3
   },
   {
    "slug": "nuestro-cielo",
@@ -18937,7 +18937,7 @@
      ]
     }
    ],
-   "order": -0.45
+   "order": 1.4
   },
   {
    "slug": "nuestra-historia",
@@ -19321,7 +19321,7 @@
      ]
     }
    ],
-   "order": -0.44
+   "order": 1.5
   },
   {
    "slug": "nuestro-aniversario",
@@ -19450,7 +19450,7 @@
      ]
     }
    ],
-   "order": -0.43
+   "order": 1.6
   },
   {
    "slug": "fenix",
@@ -19600,7 +19600,7 @@
      ]
     }
    ],
-   "order": -0.42
+   "order": 1.7
   },
   {
    "slug": "luciernagas",
@@ -19688,7 +19688,7 @@
      ]
     }
    ],
-   "order": -0.41
+   "order": 1.8
   },
   {
    "slug": "regalo-caja-carrusel",
@@ -19811,7 +19811,7 @@
      ]
     }
    ],
-   "order": -0.4
+   "order": 1.9
   },
   {
    "slug": "ventana-lluvia",
@@ -19927,7 +19927,7 @@
      ]
     }
    ],
-   "order": -0.39
+   "order": 2.0
   },
   {
    "slug": "caja",
@@ -20077,7 +20077,7 @@
      ]
     }
    ],
-   "order": -0.38
+   "order": 2.1
   },
   {
    "slug": "maquina-amor",
@@ -20270,7 +20270,7 @@
      ]
     }
    ],
-   "order": -0.37
+   "order": 2.2
   },
   {
    "slug": "cielo-farolillos",
@@ -20348,7 +20348,7 @@
      ]
     }
    ],
-   "order": -0.36
+   "order": 2.3
   },
   {
    "slug": "buzon-cartas",
@@ -20438,7 +20438,7 @@
      ]
     }
    ],
-   "order": -0.35
+   "order": 2.4
   },
   {
    "slug": "frasco-razones",
@@ -20505,7 +20505,7 @@
      ]
     }
    ],
-   "order": -0.34
+   "order": 2.5
   },
   {
    "slug": "capsula-tiempo",
@@ -20604,7 +20604,7 @@
      ]
     }
    ],
-   "order": -0.33
+   "order": 2.6
   },
   {
    "slug": "flores",
@@ -20653,7 +20653,7 @@
      ]
     }
    ],
-   "order": -0.32
+   "order": 2.7
   },
   {
    "slug": "tendedero-recuerdos",
@@ -20760,7 +20760,7 @@
      ]
     }
    ],
-   "order": -0.31
+   "order": 2.8
   },
   {
    "slug": "ventana-magica",
@@ -20885,7 +20885,7 @@
      ]
     }
    ],
-   "order": -0.3
+   "order": 2.9
   },
   {
    "slug": "arbol-amor",
@@ -21024,7 +21024,7 @@
      ]
     }
    ],
-   "order": -0.29
+   "order": 3.0
   },
   {
    "slug": "cumple-soplar",
@@ -21111,7 +21111,7 @@
      ]
     }
    ],
-   "order": -0.28
+   "order": 3.1
   },
   {
    "slug": "corazon-cristal-pro",
@@ -21424,7 +21424,7 @@
      ]
     }
    ],
-   "order": 0.45
+   "order": 3.8
   },
   {
    "slug": "nuestra-constelacion",
@@ -21591,7 +21591,7 @@
      ]
     }
    ],
-   "order": 999.0
+   "order": 3.9
   },
   {
    "slug": "calendario-magico",
@@ -21952,7 +21952,7 @@
      ]
     }
    ],
-   "order": -1.2
+   "order": -1.0
   },
   {
    "slug": "lienzo-link",
@@ -22197,7 +22197,7 @@
      ]
     }
    ],
-   "order": -1.3
+   "order": -2.9
   },
   {
    "slug": "nuestro-cine",
@@ -23277,7 +23277,7 @@
      ]
     }
    ],
-   "order": -1.9
+   "order": -4.8
   },
   {
    "slug": "nuestros-farolillos",
@@ -24048,7 +24048,7 @@
      ]
     }
    ],
-   "order": -1.8499999999999999
+   "order": -3.8
   },
   {
    "slug": "nuestro-chat",
@@ -25420,7 +25420,7 @@
      ]
     }
    ],
-   "order": -1.7999999999999998
+   "order": -4.2
   },
   {
    "slug": "nuestro-futuro",
@@ -25753,7 +25753,7 @@
      ]
     }
    ],
-   "order": -1.75
+   "order": -3.4
   },
   {
    "slug": "nuestra-playlist",
@@ -26045,7 +26045,7 @@
      ]
     }
    ],
-   "order": -1.7
+   "order": -2.3
   },
   {
    "slug": "ultima-hora-te-amo",
@@ -26388,7 +26388,7 @@
      ]
     }
    ],
-   "order": -1.65
+   "order": -1.6
   },
   {
    "slug": "jardin-de-papel",
@@ -26554,7 +26554,7 @@
      ]
     }
    ],
-   "order": -1.5999999999999999
+   "order": -4.5
   },
   {
    "slug": "calendario-pro",
@@ -26563,7 +26563,7 @@
    "tag": "Pro",
    "dim": "Pro",
    "desc": "Un calendario donde cada día abre un diseño completo de Link Emocional, distinto y personalizado: un jardín, un cielo de farolillos, una carta, una sorpresa. Cada puerta se abre cuando tú quieras o en su fecha.",
-   "price": 12.99,
+   "price": 14.99,
    "kind": "power",
    "player": "power-player",
    "power": {
@@ -26633,7 +26633,8 @@
      "nuestro-cine",
      "nuestros-farolillos",
      "nuestro-chat",
-     "jardin-de-papel"
+     "jardin-de-papel",
+     "diseno-libre"
     ]
    },
    "defaults": {
@@ -26815,6 +26816,609 @@
        "label": "Música de fondo",
        "type": "audio",
        "nameKey": "musicaName"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "diseno-libre",
+   "name": "Diseño libre",
+   "emoji": "✏️",
+   "tag": "Pro",
+   "dim": "2D",
+   "desc": "Una escena en blanco que armas tú: textos, fotos, stickers y formas que mueves, giras y animas donde quieras.",
+   "price": 4.49,
+   "kind": "st",
+   "order": 99,
+   "onlyPro": true,
+   "defaults": {
+    "fondo": "noche",
+    "f1": "#1b1450",
+    "f2": "#6a3fb0",
+    "efecto": "estrellas",
+    "elementos": [
+     {
+      "k": "texto",
+      "txt": "Para ti",
+      "fam": "script",
+      "tam": 64,
+      "col": "#ffffff",
+      "neg": "n",
+      "al": "cen",
+      "glow": "si",
+      "img": "",
+      "mar": "normal",
+      "fz": 1,
+      "fx": 0,
+      "fy": 0,
+      "stk": "corazon",
+      "fm": "circulo",
+      "fc": "#ff7aa8",
+      "hh": 100,
+      "op": 1,
+      "x": 50,
+      "y": 42,
+      "w": 84,
+      "rot": 0,
+      "an": "subir",
+      "de": 0.3
+     },
+     {
+      "k": "texto",
+      "txt": "Cada instante contigo es mi favorito",
+      "fam": "elegant",
+      "tam": 26,
+      "col": "#d9d2ff",
+      "neg": "n",
+      "al": "cen",
+      "glow": "no",
+      "img": "",
+      "mar": "normal",
+      "fz": 1,
+      "fx": 0,
+      "fy": 0,
+      "stk": "corazon",
+      "fm": "circulo",
+      "fc": "#ff7aa8",
+      "hh": 100,
+      "op": 1,
+      "x": 50,
+      "y": 56,
+      "w": 78,
+      "rot": 0,
+      "an": "aparecer",
+      "de": 1.4
+     },
+     {
+      "k": "sticker",
+      "txt": "",
+      "fam": "serif",
+      "tam": 24,
+      "col": "#ffffff",
+      "neg": "n",
+      "al": "cen",
+      "glow": "no",
+      "img": "",
+      "mar": "normal",
+      "fz": 1,
+      "fx": 0,
+      "fy": 0,
+      "stk": "corazon",
+      "fm": "circulo",
+      "fc": "#ff7aa8",
+      "hh": 100,
+      "op": 1,
+      "x": 50,
+      "y": 27,
+      "w": 18,
+      "rot": 0,
+      "an": "latido",
+      "de": 0
+     }
+    ]
+   },
+   "groups": [
+    {
+     "title": "Escena",
+     "fields": [
+      {
+       "key": "fondo",
+       "label": "Fondo",
+       "type": "select",
+       "options": [
+        {
+         "v": "noche",
+         "l": "Noche"
+        },
+        {
+         "v": "atardecer",
+         "l": "Atardecer"
+        },
+        {
+         "v": "aurora",
+         "l": "Aurora"
+        },
+        {
+         "v": "rosa",
+         "l": "Rosa"
+        },
+        {
+         "v": "oceano",
+         "l": "Océano"
+        },
+        {
+         "v": "bosque",
+         "l": "Bosque"
+        },
+        {
+         "v": "crema",
+         "l": "Crema"
+        },
+        {
+         "v": "custom",
+         "l": "Dos colores a tu gusto"
+        }
+       ]
+      },
+      {
+       "key": "f1",
+       "label": "Color de arriba",
+       "type": "color"
+      },
+      {
+       "key": "f2",
+       "label": "Color de abajo",
+       "type": "color"
+      },
+      {
+       "key": "efecto",
+       "label": "Efecto",
+       "type": "select",
+       "options": [
+        {
+         "v": "ninguno",
+         "l": "Ninguno"
+        },
+        {
+         "v": "estrellas",
+         "l": "Estrellas"
+        },
+        {
+         "v": "corazones",
+         "l": "Corazones"
+        },
+        {
+         "v": "nieve",
+         "l": "Nieve"
+        },
+        {
+         "v": "luciernagas",
+         "l": "Luciérnagas"
+        },
+        {
+         "v": "confeti",
+         "l": "Confeti"
+        },
+        {
+         "v": "petalos",
+         "l": "Pétalos"
+        },
+        {
+         "v": "burbujas",
+         "l": "Burbujas"
+        }
+       ]
+      },
+      {
+       "key": "elementos",
+       "label": "Elementos",
+       "type": "cards",
+       "of": [
+        {
+         "key": "k",
+         "label": "Tipo",
+         "type": "select",
+         "options": [
+          {
+           "v": "texto",
+           "l": "Texto"
+          },
+          {
+           "v": "foto",
+           "l": "Foto"
+          },
+          {
+           "v": "sticker",
+           "l": "Sticker"
+          },
+          {
+           "v": "forma",
+           "l": "Forma"
+          }
+         ]
+        },
+        {
+         "key": "txt",
+         "label": "Texto",
+         "type": "textarea",
+         "max": 220,
+         "rows": 3
+        },
+        {
+         "key": "fam",
+         "label": "Letra",
+         "type": "select",
+         "options": [
+          {
+           "v": "serif",
+           "l": "Clásica"
+          },
+          {
+           "v": "script",
+           "l": "Manuscrita"
+          },
+          {
+           "v": "sans",
+           "l": "Moderna"
+          },
+          {
+           "v": "elegant",
+           "l": "Elegante"
+          },
+          {
+           "v": "fancy",
+           "l": "Cursiva"
+          }
+         ]
+        },
+        {
+         "key": "tam",
+         "label": "Tamaño",
+         "type": "range",
+         "min": 10,
+         "max": 140,
+         "step": 1
+        },
+        {
+         "key": "col",
+         "label": "Color del texto",
+         "type": "color"
+        },
+        {
+         "key": "neg",
+         "label": "Negrita",
+         "type": "select",
+         "options": [
+          {
+           "v": "n",
+           "l": "No"
+          },
+          {
+           "v": "s",
+           "l": "Sí"
+          }
+         ]
+        },
+        {
+         "key": "al",
+         "label": "Alineación",
+         "type": "select",
+         "options": [
+          {
+           "v": "izq",
+           "l": "Izquierda"
+          },
+          {
+           "v": "cen",
+           "l": "Centro"
+          },
+          {
+           "v": "der",
+           "l": "Derecha"
+          }
+         ]
+        },
+        {
+         "key": "glow",
+         "label": "Brillo en el texto",
+         "type": "select",
+         "options": [
+          {
+           "v": "no",
+           "l": "No"
+          },
+          {
+           "v": "si",
+           "l": "Sí"
+          }
+         ]
+        },
+        {
+         "key": "img",
+         "label": "Foto",
+         "type": "photo"
+        },
+        {
+         "key": "mar",
+         "label": "Marco",
+         "type": "select",
+         "options": [
+          {
+           "v": "normal",
+           "l": "Normal"
+          },
+          {
+           "v": "redondo",
+           "l": "Redondo"
+          },
+          {
+           "v": "corazon",
+           "l": "Corazón"
+          },
+          {
+           "v": "polaroid",
+           "l": "Polaroid"
+          },
+          {
+           "v": "borde",
+           "l": "Borde blanco"
+          },
+          {
+           "v": "sin",
+           "l": "Sin marco"
+          }
+         ]
+        },
+        {
+         "key": "fz",
+         "label": "Acercar foto",
+         "type": "range",
+         "min": 1,
+         "max": 4,
+         "step": 0.05
+        },
+        {
+         "key": "fx",
+         "label": "Mover foto: izquierda / derecha",
+         "type": "range",
+         "min": -1,
+         "max": 1,
+         "step": 0.02
+        },
+        {
+         "key": "fy",
+         "label": "Mover foto: arriba / abajo",
+         "type": "range",
+         "min": -1,
+         "max": 1,
+         "step": 0.02
+        },
+        {
+         "key": "stk",
+         "label": "Sticker",
+         "type": "select",
+         "options": [
+          {
+           "v": "corazon",
+           "l": "Corazon"
+          },
+          {
+           "v": "estrella",
+           "l": "Estrella"
+          },
+          {
+           "v": "brillo",
+           "l": "Brillo"
+          },
+          {
+           "v": "luna",
+           "l": "Luna"
+          },
+          {
+           "v": "sol",
+           "l": "Sol"
+          },
+          {
+           "v": "flor",
+           "l": "Flor"
+          },
+          {
+           "v": "mariposa",
+           "l": "Mariposa"
+          },
+          {
+           "v": "nota",
+           "l": "Nota"
+          },
+          {
+           "v": "anillo",
+           "l": "Anillo"
+          },
+          {
+           "v": "corona",
+           "l": "Corona"
+          },
+          {
+           "v": "rayo",
+           "l": "Rayo"
+          }
+         ]
+        },
+        {
+         "key": "fm",
+         "label": "Forma",
+         "type": "select",
+         "options": [
+          {
+           "v": "circulo",
+           "l": "Círculo"
+          },
+          {
+           "v": "rect",
+           "l": "Rectángulo"
+          },
+          {
+           "v": "cuadro",
+           "l": "Cuadrado"
+          },
+          {
+           "v": "linea",
+           "l": "Línea"
+          },
+          {
+           "v": "marco",
+           "l": "Marco"
+          }
+         ]
+        },
+        {
+         "key": "fc",
+         "label": "Color",
+         "type": "color"
+        },
+        {
+         "key": "hh",
+         "label": "Alto de la forma",
+         "type": "range",
+         "min": 10,
+         "max": 300,
+         "step": 1
+        },
+        {
+         "key": "op",
+         "label": "Transparencia",
+         "type": "range",
+         "min": 0.1,
+         "max": 1,
+         "step": 0.05
+        },
+        {
+         "key": "x",
+         "label": "Posición horizontal",
+         "type": "range",
+         "min": 0,
+         "max": 100,
+         "step": 0.5
+        },
+        {
+         "key": "y",
+         "label": "Posición vertical",
+         "type": "range",
+         "min": 0,
+         "max": 100,
+         "step": 0.5
+        },
+        {
+         "key": "w",
+         "label": "Ancho",
+         "type": "range",
+         "min": 4,
+         "max": 100,
+         "step": 0.5
+        },
+        {
+         "key": "rot",
+         "label": "Giro",
+         "type": "range",
+         "min": -180,
+         "max": 180,
+         "step": 1
+        },
+        {
+         "key": "an",
+         "label": "Animación",
+         "type": "select",
+         "options": [
+          {
+           "v": "ninguna",
+           "l": "Ninguna"
+          },
+          {
+           "v": "aparecer",
+           "l": "Aparecer"
+          },
+          {
+           "v": "subir",
+           "l": "Subir"
+          },
+          {
+           "v": "bajar",
+           "l": "Bajar"
+          },
+          {
+           "v": "zoom",
+           "l": "Zoom"
+          },
+          {
+           "v": "rebote",
+           "l": "Rebote"
+          },
+          {
+           "v": "escribir",
+           "l": "Escribir (texto)"
+          },
+          {
+           "v": "latido",
+           "l": "Latido"
+          },
+          {
+           "v": "flotar",
+           "l": "Flotar"
+          },
+          {
+           "v": "girar",
+           "l": "Girar"
+          },
+          {
+           "v": "brillar",
+           "l": "Brillar"
+          },
+          {
+           "v": "balanceo",
+           "l": "Balanceo"
+          }
+         ]
+        },
+        {
+         "key": "de",
+         "label": "Empieza a los (seg.)",
+         "type": "range",
+         "min": 0,
+         "max": 20,
+         "step": 0.1
+        }
+       ],
+       "max": 30,
+       "min": 1,
+       "itemLabel": "Elemento",
+       "addLabel": "Agregar elemento",
+       "def_item": {
+        "k": "sticker",
+        "txt": "",
+        "fam": "serif",
+        "tam": 24,
+        "col": "#ffffff",
+        "neg": "n",
+        "al": "cen",
+        "glow": "no",
+        "img": "",
+        "mar": "normal",
+        "fz": 1,
+        "fx": 0,
+        "fy": 0,
+        "stk": "corazon",
+        "fm": "circulo",
+        "fc": "#ff7aa8",
+        "hh": 100,
+        "op": 1,
+        "x": 50,
+        "y": 27,
+        "w": 18,
+        "rot": 0,
+        "an": "latido",
+        "de": 0
+       }
       }
      ]
     }

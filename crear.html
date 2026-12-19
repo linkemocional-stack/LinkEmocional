@@ -729,7 +729,7 @@
     $('stepEdit').classList.add('hidden'); $('bar').classList.add('hidden'); $('stepPick').classList.remove('hidden');
     var dk = liveDraft(); if (dk) draftCard($('draftPick'), dk, false); else $('draftPick').innerHTML = '';
     var g = $('grid'); g.innerHTML = '';
-    TPLS.filter(function (t) { return t.kind !== 'power'; }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return ((a[0].order || 0) - (b[0].order || 0)) || (a[1] - b[1]); }).map(function (x) { return x[0]; }).forEach(function (t) {
+    TPLS.filter(function (t) { return t.kind !== 'power' && !t.onlyPro; }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return ((a[0].order || 0) - (b[0].order || 0)) || (a[1] - b[1]); }).map(function (x) { return x[0]; }).forEach(function (t) {
       var w = h('div', 'tpw');
       var b = h('button', 'tp', '<span class="lt" data-thumb="' + t.slug + '" data-emoji="' + E(t.emoji || '') + '"></span><b>' + E(t.name) + '</b><small>' + E(t.desc) + '</small>' +
         '<span class="tags"><span class="chip">' + E(t.tag) + '</span><span class="chip">' + E(t.dim) + '</span><span class="chip ok">' + LE.price(t.price).usd + '</span></span>');

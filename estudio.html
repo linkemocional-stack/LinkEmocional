@@ -58,13 +58,14 @@
 <main class="page" id="main"><div class="spin"></div></main>
 <div class="st-bar" id="bar" hidden>
   <button class="btn ghost" id="bPrev" type="button">👁 Vista previa</button>
-  <button class="btn" id="bPub" type="button">✨ Publicar</button>
+  <button class="btn" id="bPub" type="button">✨ Guardar y continuar</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="render-core.js"></script>
+<script src="brand-icons.js"></script>
 <script>
 (function () {
   LE.header('');
@@ -96,12 +97,12 @@
       '<div class="st-list" id="list"></div>' +
       '<button class="btn ghost" id="bAdd" type="button" style="margin-top:12px">＋ ' + (isCal ? 'Agregar un día' : 'Agregar una escena') + '</button></div>';
     h += '<div class="card st-card"><h2><span class="st-n">3</span> ' + (editId ? 'Guarda y listo' : 'Publica') + '</h2>' +
-      '<div class="st-price"><span>Precio para dejarlo permanente</span><b>' + P.usd + ' · ' + P.bob + '</b></div>' +
-      '<p class="st-tip">Publícalo y pruébalo gratis por ' + (LE.cfg.FREE_HOURS || 16) + ' horas (hasta 3 fotos en total y sin música propia). Al hacerlo permanente se activan todas tus fotos y tu música.</p></div>';
+      '<div class="st-price"><span>Precio único</span><b>' + P.usd + ' · ' + P.bob + '</b></div>' +
+      '<p class="st-tip">Guarda tu creación y actívala con el pago: tu enlace se abre en cuanto se confirma. Sube todas las fotos y la música que quieras. Mientras tanto puedes ver cómo queda con la vista previa.</p></div>';
     main.innerHTML = h;
     buildGen(); buildList();
     $('bAdd').onclick = addScene;
-    $('bar').hidden = false; $('bPub').innerHTML = editId ? '💾 Guardar cambios' : '✨ Publicar';
+    $('bar').hidden = false; $('bPub').innerHTML = editId ? '💾 Guardar cambios' : '✨ Guardar y continuar';
   }
 
   function buildGen() {
@@ -177,8 +178,9 @@
     var m = LE.modal('<h2>Elige un diseño</h2><input class="in" id="pq" placeholder="Buscar…" style="margin-top:8px"><div class="st-pick" id="pg"></div>');
     function paint() {
       var q = m.querySelector('#pq').value.toLowerCase().trim(), g = m.querySelector('#pg'); g.innerHTML = '';
-      list.filter(function (t) { return !q || t.name.toLowerCase().indexOf(q) >= 0; }).forEach(function (t) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'st-opt'; b.innerHTML = '<b>' + E(t.emoji || '✨') + '</b>' + E(t.name);
+      list.slice().sort(function (a, b) { return (b.slug === 'diseno-libre') - (a.slug === 'diseno-libre'); }).filter(function (t) { return !q || t.name.toLowerCase().indexOf(q) >= 0; }).forEach(function (t) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'st-opt'; b.innerHTML = '<b>' + E(t.emoji || '✨') + '</b>' + E(t.name) + (t.slug === 'diseno-libre' ? '<small style="display:block;font-weight:600;color:var(--muted);margin-top:3px">Desde cero, a tu manera</small>' : '');
+        if (t.slug === 'diseno-libre') b.style.gridColumn = '1 / -1';
         b.onclick = function () { m.closeModal(); done(t.slug); }; g.appendChild(b);
       });
     }
@@ -188,7 +190,7 @@
   /* ---------------- personalizar una escena (editor en modo embebido) ---------------- */
   function editScene(i) {
     var s = SC[i], box = document.createElement('div'); box.className = 'st-emb';
-    var f = document.createElement('iframe'); f.src = 'crear.html?embed=1&prod=' + (isCal ? 'calendario' : 'power') + '&t=' + encodeURIComponent(s.slug);
+    var f = document.createElement('iframe'); f.src = (s.slug === 'diseno-libre' ? 'lienzo.html?embed=1&prod=' : 'crear.html?embed=1&prod=') + (isCal ? 'calendario' : 'power') + '&t=' + encodeURIComponent(s.slug);
     box.appendChild(f); document.body.appendChild(box); document.documentElement.style.overflow = 'hidden';
     function close() { window.removeEventListener('message', on); box.remove(); document.documentElement.style.overflow = ''; }
     function on(ev) {
@@ -228,7 +230,7 @@
   function payload() { var c = clone(G); c.escenas = SC.map(function (s) { return { slug: s.slug, label: s.label || '', cfg: s.cfg }; }); return c; }
   function publish() {
     if (SC.length < T.power.min) return LE.toast('Necesitas al menos ' + T.power.min + (isCal ? ' días.' : ' escenas.'), true);
-    var b = $('bPub'), txt = b.innerHTML; b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Publicando…';
+    var b = $('bPub'), txt = b.innerHTML; b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Guardando…';
     var req = editId
       ? LE.api('/api/page?id=' + editId, { method: 'PUT', body: { config: payload() }, editKey: LE.editKey(editId) }).then(function () { return { id: editId }; })
       : LE.api('/api/create', { method: 'POST', body: { slug: T.slug, config: payload() } }).then(function (d) { LE.remember(d.id, d.edit_key); return d; });
@@ -248,7 +250,7 @@
     if (cfg) { Object.keys(G).forEach(function (k) { if (k in cfg) G[k] = cfg[k]; }); }
     if (cfg && cfg.escenas) SC = cfg.escenas.map(function (e) { return { slug: e.slug, label: e.label || '', cfg: e.cfg }; });
     if (!SC.length) {
-      var seeds = isCal ? ['nuestro-arbolito', 'nuestro-acuario', 'nuestro-tren', 'nuestra-casita'] : ['nuestro-planeta'];
+      var seeds = isCal ? ['nuestro-arbolito', 'nuestro-acuario', 'nuestro-tren', 'nuestra-casita'] : ['diseno-libre'];
       SC = seeds.filter(function (s) { var t = bySlug(s); return t && allowed().indexOf(t) >= 0; }).map(function (s) { return { slug: s, label: '', cfg: clone(bySlug(s).defaults) }; });
       while (SC.length < T.power.min) { var t2 = allowed()[SC.length]; if (!t2) break; SC.push({ slug: t2.slug, label: '', cfg: clone(t2.defaults) }); }
     }

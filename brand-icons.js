@@ -3,6 +3,11 @@
    (celeste → violeta). No toca el texto que escribe la persona dentro de sus regalos. */
 (function () {
   var S = {
+    music: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+    tv: 'M3 7h18v12H3zM8 3l4 4 4-4',
+    tree: 'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',
+    sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',
+    bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
     gift: 'M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z',
     heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z',
     spark: 'M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z',
@@ -50,7 +55,7 @@
   // emoji -> ícono
   var MAP = {
     '🎁': 'gift', '💗': 'heart', '💖': 'heart', '💕': 'heart', '💜': 'heart', '❤️': 'heart', '❤': 'heart', '♥': 'heart', '🩷': 'heart', '💓': 'heart', '💘': 'heart',
-    '✨': 'spark', '💫': 'spark', '⚡': 'spark', '🌟': 'star', '⭐': 'star', '🌠': 'star', '🌌': 'star', '🪐': 'star',
+    '✨': 'spark', '💫': 'spark', '⚡': 'bolt', '🌟': 'star', '⭐': 'star', '🌠': 'star', '🌌': 'star', '🪐': 'star',
     '👁': 'eye', '👁️': 'eye', '✏️': 'pen', '✏': 'pen', '✎': 'pen', '✍️': 'pen',
     '📷': 'camera', '📸': 'camera', '🎬': 'play', '🎥': 'play', '▶': 'play', '▶️': 'play',
     '🔗': 'link', '📂': 'folder', '📁': 'folder', '📱': 'phone', '🔁': 'repeat', '🔄': 'repeat',
@@ -61,6 +66,7 @@
     '🎨': 'palette', '💬': 'chat', '🌼': 'flower', '🌸': 'flower', '🌹': 'flower', '🌻': 'flower',
     '🏮': 'lantern', '🪼': 'wave', '🌊': 'wave', '👑': 'crown', '🌧️': 'cloud', '🌧': 'cloud',
     '🎂': 'cake', '💞': 'rings', '💍': 'rings', '🌙': 'moon',
+    '🍿': 'play', '🏝️': 'sun', '🏝': 'sun', '🎧': 'music', '🎵': 'music', '🎶': 'music', '📺': 'tv', '🎄': 'tree', '🌷': 'flower',
     '←': 'left', '→': 'right', '▾': 'caret'
   };
   var keys = Object.keys(MAP).sort(function (a, b) { return b.length - a.length; });

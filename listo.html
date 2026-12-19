@@ -54,11 +54,12 @@
 
   function render() {
     var perm = info.state === 'permanent', exp = info.state === 'expired';
+    var PRO = /^(calendario-pro|power-link)$/.test(info.plantilla || ''), pend = PRO && exp;
     var P = LE.price(LE.cfg.PRECIO_ENLACE_USD || 0.99);
     var customUrl = info.slug ? location.origin + '/s/' + info.slug : null;
     $('main').innerHTML =
-      '<div class="hero-gift"><div class="g">🎁</div><h1>' + (exp ? 'Tu página <span style="color:var(--bad)">expiró</span>' : '¡Tu página está lista!') + '</h1></div>' +
-      '<p class="sub" style="margin-top:8px">' + (exp ? 'Reactívala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
+      '<div class="hero-gift"><div class="g">🎁</div><h1>' + (pend ? 'Tu creación está <span style="color:var(--pink)">guardada</span>' : exp ? 'Tu página <span style="color:var(--bad)">expiró</span>' : '¡Tu página está lista!') + '</h1></div>' +
+      '<p class="sub" style="margin-top:8px">' + (pend ? 'Actívala con el pago y tu enlace queda listo para compartir. Mientras tanto puedes seguir editándola.' : exp ? 'Reactívala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
 
       '<section class="card"><div class="qrbox"><div class="qr" id="qr"></div><div style="flex:1;min-width:0">' +
         '<h2>Tu código QR</h2><p class="hint" style="margin-bottom:10px">Cambia los colores, descárgalo e imprímelo o mándalo.</p>' +
@@ -137,7 +138,8 @@
       return;
     }
     if (st === 'expired') {
-      c.innerHTML = '<div style="font-weight:800;color:var(--bad);font-size:17px;margin-bottom:6px">⛔ Esta página expiró</div><p class="hint">Quien abra el enlace verá una pantalla de “página expirada”.</p><button class="btn" id="bPerm">🔁 Reactivar mi página</button>';
+      var pend2 = /^(calendario-pro|power-link)$/.test(info.plantilla || '');
+      c.innerHTML = pend2 ? '<div style="font-weight:800;font-size:17px;margin-bottom:6px">Falta activarla</div><p class="hint">Tu enlace se abre en cuanto completes el pago. Después queda permanente.</p><button class="btn" id="bPerm">✨ Activar mi creación</button>' : '<div style="font-weight:800;color:var(--bad);font-size:17px;margin-bottom:6px">⛔ Esta página expiró</div><p class="hint">Quien abra el enlace verá una pantalla de “página expirada”.</p><button class="btn" id="bPerm">🔁 Reactivar mi página</button>';
       $('bPerm').onclick = function () { LE.openPermanent({ id: id, url: url, expired: true, price: info.price, name: info.template_name }); };
       return;
     }
