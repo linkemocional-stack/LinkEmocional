@@ -37,6 +37,17 @@ module.exports = L.wrap(async function (req, res) {
       kind: tpl ? tpl.kind : 'st'
     });
   }
+  if (req.method === 'PUT' && body && body.slug !== undefined && !body.config) {
+    /* enlace con nombre: gratis para páginas ya permanentes (el dueño o quien tiene la clave de edición) */
+    if (!row.is_permanent) throw new L.HttpError(400, 'not_permanent', 'Primero haz permanente tu página.');
+    const slug = String(body.slug || '').toLowerCase().trim();
+    const RESERVED = ['api', 'admin', 'crear', 'listo', 'login', 'p', 's', 'mis-paginas', 'terminos', 'privacidad', 'reembolsos', 'estudio', 'lienzo'];
+    if (!/^[a-z0-9_-]{3,32}$/.test(slug) || RESERVED.indexOf(slug) >= 0) throw new L.HttpError(400, 'bad_slug', 'Usa 3 a 32 letras minúsculas, números, guion o guion bajo.');
+    const used = await L.db('GET', 'paginas?select=id&slug=eq.' + L.q(slug) + '&limit=1');
+    if (used && used[0] && used[0].id !== id) throw new L.HttpError(409, 'slug_taken', 'Ese nombre de enlace ya está en uso. Prueba con otro.');
+    await L.db('PATCH', 'paginas?id=eq.' + L.q(id), { slug, updated_at: new Date().toISOString() });
+    return L.send(res, 200, { ok: true, slug });
+  }
   if (req.method === 'PUT') {
     const tpl = L.templateBySlug(row.plantilla);
     if (!tpl) throw new L.HttpError(400, 'bad_template', 'Diseño no disponible.');
