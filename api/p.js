@@ -41,6 +41,15 @@ function expiredPage(row, tpl) {
 .card{border-color:rgba(255,90,90,.35);background:rgba(120,10,10,.22)}
 .ico{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(140deg,#e0322b,#8f1410);margin-bottom:18px}
 h1 em{font-style:normal;color:#ff7a70}.note{border:1px solid rgba(255,90,90,.45);border-radius:14px;padding:12px 14px;font-size:13px;margin-bottom:14px;color:#ffd5d1}`;
+  const pending = !row.is_permanent && (new Date(row.expires_at) - new Date(row.created_at) < 60000);   // guardada, aún sin pagar
+  if (pending) {
+    return shell('Aún no está lista · Link Emocional',
+      '<main class="card"><div class="chips"><span class="chip">' + ic('clock') + ' AÚN NO ACTIVADA</span>' +
+      '<span class="chip">' + esc(tpl ? tpl.emoji + ' ' + tpl.name : 'Link Emocional') + '</span></div>' +
+      '<div class="ico">' + ic('clock', '#fff') + '</div><h1>Esta sorpresa todavía <em>no está lista</em></h1>' +
+      '<p>Quien la creó aún no terminó de activarla. Vuelve a abrir este enlace en un rato.</p>' +
+      '<div class="small">Hecho con <a href="/">Link Emocional</a></div></main>', css);
+  }
   return shell('Página expirada · Link Emocional',
     '<main class="card"><div class="chips"><span class="chip">' + ic('ban') + ' PÁGINA EXPIRADA</span>' +
     '<span class="chip">' + esc(tpl ? tpl.emoji + ' ' + tpl.name : 'Link Emocional') + '</span>' +

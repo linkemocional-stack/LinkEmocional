@@ -17,7 +17,8 @@ module.exports = L.wrap(async function (req, res) {
         template_name: tpl ? tpl.name : r.plantilla,
         emoji: tpl ? tpl.emoji : '🎁',
         price: tpl ? tpl.price : null,
-        state: L.pageState(r, now)
+        state: L.pageState(r, now),
+        pending: !r.is_permanent && (new Date(r.expires_at) - new Date(r.created_at) < 60000)
       });
     })
   });
