@@ -23,7 +23,7 @@
     function md(t) {
       var out = [], lines = String(t).split('\n'), list = null;
       lines.forEach(function (l) {
-        var raw = esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>')
+        var raw = esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<i>$2</i>')
           .replace(/\[([^\]]+)\]\(((?:[a-z0-9_\-\/.?=&#]+|https:\/\/wa\.me\/[0-9?=a-zA-Z%&]*))\)/g, '<a href="$2">$1</a>');
         var m = /^- (.*)/.exec(raw), n = /^(\d+)\. (.*)/.exec(raw);
         if (m || n) { var tag = m ? 'ul' : 'ol'; if (list !== tag) { if (list) out.push('</' + list + '>'); out.push('<' + tag + '>'); list = tag; } out.push('<li>' + (m ? m[1] : n[2]) + '</li>'); }
@@ -70,7 +70,7 @@
     function detTono(t) { var n = norm(t); for (var k in TON) { if (TON[k].some(function (w) { return n.indexOf(norm(w)) >= 0; })) return k; } return ''; }
     function detMotivo(t) {
       var q = toks(t), best = null, bs = 0;
-      MOT.forEach(function (m) { var s = 0; q.forEach(function (w) { if (m._t.indexOf(w) >= 0) s++; }); if (s > bs) { bs = s; best = m; } });
+      MOT.forEach(function (m) { var s = 0, head = toks(m.w.split(' ').slice(0, 3).join(' ')); q.forEach(function (w) { if (m._t.indexOf(w) >= 0) s += head.indexOf(w) >= 0 ? 3 : 1; }); if (s > bs) { bs = s; best = m; } });
       return bs ? best : null;
     }
     function detName(t) { var m = /(?:se llama|su nombre es|nombre es|llamad[oa])\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]{2,20})/i.exec(t); return m ? m[1].replace(/^./, function (c) { return c.toUpperCase(); }) : ''; }
@@ -100,7 +100,7 @@
 
     /* ---------------- motor de respuestas ---------------- */
     var FAQ = D.faq, IDF = {}, TITLES = {
-      'que-es': 'Qué es Link Emocional', 'como-creo': 'Cómo creo mi página', 'gratis': 'La prueba gratis', 'expira': 'Qué pasa a las 16 horas', 'permanente': 'Cómo hago permanente', 'precios': 'Cuánto cuesta', 'niveles': 'Qué incluye cada nivel', 'enlace-nombre': 'Enlace con mi nombre', 'compartir': 'Cómo comparto', 'editar': 'Cómo edito después', 'fotos': 'Fotos', 'musica': 'Música', 'diseno': '¿Qué diseño elijo?', '2d3d': '2D o 3D', 'celular': 'Celular o PC', 'cuenta': 'Cuenta', 'limite': 'Límite de páginas', 'reembolso': 'Reembolsos', 'privacidad': 'Privacidad', 'contacto': 'Hablar con una persona', 'error': 'Algo no funciona', 'regalo-nombre': 'Ideas de regalo', 'cal-que': 'Calendario Pro', 'cal-ideas': 'Ideas para los días', 'cal-fecha': 'Apertura por fecha', 'pow-que': 'Power Link', 'pow-libre': 'Cómo uso el Diseño libre', 'pow-contador': 'El contador', 'pow-boton': 'Botón sorpresa', 'pow-efectos': 'Efectos de partículas', 'pow-ideas': 'Ideas para armar mi Power Link', 'pro-precio': 'Precio de los Pro', 'pro-activar': 'Cómo se activa un Pro', 'pro-musica': 'Música y fotos en los Pro'
+      'que-es': 'Qué es Link Emocional', 'como-creo': 'Cómo creo mi página', 'gratis': 'La prueba gratis', 'expira': 'Qué pasa a las 16 horas', 'permanente': 'Cómo hago permanente', 'precios': 'Cuánto cuesta', 'niveles': 'Qué incluye cada nivel', 'enlace-nombre': 'Enlace con mi nombre', 'compartir': 'Cómo comparto', 'editar': 'Cómo edito después', 'fotos': 'Fotos', 'musica': 'Música', 'diseno': '¿Qué diseño elijo?', '2d3d': '2D o 3D', 'celular': 'Celular o PC', 'cuenta': 'Cuenta', 'limite': 'Límite de páginas', 'reembolso': 'Reembolsos', 'privacidad': 'Privacidad', 'contacto': 'Hablar con una persona', 'error': 'Algo no funciona', 'regalo-nombre': 'Ideas de regalo', 'cal-que': 'Calendario Pro', 'cal-ideas': 'Ideas para los días', 'cal-fecha': 'Apertura por fecha', 'pow-que': 'Power Link', 'pow-libre': 'Cómo uso el Diseño libre', 'pow-contador': 'El contador', 'pow-boton': 'Botón sorpresa', 'pow-efectos': 'Efectos de partículas', 'pow-ideas': 'Ideas para armar mi Power Link', 'pro-precio': 'Precio de los Pro', 'pro-activar': 'Cómo se activa un Pro', 'pro-musica': 'Música y fotos en los Pro', 'cal-personalizar': 'Guíame con el Calendario Pro', 'pow-personalizar': 'Guíame con el Power Link', 'pro-diferencia': 'Calendario o Power Link', 'pro-editar': 'Editar mi Pro después', 'pro-compartir': 'Cómo comparto un Pro', 'pow-animacion': 'Animaciones', 'pow-plantillas': 'Plantillas del Diseño libre', 'pow-capas': 'Capas y deshacer', 'cuando-enviar': 'Cuándo lo envío', 'musica-elegir': 'Qué canción elijo', 'fotos-tips': 'Consejos de fotos', 'movil-estudio': 'Estudio en el celular'
     };
     var VOC = {};
     FAQ.forEach(function (f) { f._s = {}; toks(f.k).forEach(function (w) { f._s[w] = 1; VOC[w] = (VOC[w] || 0) + 1; }); });
@@ -311,7 +311,9 @@
       if (/^como publico|como publicar/.test(n)) return say('Cuando termines, toca el botón **Crear página** (abajo). Te lleva a la pantalla «¡Lista!» con tu enlace para compartir. Lo pruebas gratis 16 horas y luego lo haces permanente.', ['Qué pasa a las 16 horas', 'Cómo hago permanente']);
       if (/^gracias$|^ok$|^listo$|^vale$/.test(n)) return say(D.charla[1].a);
       /* ideas */
-      var wantsIdea = /\b(idea|ideas|mensaje|mensajes|frase|frases|dedicatoria|dedicatorias|carta|escribir|redactar|redacta|palabras|que le (pongo|escribo|digo)|que pongo|que escribo|que digo|inspirac|texto|titulo|firma)\b/.test(n) && !/como (uso|pongo musica|subo)|cuanto|precio/.test(n);
+      var wantsIdea0 = /\b(idea|ideas|mensaje|mensajes|frase|frases|dedicatoria|dedicatorias|carta|escribir|redactar|redacta|palabras|que le (pongo|escribo|digo)|que pongo|que escribo|que digo|inspirac|texto|titulo|firma)\b/.test(n) && !/como (uso|pongo musica|subo)|cuanto|precio/.test(n);
+      var wantsIdea = wantsIdea0 || (!!mo && /(quiero|necesito|busco|algo|hazme|haz|dame|ayuda|regalo|sorpresa|gracioso|romantic|emotiv|divertid|bonito|lindo)/.test(n) && !/diseno|plantilla|precio|cuanto|calendario|power/.test(n));
+      if (!wantsIdea && mo && n.split(' ').length <= 8 && !/\?|diseno|plantilla|precio|cuanto|calendario|power|como|que es/.test(n)) wantsIdea = true;
       var wantsDesign = /(que|cual) (diseno|plantilla)|diseno (elijo|me|recom)|recomiend|recomienda|elegir (un )?diseno|que regalo|sugier/.test(n) || FAQ[0] && /ayudame a elegir/.test(n);
       var wantsStruct = /(armar|estructura|guion|escenas|que escenas|como armo|organizar).*(power|escena|sorpresa|presentacion)|ideas para armar|estructura/.test(n);
       var wantsCal = /ideas.*(dias|calendario)|que pongo.*(dia|calendario)|cada dia/.test(n);
@@ -335,6 +337,12 @@
       /* precios sin mencionar Pro */
       if (/(cuanto|precio|costo|cuesta|vale)/.test(n) && !/(pro|calendario|power|libre)/.test(n)) return answer(FAQ.filter(function (f) { return f.id === 'precios'; })[0]);
       if (/(cuanto|precio|costo|cuesta|vale)/.test(n) && /(pro|calendario|power)/.test(n)) return answer(FAQ.filter(function (f) { return f.id === 'pro-precio'; })[0]);
+      var direct = /que cancion|que musica elijo|cancion recomendada/.test(n) ? 'musica-elegir' : /contador|tiempo juntos en vivo/.test(n) ? 'pow-contador' : /boton sorpresa/.test(n) ? 'pow-boton' : /(efecto|particula)/.test(n) ? 'pow-efectos' : /(animacion|animar)/.test(n) ? 'pow-animacion' : /(capas|deshacer)/.test(n) ? 'pow-capas' : '';
+      if (direct) return answer(FAQ.filter(function (f) { return f.id === direct; })[0]);
+      /* guia por producto */
+      if (/(calendario)/.test(n) && /(personaliz|ayuda|ayudame|guia|armar|armo|hacer|crear|como)/.test(n) && !/(precio|cuesta|cuanto)/.test(n)) return answer(FAQ.filter(function (f) { return f.id === 'cal-personalizar'; })[0]);
+      if (/(power)/.test(n) && /(personaliz|ayuda|ayudame|guia|armar|armo|hacer|crear|como)/.test(n) && !/(precio|cuesta|cuanto)/.test(n)) return answer(FAQ.filter(function (f) { return f.id === 'pow-personalizar'; })[0]);
+      if (/(diferencia|cual es mejor|cual elijo)/.test(n) && /(calendario|power)/.test(n)) return answer(FAQ.filter(function (f) { return f.id === 'pro-diferencia'; })[0]);
       /* FAQ */
       var r = bestFaq(text);
       if (r.length && r[0].s >= .45 && (!r[1] || r[0].s - r[1].s >= .12 || r[0].raw >= r[1].raw * 1.25)) return answer(r[0].f);

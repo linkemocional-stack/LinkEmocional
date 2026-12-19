@@ -103,13 +103,49 @@ D.faq = [
  chips:["Cómo hago permanente"]},
 {id:"pro-musica",k:"musica pro calendario power cancion fotos limite escenas cuantas",
  a:"En el Calendario Pro y el Power Link puedes subir **todas las fotos** que necesites y **una canción** (de hasta ~8 minutos) como música de fondo del conjunto. Cada escena usa sus propias fotos.",
- chips:["Cómo pongo música"]}
+ chips:["Cómo pongo música"]},
+{id:"cal-personalizar",k:"personalizar calendario pro ayudame ayuda paso a paso como armo como hago crear calendario dias puertas",
+ a:"Te guío para armar tu **Calendario Pro** en el [estudio](estudio.html?t=calendario-pro):\n1. **Datos generales**: título, nombres, mensaje de inicio y tu canción.\n2. **Modo**: *libre* (se abre cualquier día) o *por fecha* (cada día se abre en su fecha).\n3. **Días**: agrega hasta 31, ponles título y reordénalos con las flechas.\n4. **Diseño de cada día**: toca *Personalizar* y elige un diseño o el Diseño libre.\n5. Mira la **vista previa** y toca **Guardar y continuar**.\n\nTip: empieza con 5 o 7 días y sube de a poco.",
+ chips:["Ideas para los días","Apertura por fecha","Música y fotos en los Pro"]},
+{id:"pow-personalizar",k:"personalizar power link ayudame ayuda paso a paso como armo como hago crear escenas",
+ a:"Te guío para armar tu **Power Link** en el [estudio](estudio.html?t=power-link):\n1. **Datos generales**: título, nombres y tu canción.\n2. **Escenas**: agrega hasta 12 y reordénalas.\n3. **Editar escena**: toca *Personalizar* y usa el Diseño libre (textos, fotos, stickers, contador, botón).\n4. Revisa la **vista previa** de todo el recorrido.\n5. Toca **Guardar y continuar**.\n\nSi quieres, te propongo una estructura según la ocasión.",
+ chips:["Ideas para armar mi Power Link","Cómo uso el Diseño libre"]},
+{id:"pro-diferencia",k:"diferencia calendario power cual elijo cual es mejor calendario vs power link comparar",
+ a:"**Calendario Pro**: son *puertas* (días) que se abren una por una, libres o por fecha. Ideal para cuenta regresiva, Navidad, aniversarios largos o una sorpresa por días.\n\n**Power Link**: es un recorrido de *escenas* seguidas, como una presentación. Ideal para una declaración, una historia o un cumpleaños.\n\nEl Calendario Pro incluye todo lo del Power Link.",
+ chips:["Cuánto cuestan los Pro","Ideas para armar mi Power Link","Ideas para los días"]},
+{id:"pro-editar",k:"editar despues cambiar mi calendario power ya guardado modificar pro cambiar escena dia",
+ a:"Sí, puedes volver a editar tu creación Pro cuando quieras desde [Mis páginas](mis-paginas.html): toca *Editar* y se abre el estudio con todo lo que guardaste.",
+ chips:["Cómo se activa un Pro"]},
+{id:"pro-compartir",k:"compartir enviar enlace calendario power link whatsapp mandar a quien",
+ a:"Cuando tu creación Pro está activa recibes un **enlace** que puedes mandar por WhatsApp, Instagram o donde quieras. Quien lo abre vive la experiencia completa en su celular.",
+ chips:["Cómo se activa un Pro"]},
+{id:"pow-animacion",k:"animacion animar entrada aparecer retraso efecto elemento texto aparece",
+ a:"Cada elemento del Diseño libre tiene **animación de entrada** (aparecer, subir, zoom, etc.) y un **retraso** en segundos. Truco: pon retrasos crecientes (0, 1, 2 s…) para que todo aparezca en orden, como una película.",
+ chips:["Cómo uso el Diseño libre"]},
+{id:"pow-plantillas",k:"plantillas diseno libre presets carta de amor tiempo juntos recuerdos sorpresa empezar en blanco",
+ a:"En la pestaña **Plantillas** del Diseño libre tienes puntos de partida: *En blanco*, *Carta de amor*, *Foto con frase*, *Tiempo juntos*, *Recuerdos* y *Sorpresa*. Elige una y cambia textos, fotos y colores a tu gusto.",
+ chips:["Cómo uso el Diseño libre"]},
+{id:"pow-capas",k:"capas orden delante detras elemento eliminar borrar duplicar deshacer",
+ a:"En el Diseño libre, abre **Capas** para ver todos tus elementos, elegirlos, subirlos o bajarlos y borrarlos. Si te equivocas, el botón **Deshacer** vuelve hasta 25 pasos atrás.",
+ chips:["Cómo uso el Diseño libre"]},
+{id:"cuando-enviar",k:"cuando enviar cuando mandar mejor momento hora sorpresa entregar regalo cuando le doy",
+ a:"Funciona mejor **a primera hora** del día especial o justo a medianoche, para que sea lo primero que vea. Y si es una sorpresa, avísale antes con algo como *«Tengo algo para ti, ábrelo con tiempo y auriculares»*.",
+ chips:["Ideas para un mensaje"]},
+{id:"musica-elegir",k:"que musica elijo cancion recomendada cual cancion poner mejor cancion romantica",
+ a:"Elige una canción que **signifique algo para ustedes**: la de la primera vez que se vieron, la que cantan juntos o una instrumental suave si hay mucho texto. Si es larga, no hay problema: se comprime sola.",
+ chips:["Cómo pongo música"]},
+{id:"fotos-tips",k:"que fotos subo consejos fotos mejores fotos calidad cuantas fotos recomiendas",
+ a:"Las mejores fotos son **naturales y con luz**, de momentos que se recuerdan con cariño. Mezcla: una de ustedes juntos, una graciosa y una de un lugar especial. No te preocupes por el peso: se ajustan solas.",
+ chips:["Fotos","Ideas para un mensaje"]},
+{id:"movil-estudio",k:"estudio celular funciona en el celular editar desde el telefono pantalla chica",
+ a:"El estudio y el editor funcionan en el **celular**. Para el Diseño libre es más cómodo con el teléfono en vertical; si puedes, en PC tienes más espacio para arrastrar y ver todo.",
+ chips:["Cómo uso el Diseño libre"]}
 ];
 /* ===== saludos y charla ===== */
 D.charla = [
  {k:"hola buenas buenos dias buenas tardes buenas noches hey que tal saludos",a:"¡Hola! Soy **Linky**, tu guía en Link Emocional. Puedo darte ideas de mensajes, ayudarte a elegir diseño y resolver dudas. ¿Por dónde empezamos?"},
  {k:"gracias muchas gracias genial excelente perfecto ok listo vale",a:"¡Con gusto! Si necesitas algo más, aquí estoy."},
  {k:"quien eres que eres eres una ia eres un robot eres humano como te llamas nombre",a:"Soy **Linky**, el asistente de Link Emocional. No soy una persona: tengo muchísimas ideas, guías y respuestas del sitio, y si algo se me escapa te conecto con el equipo por WhatsApp."},
- {k:"chiste cuentame algo gracioso broma",a:"Aviso: este asistente solo cuenta chistes románticos. «¿Sabes qué es lo mejor de mi día? Tú, y que ya se acabe el trabajo.»"}
+ {k:"chiste cuentame un chiste broma",a:"Aviso: este asistente solo cuenta chistes románticos. «¿Sabes qué es lo mejor de mi día? Tú, y que ya se acabe el trabajo.»"}
 ];
 })();
