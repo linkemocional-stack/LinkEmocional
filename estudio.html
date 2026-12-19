@@ -66,6 +66,7 @@
 <script src="app.js"></script>
 <script src="render-core.js"></script>
 <script src="brand-icons.js"></script>
+<script src="audio-tools.js"></script>
 <script>
 (function () {
   LE.header('');
@@ -98,7 +99,7 @@
       '<button class="btn ghost" id="bAdd" type="button" style="margin-top:12px">＋ ' + (isCal ? 'Agregar un día' : 'Agregar una escena') + '</button></div>';
     h += '<div class="card st-card"><h2><span class="st-n">3</span> ' + (editId ? 'Guarda y listo' : 'Publica') + '</h2>' +
       '<div class="st-price"><span>Precio único</span><b>' + P.usd + ' · ' + P.bob + '</b></div>' +
-      '<p class="st-tip">Guarda tu creación y actívala con el pago: tu enlace se abre en cuanto se confirma. Sube todas las fotos y la música que quieras. Mientras tanto puedes ver cómo queda con la vista previa.</p></div>';
+      '<p class="st-tip">Guarda tu creación y actívala con el pago: tu enlace se abre en cuanto se confirma. Sube todas las fotos y la música que quieras (canciones de hasta ~8 minutos). Mientras tanto puedes ver cómo queda con la vista previa.</p></div>';
     main.innerHTML = h;
     buildGen(); buildList();
     $('bAdd').onclick = addScene;
@@ -111,16 +112,21 @@
       if (f.key === 'inicio' && G.modo !== 'fecha') return;
       if (f.type === 'audio') {
         var w = document.createElement('div');
-        w.innerHTML = '<label class="st-lbl">' + E(f.label) + ' <span class="muted" style="font-weight:500">(se activa al hacerlo permanente)</span></label>';
-        var nm = G[f.nameKey || ''], row = document.createElement('div');
-        function paint() {
-          row.innerHTML = G[f.key] ? '<div class="st-row" style="grid-template-columns:1fr auto"><span class="st-des">🎵 ' + E(G[f.nameKey] || 'cancion.mp3') + '</span><div class="st-act"><button type="button" id="mx">Quitar</button></div></div>' : '<input type="file" accept="audio/*" class="in" id="mf">';
-          var mx = row.querySelector('#mx'); if (mx) mx.onclick = function () { G[f.key] = ''; G[f.nameKey] = ''; paint(); save(); };
-          var mf = row.querySelector('#mf'); if (mf) mf.onchange = function () {
-            var fl = mf.files[0]; if (!fl) return;
-            if (fl.size > 2.5 * 1024 * 1024) { LE.toast('La canción pesa mucho (máx. 2.5 MB).', true); mf.value = ''; return; }
-            var r = new FileReader(); r.onload = function () { G[f.key] = r.result; G[f.nameKey] = fl.name.slice(0, 60); paint(); save(); }; r.readAsDataURL(fl);
-          };
+        w.innerHTML = '<label class="st-lbl">' + E(f.label) + '</label>';
+        var row = document.createElement('div');
+        function paint(msg) {
+          if (G[f.key]) {
+            row.innerHTML = '<div class="st-row" style="grid-template-columns:1fr auto"><span class="st-des">♪ ' + E(G[f.nameKey] || 'cancion.mp3') + '</span><div class="st-act"><button type="button" id="mx">Quitar</button></div></div>';
+            row.querySelector('#mx').onclick = function () { G[f.key] = ''; G[f.nameKey] = ''; paint(); save(); };
+          } else {
+            row.innerHTML = '<button class="btn ghost" type="button" id="mf" style="width:100%">' + E(msg || 'Elegir canción (MP3)') + '</button><p class="st-tip" style="margin-top:6px">Canciones de hasta ~8 minutos: se comprimen solas.</p>';
+            row.querySelector('#mf').onclick = function () {
+              var b = this; b.disabled = true;
+              LEAudio.pick(function (t) { b.textContent = t; }).then(function (r) {
+                if (r) { G[f.key] = r.data; G[f.nameKey] = r.name; save(); } paint();
+              }, function (e) { LE.toast(e.message, true); paint(); });
+            };
+          }
         }
         paint(); w.appendChild(row); box.appendChild(w); return;
       }

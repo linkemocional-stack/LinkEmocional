@@ -26741,7 +26741,7 @@
    "tag": "Pro",
    "dim": "Pro",
    "desc": "Arma tu propia experiencia: encadena hasta 12 escenas, cada una con un diseño de Link Emocional a tu elección y con todas sus opciones de personalización. Un solo enlace, un recorrido hecho a tu medida.",
-   "price": 19.99,
+   "price": 11.99,
    "kind": "power",
    "player": "power-player",
    "power": {
@@ -26836,7 +26836,15 @@
     "fondo": "noche",
     "f1": "#1b1450",
     "f2": "#6a3fb0",
+    "fimg": "",
+    "fdim": 0.35,
     "efecto": "estrellas",
+    "eauto": "si",
+    "ecol": "#ffffff",
+    "eden": 50,
+    "evel": 1,
+    "etam": 1,
+    "etoc": "si",
     "elementos": [
      {
       "k": "texto",
@@ -26848,6 +26856,10 @@
       "al": "cen",
       "glow": "si",
       "img": "",
+      "img2": "",
+      "img3": "",
+      "img4": "",
+      "cd": 3,
       "mar": "normal",
       "fz": 1,
       "fx": 0,
@@ -26856,6 +26868,10 @@
       "fm": "circulo",
       "fc": "#ff7aa8",
       "hh": 100,
+      "fecha": "2024-02-14",
+      "cl": "Juntos desde hace",
+      "cs": "dhms",
+      "msg": "Te quiero muchísimo",
       "op": 1,
       "x": 50,
       "y": 42,
@@ -26874,6 +26890,10 @@
       "al": "cen",
       "glow": "no",
       "img": "",
+      "img2": "",
+      "img3": "",
+      "img4": "",
+      "cd": 3,
       "mar": "normal",
       "fz": 1,
       "fx": 0,
@@ -26882,6 +26902,10 @@
       "fm": "circulo",
       "fc": "#ff7aa8",
       "hh": 100,
+      "fecha": "2024-02-14",
+      "cl": "Juntos desde hace",
+      "cs": "dhms",
+      "msg": "Te quiero muchísimo",
       "op": 1,
       "x": 50,
       "y": 56,
@@ -26900,6 +26924,10 @@
       "al": "cen",
       "glow": "no",
       "img": "",
+      "img2": "",
+      "img3": "",
+      "img4": "",
+      "cd": 3,
       "mar": "normal",
       "fz": 1,
       "fx": 0,
@@ -26908,6 +26936,10 @@
       "fm": "circulo",
       "fc": "#ff7aa8",
       "hh": 100,
+      "fecha": "2024-02-14",
+      "cl": "Juntos desde hace",
+      "cs": "dhms",
+      "msg": "Te quiero muchísimo",
       "op": 1,
       "x": 50,
       "y": 27,
@@ -26972,6 +27004,19 @@
        "type": "color"
       },
       {
+       "key": "fimg",
+       "label": "Foto de fondo",
+       "type": "photo"
+      },
+      {
+       "key": "fdim",
+       "label": "Oscurecer la foto",
+       "type": "range",
+       "min": 0,
+       "max": 0.85,
+       "step": 0.05
+      },
+      {
        "key": "efecto",
        "label": "Efecto",
        "type": "select",
@@ -27007,6 +27052,81 @@
         {
          "v": "burbujas",
          "l": "Burbujas"
+        },
+        {
+         "v": "lluvia",
+         "l": "Lluvia"
+        },
+        {
+         "v": "fuegos",
+         "l": "Fuegos artificiales"
+        },
+        {
+         "v": "polvo",
+         "l": "Polvo de estrellas"
+        },
+        {
+         "v": "brasas",
+         "l": "Brasas"
+        }
+       ]
+      },
+      {
+       "key": "eauto",
+       "label": "Colores del efecto",
+       "type": "select",
+       "options": [
+        {
+         "v": "si",
+         "l": "Naturales"
+        },
+        {
+         "v": "no",
+         "l": "Un solo color"
+        }
+       ]
+      },
+      {
+       "key": "ecol",
+       "label": "Color del efecto",
+       "type": "color"
+      },
+      {
+       "key": "eden",
+       "label": "Cantidad",
+       "type": "range",
+       "min": 10,
+       "max": 150,
+       "step": 5
+      },
+      {
+       "key": "evel",
+       "label": "Velocidad",
+       "type": "range",
+       "min": 0.3,
+       "max": 3,
+       "step": 0.1
+      },
+      {
+       "key": "etam",
+       "label": "Tamaño",
+       "type": "range",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.1
+      },
+      {
+       "key": "etoc",
+       "label": "Explosión al tocar",
+       "type": "select",
+       "options": [
+        {
+         "v": "si",
+         "l": "Sí"
+        },
+        {
+         "v": "no",
+         "l": "No"
         }
        ]
       },
@@ -27035,6 +27155,18 @@
           {
            "v": "forma",
            "l": "Forma"
+          },
+          {
+           "v": "contador",
+           "l": "Contador"
+          },
+          {
+           "v": "carrusel",
+           "l": "Carrusel de fotos"
+          },
+          {
+           "v": "boton",
+           "l": "Botón sorpresa"
           }
          ]
         },
@@ -27138,6 +27270,29 @@
          "key": "img",
          "label": "Foto",
          "type": "photo"
+        },
+        {
+         "key": "img2",
+         "label": "Foto 2",
+         "type": "photo"
+        },
+        {
+         "key": "img3",
+         "label": "Foto 3",
+         "type": "photo"
+        },
+        {
+         "key": "img4",
+         "label": "Foto 4",
+         "type": "photo"
+        },
+        {
+         "key": "cd",
+         "label": "Segundos por foto",
+         "type": "range",
+         "min": 2,
+         "max": 10,
+         "step": 0.5
         },
         {
          "key": "mar",
@@ -27286,6 +27441,43 @@
          "step": 1
         },
         {
+         "key": "fecha",
+         "label": "Fecha",
+         "type": "date"
+        },
+        {
+         "key": "cl",
+         "label": "Texto sobre el contador",
+         "type": "text",
+         "max": 60
+        },
+        {
+         "key": "cs",
+         "label": "Formato",
+         "type": "select",
+         "options": [
+          {
+           "v": "dhms",
+           "l": "Días, horas, minutos y segundos"
+          },
+          {
+           "v": "dias",
+           "l": "Solo días"
+          },
+          {
+           "v": "ymd",
+           "l": "Años, meses y días"
+          }
+         ]
+        },
+        {
+         "key": "msg",
+         "label": "Mensaje que aparece al tocar",
+         "type": "textarea",
+         "max": 220,
+         "rows": 2
+        },
+        {
          "key": "op",
          "label": "Transparencia",
          "type": "range",
@@ -27403,6 +27595,10 @@
         "al": "cen",
         "glow": "no",
         "img": "",
+        "img2": "",
+        "img3": "",
+        "img4": "",
+        "cd": 3,
         "mar": "normal",
         "fz": 1,
         "fx": 0,
@@ -27411,6 +27607,10 @@
         "fm": "circulo",
         "fc": "#ff7aa8",
         "hh": 100,
+        "fecha": "2024-02-14",
+        "cl": "Juntos desde hace",
+        "cs": "dhms",
+        "msg": "Te quiero muchísimo",
         "op": 1,
         "x": 50,
         "y": 27,
