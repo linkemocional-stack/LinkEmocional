@@ -322,7 +322,7 @@ function sanitizePower(tpl, cfg) {
     e = e && typeof e === 'object' ? e : {};
     const ct = templateBySlug(String(e.slug || ''));
     if (!powerAllowed(tpl, ct)) throw new HttpError(400, 'bad_scene', 'Una de las escenas usa un diseño que no está disponible aquí.');
-    return { slug: ct.slug, label: cleanStr(e.label, 40), cfg: stripAudio(sanitizeConfig(ct, e.cfg || {})) };
+    return { slug: ct.slug, label: cleanStr(e.label, 40), fecha: /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha || '')) ? String(e.fecha) : '', cfg: stripAudio(sanitizeConfig(ct, e.cfg || {})) };
   });
   if (JSON.stringify(out).length > MAX_BODY_CHARS) throw new HttpError(413, 'too_big', 'Pesa demasiado. Prueba con menos fotos.');
   return out;
@@ -336,7 +336,7 @@ function trialClampPower(out) {
 function powerMeta(row, tpl) {
   const c = row.config || {}, m = Object.assign({}, c);
   m.id = row.id; m.tipo = tpl.power ? tpl.power.mode : 'power';
-  m.escenas = (c.escenas || []).map(e => { const t = templateBySlug(e.slug) || {}; return { slug: e.slug, name: t.name || '', emoji: t.emoji || '', label: e.label || '' }; });
+  m.escenas = (c.escenas || []).map(e => { const t = templateBySlug(e.slug) || {}; return { slug: e.slug, name: t.name || '', emoji: t.emoji || '', label: e.label || '', fecha: e.fecha || '' }; });
   return m;
 }
 

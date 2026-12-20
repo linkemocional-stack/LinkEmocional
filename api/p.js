@@ -88,6 +88,54 @@ function badgeScript(row, serverNow) {
     '})();</script>';
 }
 
+
+// ---- Candado y cuenta regresiva (premium: solo páginas permanentes) ----
+const TZ_OK = ['-3', '-4', '-5', '-6', '1'];
+function gateOpenAt(cfg) {
+  if (!cfg || !/^\d{4}-\d{2}-\d{2}$/.test(cfg.gateDate || '')) return 0;
+  const tm = /^(\d{2}):(\d{2})$/.exec(cfg.gateTime || '00:00') || [0, '00', '00'];
+  const tz = TZ_OK.indexOf(String(cfg.gateTz)) >= 0 ? Number(cfg.gateTz) : -4;
+  const p = cfg.gateDate.split('-').map(Number);
+  return Date.UTC(p[0], p[1] - 1, p[2], Number(tm[1]), Number(tm[2])) - tz * 3600000;
+}
+const GATE_CSS = `body{background:radial-gradient(circle at 20% -10%,rgba(139,111,240,.32),transparent 50%),radial-gradient(circle at 90% 110%,rgba(111,214,232,.16),transparent 45%),linear-gradient(165deg,#07041a,#120a2e 60%,#0a0620)}
+.card{text-align:center;padding:34px 22px 26px}.ico{width:60px;height:60px;border-radius:20px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#6fd6e8,#8b6ff0);box-shadow:0 10px 30px rgba(139,111,240,.4)}
+h1{font-size:28px}h1 em{font-style:normal;background:linear-gradient(100deg,#6fd6e8,#b9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 6px}.cd div{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:16px;padding:13px 4px}
+.cd b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.cd span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a79fcb;font-weight:700}
+.when{font-size:13px;color:#a79fcb;margin:14px 0 0}.msg{margin:16px 0 0;font-size:15px;color:#e6e1ff;font-style:italic}`;
+function countdownPage(openAt, cfg, serverNow) {
+  const when = new Date(openAt).toLocaleString('es-BO', { timeZone: 'America/La_Paz', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const msg = (cfg.gateMsg || '').trim();
+  const js = '<script>(function(){var T=' + openAt + ',off=' + serverNow + '-Date.now();function p(n){return(n<10?"0":"")+n}' +
+    'function tick(){var s=Math.max(0,Math.floor((T-(Date.now()+off))/1000));if(s<=0){location.reload();return}' +
+    'var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,a=document.querySelectorAll(".cd b");' +
+    'a[0].textContent=d;a[1].textContent=p(h);a[2].textContent=p(m);a[3].textContent=p(x)}tick();setInterval(tick,1000)})();</script>';
+  return shell('Una sorpresa en camino · Link Emocional',
+    '<main class="card"><div class="ico">' + ic('clock', '#fff') + '</div>' +
+    '<h1>Tu sorpresa se abre <em>pronto</em></h1><p style="margin:0">Alguien preparó algo especial para ti. Todavía no es el momento.</p>' +
+    '<div class="cd"><div><b>0</b><span>días</span></div><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>' +
+    '<div class="when">Se abre el ' + esc(when) + ' (hora de Bolivia)</div>' +
+    (msg ? '<div class="msg">“' + esc(msg) + '”</div>' : '') +
+    '<div class="small">Hecho con <a href="/">Link Emocional</a></div></main>' + js, GATE_CSS);
+}
+// Candado genérico para los diseños que no traen el suyo
+function lockOverlay(cfg) {
+  const code = String(cfg.code || '').trim().toLowerCase();
+  const css = '#leLock{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 20% 0,rgba(139,111,240,.35),transparent 55%),#0a0620;font-family:Quicksand,system-ui,sans-serif;color:#f2f0fb}' +
+    '#leLock .b{width:100%;max-width:360px;text-align:center}#leLock .i{width:58px;height:58px;border-radius:19px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#6fd6e8,#8b6ff0)}' +
+    '#leLock h2{margin:0 0 6px;font-size:24px}#leLock p{margin:0 0 16px;color:#b9b2d9;font-size:14px}#leLock input{width:100%;font:inherit;font-size:17px;text-align:center;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;outline:none}' +
+    '#leLock button{margin-top:12px;width:100%;font:inherit;font-weight:800;padding:14px;border:0;border-radius:14px;color:#fff;background:linear-gradient(120deg,#8b6ff0,#6fd6e8);cursor:pointer}#leLock .e{height:18px;margin-top:8px;font-size:13px;color:#ff9a9a}';
+  const lock = '<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const html = '<div id="leLock"><div class="b"><div class="i">' + lock + '</div><h2>Esta sorpresa tiene candado</h2><p>' + esc(cfg.hint || 'Escribe el código para abrirla') + '</p>' +
+    '<input id="leLockIn" autocomplete="off" autocapitalize="off" placeholder="Código"><button id="leLockBt" type="button">Abrir</button><div class="e" id="leLockEr"></div></div></div>';
+  const js = '<script>(function(){var C=' + JSON.stringify(code) + ',i=document.getElementById("leLockIn"),e=document.getElementById("leLockEr");' +
+    'function go(){if(i.value.trim().toLowerCase()===C){document.getElementById("leLock").remove()}else{e.textContent="Ese no es el código. Inténtalo de nuevo.";i.select()}}' +
+    'document.getElementById("leLockBt").onclick=go;i.addEventListener("keydown",function(ev){if(ev.key==="Enter")go()});' +
+    'try{document.documentElement.style.overflow="hidden"}catch(x){}var o=new MutationObserver(function(){if(!document.getElementById("leLock")){document.documentElement.style.overflow="";o.disconnect()}});o.observe(document.body,{childList:true});})();</script>';
+  return '<style>' + css + '</style>' + html + js;
+}
+
 module.exports = L.wrap(async function (req, res) {
   const query = req.query || {};
   const id = query.id ? String(query.id).toLowerCase() : '';
@@ -104,7 +152,20 @@ module.exports = L.wrap(async function (req, res) {
   const html = tpl ? L.loadTemplateHtml(tpl.kind === 'power' ? (tpl.player || 'power-player') : tpl.slug) : null;
   if (!html) return L.sendHtml(res, 500, shell('Error', '<main class="card"><h1>Diseño no disponible</h1><p>Escríbenos por WhatsApp y lo resolvemos.</p></main>'));
 
-  let out = tpl.kind === 'power' ? R.render(html, 'st', L.powerMeta(row, tpl)) : R.render(html, tpl.kind, row.config);
+  const perm = L.pageState(row, now) === 'permanent';
+  let cfg = row.config;
+  if (cfg && typeof cfg === 'object') {
+    // Candado y cuenta regresiva son Premium: solo cuentan en páginas permanentes
+    if (!perm) { cfg = Object.assign({}, cfg, { lockOn: false, gateDate: '' }); }
+    else {
+      const at = gateOpenAt(cfg);
+      if (at && at > now) return L.sendHtml(res, 200, countdownPage(at, cfg, now));
+    }
+  }
+  let out = tpl.kind === 'power' ? R.render(html, 'st', L.powerMeta(row, tpl)) : R.render(html, tpl.kind, cfg);
+  if (perm && cfg && cfg.lockOn && cfg.code && html.indexOf('id="lockIn"') < 0) {
+    out = out.replace('</body>', function () { return lockOverlay(cfg) + '</body>'; });
+  }
   const base = L.baseUrl(req);
   const head = '<meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website">' +
     '<meta property="og:title" content="Alguien te preparó una sorpresa 💗">' +
