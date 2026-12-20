@@ -12,7 +12,14 @@
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/fx.css">
 <script src="protection.js"></script>
-<link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"></head>
+<link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><style>
+.qprev{display:flex;justify-content:center;margin:4px 0 14px}.qprev canvas{width:210px;max-width:70%;height:auto;border-radius:18px;background:transparent;filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}
+.qg{margin-top:12px}.qg>b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:7px}
+.qseg,.qpre{display:flex;flex-wrap:wrap;gap:7px}.qseg button,.qpre button{font:inherit;font-size:13px;padding:8px 12px;border-radius:11px;border:1.5px solid rgb(var(--t-w) / .2);background:transparent;color:inherit;cursor:pointer}
+.qseg button.on,.qpre button.on{border-color:var(--pink,#ff4d79);background:rgba(255,77,121,.14)}
+.colors i{display:inline-block}
+</style>
+</head>
 <body>
 <canvas id="stars"></canvas>
 <header id="top"></header>
@@ -58,11 +65,16 @@
       '<div class="hero-gift"><div class="g">🎁</div><h1>' + (pend ? 'Tu creación está <span style="color:var(--pink)">guardada</span>' : exp ? 'Tu página <span style="color:var(--bad)">expiró</span>' : '¡Tu página está lista!') + '</h1></div>' +
       '<p class="sub" style="margin-top:8px">' + (pend ? 'Actívala con el pago y tu enlace queda listo para compartir. Mientras tanto puedes seguir editándola.' : exp ? 'Reactívala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
 
-      '<section class="card"><div class="qrbox"><div class="qr" id="qr"></div><div style="flex:1;min-width:0">' +
-        '<h2>Tu código QR</h2><p class="hint" style="margin-bottom:10px">Cambia los colores, descárgalo e imprímelo o mándalo.</p>' +
-        '<div class="colors" id="pal"></div></div></div>' +
-        '<div class="row" style="margin-top:14px"><select class="in" id="qrStyle"><option value="rounded">Puntos suaves</option><option value="dots">Círculos</option><option value="classy-rounded">Elegante</option><option value="square">Clásico</option></select>' +
-        '<button class="btn ghost sm" id="bQr" style="flex:0 0 auto">⬇ Descargar QR</button></div></section>' +
+      '<section class="card qrs"><h2>Tu código QR' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
+        '<p class="hint" style="margin-bottom:12px">' + (perm ? 'Personalízalo a tu gusto y descárgalo para imprimirlo o mandarlo.' : 'Pruébalo a tu gusto. El QR personalizado se desbloquea al hacer permanente tu página, sin costo extra.') + '</p>' +
+        '<div class="qprev"><canvas id="qcv" width="400" height="400"></canvas></div>' +
+        '<div class="qg"><b>Estilo</b><div class="qpre" id="qPre"></div></div>' +
+        '<div class="qg"><b>Colores</b><div class="colors" id="pal"></div></div>' +
+        '<div class="qg"><b>Forma</b><div class="qseg" id="qDots"></div></div>' +
+        '<div class="qg"><b>Centro</b><div class="qseg" id="qCen"></div><input class="in" id="qTxt" maxlength="2" placeholder="Letra o emoji" style="display:none;margin-top:8px;max-width:160px"></div>' +
+        '<div class="qg"><b>Marco</b><div class="qseg" id="qFr"></div><input class="in" id="qLbl" maxlength="28" value="Escanea tu sorpresa 💌" style="display:none;margin-top:8px"></div>' +
+        '<div class="qg"><b>Fondo</b><div class="colors" id="qBg"></div></div>' +
+        '<div class="stack" style="margin-top:14px" id="qAct"></div></section>' +
 
       '<section class="card"><div class="linkrow"><input class="in" id="lnk" readonly value="' + LE.esc(customUrl || url) + '"><button class="btn sm" id="bCopy" style="flex:none">Copiar</button></div>' +
         (customUrl ? '<p class="hint" style="margin:10px 0 0">Enlace original: <span class="mono">' + LE.esc(url) + '</span></p>' : '') + '</section>' +
@@ -83,29 +95,120 @@
             '<button class="btn ghost" id="bSlug">Lo quiero</button>') + '</section>';
 
     // QR
-    var qrEl = $('qr');
-    qr = new QRCodeStyling({
-      width: 600, height: 600, type: 'canvas', data: customUrl || url, margin: 8,
-      qrOptions: { errorCorrectionLevel: 'H' },
-      dotsOptions: { type: 'rounded', color: PAL[0].dots },
-      backgroundOptions: { color: '#ffffff' },
-      cornersSquareOptions: { type: 'extra-rounded', color: PAL[0].c },
-      cornersDotOptions: { type: 'dot', color: PAL[0].d },
-      image: HEART, imageOptions: { margin: 4, imageSize: 0.3, hideBackgroundDots: true }
-    });
-    qr.append(qrEl);
-    var cur = PAL[0];
+    var QS = 800;
+    var st = { pal: 0, dots: 'rounded', cen: 'heart', ctext: '', fr: 'none', lbl: 'Escanea tu sorpresa 💌', bg: '#ffffff' };
+    var PRE = [
+      { n: 'Clásico', s: { pal: 3, dots: 'square', cen: 'none', fr: 'none', bg: '#ffffff' } },
+      { n: 'Romántico', s: { pal: 1, dots: 'rounded', cen: 'heart', fr: 'card', bg: '#fff5f8' } },
+      { n: 'Elegante', s: { pal: 0, dots: 'classy-rounded', cen: 'heart', fr: 'border', bg: '#ffffff' } },
+      { n: 'Fresco', s: { pal: 2, dots: 'dots', cen: 'heart', fr: 'card', bg: '#f1fbff' } },
+      { n: 'Dorado', s: { pal: 5, dots: 'classy-rounded', cen: 'initial', fr: 'border', bg: '#fffaf0' } }
+    ];
+    PAL.push({ n: 'Atardecer', dots: '#7a1f3d', c: '#ff7a45', d: '#ff4d79' }, { n: 'Bosque', dots: '#14442c', c: '#2e9e63', d: '#e8b923' }, { n: 'Dorado', dots: '#3b2a0a', c: '#c9971c', d: '#e8b923' }, { n: 'Noche', dots: '#0b1437', c: '#3a56d4', d: '#8a5cff' });
+    var qr = new QRCodeStyling({ width: QS, height: QS, type: 'canvas', data: customUrl || url, margin: 10, qrOptions: { errorCorrectionLevel: 'H' },
+      dotsOptions: { type: 'rounded', color: PAL[0].dots }, backgroundOptions: { color: '#ffffff' },
+      cornersSquareOptions: { type: 'extra-rounded', color: PAL[0].c }, cornersDotOptions: { type: 'dot', color: PAL[0].d },
+      image: HEART, imageOptions: { margin: 4, imageSize: 0.3, hideBackgroundDots: true } });
+    var cv = $('qcv'), busy = false, again = false;
+    function centerImg() {
+      if (st.cen === 'none') return null;
+      if (st.cen === 'heart') return HEART;
+      var t = (st.cen === 'initial' ? (st.ctext || 'T') : (st.ctext || '💗')); var c = document.createElement('canvas'); c.width = c.height = 200;
+      var x = c.getContext('2d'); x.fillStyle = st.bg; x.beginPath(); x.arc(100, 100, 100, 0, 7); x.fill();
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      if (st.cen === 'initial') { x.fillStyle = PAL[st.pal].c; x.font = '700 120px Georgia,serif'; x.fillText(t.toUpperCase(), 100, 108); }
+      else { x.font = '110px sans-serif'; x.fillText(t, 100, 108); }
+      return c.toDataURL('image/png');
+    }
+    function opts(plain) {
+      var p = PAL[plain ? 3 : st.pal], img = plain ? null : centerImg();
+      return { image: img || undefined, dotsOptions: { type: plain ? 'square' : st.dots, color: p.dots }, backgroundOptions: { color: plain ? '#ffffff' : st.bg },
+        cornersSquareOptions: { type: plain ? 'square' : 'extra-rounded', color: p.c }, cornersDotOptions: { type: plain ? 'square' : 'dot', color: p.d } };
+    }
+    function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+    function compose(img, target, S) {
+      var k = S / QS, pad = st.fr === 'none' ? 0 : Math.round(56 * k), bar = st.fr === 'none' ? 0 : Math.round(120 * k);
+      target.width = S + pad * 2; target.height = S + pad * 2 + bar;
+      var x = target.getContext('2d'), p = PAL[st.pal], W = target.width, H = target.height, lbl = (st.lbl || '').trim();
+      x.clearRect(0, 0, W, H);
+      if (st.fr === 'none') { x.drawImage(img, 0, 0, S, S); return; }
+      if (st.fr === 'card') {
+        var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, p.c); g.addColorStop(1, p.d);
+        x.fillStyle = g; rr(x, 0, 0, W, H, 56 * k); x.fill();
+        x.save(); rr(x, pad, pad, S, S, 28 * k); x.clip(); x.drawImage(img, pad, pad, S, S); x.restore();
+        x.fillStyle = '#fff';
+      } else {
+        x.fillStyle = '#fff'; rr(x, 0, 0, W, H, 56 * k); x.fill();
+        var g2 = x.createLinearGradient(0, 0, W, H); g2.addColorStop(0, p.c); g2.addColorStop(1, p.d);
+        x.lineWidth = 14 * k; x.strokeStyle = g2; rr(x, 7 * k, 7 * k, W - 14 * k, H - 14 * k, 50 * k); x.stroke();
+        x.save(); rr(x, pad, pad, S, S, 24 * k); x.clip(); x.drawImage(img, pad, pad, S, S); x.restore();
+        x.fillStyle = p.dots;
+      }
+      var fs = 46 * k; x.font = '700 ' + fs + 'px system-ui,-apple-system,Segoe UI,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      while (lbl && x.measureText(lbl).width > W - pad * 1.6 && fs > 18 * k) { fs -= 2 * k; x.font = '700 ' + fs + 'px system-ui,sans-serif'; }
+      if (lbl) x.fillText(lbl, W / 2, pad + S + bar / 2 + 2 * k);
+    }
+    function draw() {
+      if (busy) { again = true; return; } busy = true;
+      qr.update(opts(false)); qr.getRawData('png').then(function (bl) {
+        var im = new Image(); im.onload = function () { compose(im, cv, 400); busy = false; if (again) { again = false; draw(); } }; im.src = URL.createObjectURL(bl);
+      }).catch(function () { busy = false; });
+    }
+    function seg(id, items, key, after) {
+      var box = $(id); box.innerHTML = '';
+      items.forEach(function (it) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = it[1]; b.dataset.v = it[0];
+        b.onclick = function () { st[key] = it[0]; sync(); if (after) after(); draw(); }; box.appendChild(b);
+      });
+    }
+    function sync() {
+      Array.prototype.forEach.call(document.querySelectorAll('.qseg'), function (bx) {
+        var key = { qDots: 'dots', qCen: 'cen', qFr: 'fr' }[bx.id];
+        Array.prototype.forEach.call(bx.children, function (b) { b.classList.toggle('on', b.dataset.v === st[key]); });
+      });
+      Array.prototype.forEach.call($('pal').children, function (e, i) { e.classList.toggle('on', i === st.pal); });
+      Array.prototype.forEach.call($('qBg').children, function (e) { e.classList.toggle('on', e.dataset.v === st.bg); });
+      Array.prototype.forEach.call($('qPre').children, function (e) { e.classList.toggle('on', e.dataset.i === String(st.pre)); });
+      $('qTxt').style.display = (st.cen === 'initial' || st.cen === 'emoji') ? '' : 'none';
+      $('qTxt').placeholder = st.cen === 'initial' ? 'Inicial (ej. A)' : 'Emoji (ej. 💗)';
+      $('qLbl').style.display = st.fr === 'none' ? 'none' : '';
+    }
+    seg('qDots', [['rounded', 'Suave'], ['dots', 'Círculos'], ['classy-rounded', 'Elegante'], ['square', 'Clásico']], 'dots');
+    seg('qCen', [['heart', '💗'], ['initial', 'Inicial'], ['emoji', 'Emoji'], ['none', 'Ninguno']], 'cen', function () { $('qTxt').value = ''; st.ctext = ''; });
+    seg('qFr', [['none', 'Sin marco'], ['card', 'Tarjeta'], ['border', 'Borde']], 'fr');
     PAL.forEach(function (p, i) {
-      var s = document.createElement('i'); s.style.background = 'linear-gradient(135deg,' + p.c + ',' + p.d + ')'; s.title = p.n;
-      if (!i) s.className = 'on';
-      s.onclick = function () {
-        cur = p; Array.prototype.forEach.call($('pal').children, function (x) { x.classList.remove('on'); }); s.classList.add('on');
-        qr.update({ dotsOptions: { color: p.dots }, cornersSquareOptions: { color: p.c }, cornersDotOptions: { color: p.d } });
-      };
-      $('pal').appendChild(s);
+      var e = document.createElement('i'); e.style.background = 'linear-gradient(135deg,' + p.c + ',' + p.d + ')'; e.title = p.n;
+      e.onclick = function () { st.pal = i; st.pre = null; sync(); draw(); }; $('pal').appendChild(e);
     });
-    $('qrStyle').onchange = function () { qr.update({ dotsOptions: { type: this.value, color: cur.dots } }); };
-    $('bQr').onclick = function () { qr.download({ name: 'link-emocional-qr', extension: 'png' }); };
+    ['#ffffff', '#fff5f8', '#fffaf0', '#f1fbff', '#f3f0ff'].forEach(function (c) {
+      var e = document.createElement('i'); e.style.background = c; e.dataset.v = c; e.onclick = function () { st.bg = c; st.pre = null; sync(); draw(); }; $('qBg').appendChild(e);
+    });
+    PRE.forEach(function (p, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = p.n;
+      b.onclick = function () { st.pre = i; Object.keys(p.s).forEach(function (k) { st[k] = p.s[k]; }); st.ctext = ''; $('qTxt').value = ''; sync(); draw(); }; $('qPre').appendChild(b);
+    });
+    $('qTxt').oninput = function () { st.ctext = this.value; draw(); };
+    $('qLbl').oninput = function () { st.lbl = this.value; draw(); };
+    // el estilo "Romántico" de entrada
+    st.pre = 1; Object.keys(PRE[1].s).forEach(function (k) { st[k] = PRE[1].s[k]; });
+    function dl(cvs, name) { cvs.toBlob(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); }, 'image/png'); }
+    function dlBasic() {
+      var q2 = new QRCodeStyling({ width: 1000, height: 1000, type: 'canvas', data: customUrl || url, margin: 20, qrOptions: { errorCorrectionLevel: 'H' }, dotsOptions: { type: 'square', color: '#111111' }, backgroundOptions: { color: '#ffffff' } });
+      q2.download({ name: 'qr-basico', extension: 'png' });
+    }
+    if (perm) {
+      $('qAct').innerHTML = '<button class="btn" id="bQr">⬇ Descargar QR (alta calidad)</button>';
+      $('bQr').onclick = function () {
+        qr.update(opts(false)); qr.getRawData('png').then(function (bl) {
+          var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); compose(im, c, QS); dl(c, 'link-emocional-qr.png'); }; im.src = URL.createObjectURL(bl);
+        });
+      };
+    } else {
+      $('qAct').innerHTML = '<button class="btn" id="bQrU">🔒 Desbloquear mi QR personalizado</button><button class="btn ghost" id="bQr">⬇ Descargar QR básico (gratis)</button>';
+      $('bQrU').onclick = function () { LE.openPermanent({ id: id, url: url, expired: exp, price: info.price, name: info.template_name }); };
+      $('bQr').onclick = dlBasic;
+    }
+    sync(); draw();
     $('bCopy').onclick = function () { LE.copy($('lnk').value); };
     $('lnk').onclick = function () { this.select(); };
 
