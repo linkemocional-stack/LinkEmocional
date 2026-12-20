@@ -1622,8 +1622,8 @@ var n3 = PRODUCTS.filter(function(p){ return p.precioNoPersonalizado === 0; }).l
 [['cntCon', n1], ['cntTodos', n2], ['cntSin', n2], ['cntGra', n3]].forEach(function(x){ var e = document.getElementById(x[0]); if (e) e.textContent = x[1]; });
 }
 function setCatalogMode(mode){
-var wantFree = mode === 'gratis';
-if (wantFree) mode = 'nopersonalizado';
+var wantFree = false;
+mode = 'personalizado';
 if (mode !== catalogMode) { occFilter = ""; dimFilter = ""; sortMode = "rec"; queryText = ""; }
 catalogMode = mode;
 var note = document.getElementById('catNote');
@@ -1673,13 +1673,9 @@ var thumbInner = isThree
 ? '<canvas id="' + thumbId + '"></canvas>'
 : '<div class="thumb2d" id="' + thumbId + '"></div>';
 var priceHtml = isFree ? 'Gratis' : formatPrice(priceShown);
-var pedirLabel = isFree ? 'Escríbenos' : 'Pedir';
-var waMsg = encodeURIComponent('Hola! Me interesa el diseño "' + p.name + '" 💗');
-var waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waMsg;
+var leSlugC = (p.preview && p.preview.indexOf('frame-') === 0) ? p.preview.slice(6) : null;
+var crearHref = 'crear.html' + (leSlugC ? '?t=' + leSlugC : '');
 var noEditorHtml = '';
-if (catalogMode === 'personalizado' && p.precioNoPersonalizado != null) {
-noEditorHtml = '<div class="also-noeditor">🔓 Sin editor: ' + formatPrice(p.precioNoPersonalizado) + '</div>';
-}
 var introOverlayHtml = '';
 if (p.id === 'flores-amarillas-3d') {
 introOverlayHtml =
@@ -1720,9 +1716,8 @@ noEditorHtml +
 '<button type="button" class="btn btn-details" data-product-id="' + p.id + '">🎁 Ver qué incluye</button>' +
 '<div class="card-actions">' +
 '<button type="button" class="btn btn-video" data-product-id="' + p.id + '">Ver Video</button>' +
-'<a class="btn whatsapp" href="' + waHref + '" target="_blank">' + WHATSAPP_SVG + pedirLabel + '</a>' +
+'<a class="btn whatsapp" href="' + crearHref + '">✨ Crear</a>' +
 '</div>' +
-paymentRowHtml(p, isFree) +
 '</div>'
 };
 }
@@ -1979,14 +1974,12 @@ de editor donde no correspondia. Ahora depende solo de la seccion en
 la que el usuario esta parado ahora mismo. */
 var editorAqui = (catalogMode === 'personalizado');
 if (editorAqui && p.features && p.features.length) {
-var nota = (p.precioNoPersonalizado != null)
-? '🔓 ¿Prefieres algo ya armado y más barato? También existe sin editor, tal como está, por ' + formatPrice(p.precioNoPersonalizado) + '.'
-: null;
+var nota = '💳 Pruébalo 16 horas gratis. Si te gusta, la haces permanente con tarjeta y se activa al instante.';
 return {
 intro: 'No es un video armado por otro: es TU regalo, con tu foto y tu frase, abriéndose frente a esa personita especial 💫',
 heading: '✏️ Con el Editor Link Emocional lo haces 100% tuyo',
 items: p.features,
-closing: 'Lo editas las veces que quieras hasta que quede perfecto. Recién cuando estés conforme, se genera tu HTML final — listo para enviar.',
+closing: 'Lo editas las veces que quieras hasta que quede perfecto y luego compartes tu enlace.',
 note: nota
 };
 }
@@ -2061,14 +2054,11 @@ var waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waMsg;
 var pedirLabel = isFree ? 'Escríbenos' : 'Pedir';
 /* --- Link Emocional: boton "Crear mi pagina" (sistema de paginas con vencimiento) --- */
 var leSlug = (p.preview && p.preview.indexOf('frame-') === 0) ? p.preview.slice(6) : null;
-var leCrear = (leSlug && catalogMode === 'personalizado' && window.LE_TEMPLATE_SLUGS && window.LE_TEMPLATE_SLUGS.indexOf(leSlug) >= 0)
-? '<a class="le-crear" href="crear.html?t=' + leSlug + '">✨ Crear mi página gratis · 16 h</a>' : '';
+var leCrear = '<a class="le-crear" href="crear.html' + (leSlug ? '?t=' + leSlug : '') + '">✨ Crear con este diseño · pruébalo 16 h gratis</a>';
 document.getElementById('detalleActions').innerHTML = leCrear +
 '<div class="detalle-actions-main">' +
 '<button type="button" class="btn btn-video" data-product-id="' + p.id + '">Ver Video</button>' +
-'<a class="btn whatsapp" href="' + waHref + '" target="_blank">' + WHATSAPP_SVG + pedirLabel + '</a>' +
-'</div>' +
-paymentRowHtml(p, isFree);
+'</div>';
 initVideoButtons();
 initPagoButtons();
 /* la vista tiene que estar visible ANTES de armar el preview 3D: si el
