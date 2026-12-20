@@ -77,7 +77,7 @@
 <button class="lp-btn ghost" type="button" onclick="showView('catalogo','personalizado')"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Ver catálogo</button>
 </div>
 <div class="lp-chips"><span>16 horas gratis</span><span>Editor incluido</span><span>Compártelo por WhatsApp o donde quieras</span></div>
-<a class="pro-pill" href="#pro">✦ Nuevo: Calendario Pro y Power Link <i>→</i></a>
+<a class="pro-pill" href="#pro"><span class="pp-n">Nuevo</span>Calendario Pro y Power Link <i>→</i></a>
 </div>
 <div class="lp-stage" id="lpStage">
 <div class="lp-phone"><iframe id="lpDemo" src="previews/nuestro-videojuego.html" title="Demo del diseño" loading="lazy"></iframe></div>
@@ -118,8 +118,8 @@
 <h2>Experiencias <em>Pro</em></h2>
 <p class="lp-sub">Para cuando una sola página se queda corta. Armas una experiencia completa uniendo varios diseños de Link Emocional, cada uno personalizado por ti.</p>
 <div class="pro-grid">
-<a class="pro-card" href="estudio.html?t=calendario-pro"><span class="pro-vis cal" aria-hidden="true"><i>1</i><i>2</i><i class="o"></i><i>4</i><i>5</i><i class="o"></i><i>7</i><i>8</i></span><b>Calendario Pro</b><span class="pro-d">Hasta 31 puertas y detrás de cada una un diseño distinto de Link Emocional, personalizado por ti. Se abren cuando quieras o en su fecha.</span><ul class="pro-l"><li>Cada día es un diseño completo</li><li>Apertura libre o por fecha</li><li>Música y carta final</li></ul><span class="pro-f"><em data-pro="calendario-pro">$14.99</em><i>Armar mi calendario →</i></span></a>
-<a class="pro-card" href="estudio.html?t=power-link"><span class="pro-vis pow" aria-hidden="true"><i></i><i></i><i></i></span><b>Power Link</b><span class="pro-d">Tu experiencia armada escena por escena, como una presentación. Diseña desde cero con el editor libre (textos, fotos, stickers y animaciones que tú acomodas) o combina cualquiera de nuestros diseños.</span><ul class="pro-l"><li>Editor libre: arrastra, gira y anima</li><li>Hasta 12 escenas en el orden que quieras</li><li>Un solo enlace, con música y mensaje final</li></ul><span class="pro-f"><em data-pro="power-link">$11.99</em><i>Crear mi Power Link →</i></span></a>
+<a class="pro-card" href="estudio.html?t=calendario-pro"><span class="pro-new">Nuevo</span><span class="pro-vis cal" aria-hidden="true"><span class="pv-top"><em>Diciembre</em></span><span class="pv-grid"><i>1</i><i>2</i><i>3</i><i class="n">4</i><i class="l"><small>24 dic</small></i><i class="l"><small>25 dic</small></i><i class="l"><small>26 dic</small></i><i class="l"><small>27 dic</small></i></span></span><b>Calendario Pro</b><span class="pro-d">Hasta 31 puertas y detrás de cada una un diseño distinto de Link Emocional, personalizado por ti. Se abren cuando quieras o en su fecha.</span><ul class="pro-l"><li>Cada día es un diseño completo, personalizado por ti</li><li>Apertura libre, o una fecha para cada puerta</li><li>8 temas, bienvenida propia, música y carta final</li><li>Candado con código y cuenta regresiva opcionales</li></ul><span class="pro-f"><em data-pro="calendario-pro">$14.99</em><i>Armar mi calendario →</i></span></a>
+<a class="pro-card" href="estudio.html?t=power-link"><span class="pro-new">Nuevo</span><span class="pro-vis pow" aria-hidden="true"><span class="ph p1"><b>Para ti</b><s></s></span><span class="ph p2"><b>Nuestra<br>historia</b><s></s></span><span class="ph p3"><b>♥</b><s></s></span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></span><b>Power Link</b><span class="pro-d">Tu experiencia armada escena por escena, como una presentación. Diseña desde cero con el editor libre (textos, fotos, stickers y animaciones que tú acomodas) o combina cualquiera de nuestros diseños.</span><ul class="pro-l"><li>Editor libre: arrastra, gira y anima</li><li>Hasta 12 escenas en el orden que quieras</li><li>Temas, bienvenida propia, música y mensaje final</li><li>Candado con código y cuenta regresiva opcionales</li></ul><span class="pro-f"><em data-pro="power-link">$11.99</em><i>Crear mi Power Link →</i></span></a>
 </div></div></section>
 <section class="lp-sec" id="precios"><div class="lp-in"><div class="pz-teaser">
 <div><h2>Precios que <em>no te duelen</em></h2>
@@ -290,7 +290,7 @@ set('lpLink',Number(lk).toFixed(2));set('lpLinkBs','≈ Bs '+(lk*fx).toFixed(2))
 <div class="pz-lab">Ideas de nombres</div><div class="pz-ideas"><span>/mi-familia</span><span>/te-amo-sofi</span><span>/nuestro-dia</span><span>/para-ti</span><span>/feliz-cumple-ana</span></div>
 <div class="pz-lp"><s id="pzLinkOld">Bs 10</s><strong id="pzLinkNew">Bs 5</strong><small>incluido con tu página permanente</small></div>
 </div>
-<div class="pz-card b pz-calc" id="pzCalcCard">
+<div class="pz-card b pz-calc" id="pzCalcCard" hidden style="display:none">
 <span class="pz-ib"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span>
 <h3>Regala más, paga menos</h3>
 <p>Para cumpleaños, aniversarios, fechas especiales o para toda la familia. Calcula tu ahorro.</p>
@@ -312,12 +312,12 @@ set('lpLink',Number(lk).toFixed(2));set('lpLinkBs','≈ Bs '+(lk*fx).toFixed(2))
 </div>
 </div>
 
-<div class="pz-sub" id="pzEarnHead"><h3>Gana descuentos</h3><span>Ayúdanos a crecer y paga menos</span></div>
-<div class="pz-earn" id="pzEarn"></div>
+<div class="pz-sub" id="pzEarnHead" hidden style="display:none"><h3>Gana descuentos</h3><span>Ayúdanos a crecer y paga menos</span></div>
+<div class="pz-earn" id="pzEarn" hidden style="display:none"></div>
 
 <div class="pz-sub"><h3>Todo esto va incluido</h3><span>En todos los niveles</span></div>
 <div class="pz-inc">
-<span>Todo el editor: fotos, música y colores</span><span>Nunca expira</span><span>Sin marca de Link Emocional</span><span>Enlace y código QR descargable</span><span>Se ve perfecto en el celular</span><span>Soporte por WhatsApp</span>
+<span>Todo el editor: fotos, música y colores</span><span>Nunca expira</span><span>Sin marca de Link Emocional</span><span>Enlace con tu nombre, gratis</span><span>QR personalizado y tarjeta para imprimir</span><span>Candado con código y cuenta regresiva</span><span>Se ve perfecto en el celular</span><span>Soporte por WhatsApp</span>
 </div>
 
 <div class="pz-sub"><h3>Prueba vs. permanente</h3><span>Pruebas todo antes de pagar</span></div>
@@ -327,7 +327,9 @@ set('lpLink',Number(lk).toFixed(2));set('lpLinkBs','≈ Bs '+(lk*fx).toFixed(2))
 <div class="r" role="row"><span>Editor de textos y colores</span><i>✓</i><i class="on">✓</i></div>
 <div class="r" role="row"><span>Fotos propias</span><i>Hasta 3</i><i class="on">Todas las del diseño</i></div>
 <div class="r" role="row"><span>Tu propia música</span><i>—</i><i class="on">✓</i></div>
-<div class="r" role="row"><span>Enlace con tu nombre</span><i>—</i><i class="on">Opcional</i></div>
+<div class="r" role="row"><span>Enlace con tu nombre</span><i>—</i><i class="on">Incluido</i></div>
+<div class="r" role="row"><span>QR personalizado y tarjeta</span><i>Básico</i><i class="on">✓</i></div>
+<div class="r" role="row"><span>Candado y cuenta regresiva</span><i>—</i><i class="on">✓</i></div>
 <div class="r" role="row"><span>Etiqueta de Link Emocional</span><i>Sí</i><i class="on">No</i></div>
 <div class="r" role="row"><span>Precio</span><i>Gratis</i><i class="on" id="pzCmpP">desde $2.49</i></div>
 </div>
@@ -498,7 +500,7 @@ document.addEventListener('DOMContentLoaded', function () {
   $('pzCL').addEventListener('change', function () { withLink = this.checked; renderCalc(); });
 
   /* la calculadora se oculta si PACKS_ACTIVOS = false */
-  if (C.PACKS_ACTIVOS === false) { $('pzCalcCard').hidden = true; $('pzLinkCard').parentNode.style.gridTemplateColumns = '1fr'; }
+  if (true) { $('pzCalcCard').hidden = true; $('pzLinkCard').parentNode.style.gridTemplateColumns = '1fr'; }
 
   /* animación de escritura del enlace */
   (function () {

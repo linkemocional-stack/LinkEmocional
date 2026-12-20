@@ -283,3 +283,6 @@ animation:leAurora 32s ease-in-out infinite alternate;will-change:transform}
 .gprem{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,196,88,.5);color:#ffc458}
 #bPay .mb{display:none}
 @media(max-width:600px){#bPay .mb{display:inline}}
+
+.grp>summary .gprem,.grp>summary .gst.prem{margin-left:auto!important;margin-right:12px;flex:none}
+.grp>summary{gap:6px}

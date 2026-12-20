@@ -11,6 +11,16 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Figtree','Segoe UI',system-ui,sans-serif;touch-action:manipulation}
 body{display:flex;flex-direction:column}
+@media(min-width:900px){
+body{display:grid;grid-template-columns:1fr 420px;grid-template-rows:auto minmax(0,1fr)}
+#top{grid-column:1/3}
+#wrap{grid-column:1;grid-row:2;min-height:0}
+#dock{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-height:0;border-top:0;border-left:1px solid var(--ln)}
+#tabs{order:1;border-bottom:1px solid var(--ln);padding:6px}
+#panel{order:2;display:block;flex:1;max-height:none;overflow:auto;border-bottom:0;padding:16px 16px 20px}
+#tabs button{font-size:12px;padding:9px 2px}
+}
+
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #top{flex:none;display:flex;align-items:center;gap:7px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--ln)}
 #top h1{flex:1;min-width:0;font:700 14px 'Figtree';text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -115,7 +125,7 @@ function snap(){HIST.push(JSON.stringify(CFG));if(HIST.length>25)HIST.shift();$(
 $('bUn').onclick=function(){if(!HIST.length)return;CFG=JSON.parse(HIST.pop());if(SEL>=CFG.elementos.length)SEL=-1;$('bUn').disabled=!HIST.length;refresh();panel()};
 /* ----- escala ----- */
 function fit(){var w=$('wrap'),k=Math.min((w.clientWidth-16)/360,(w.clientHeight-16)/640);K=Math.max(.2,k);cv.style.transform='translate(-50%,-50%) scale('+K+')';cv.style.setProperty('--hk',(1/K).toFixed(3));draw()}
-addEventListener('resize',fit);
+addEventListener('resize',fit);addEventListener('load',function(){fit();setTimeout(fit,300)});if(window.ResizeObserver)new ResizeObserver(fit).observe($('wrap'));
 function upd(stat){try{fr.contentWindow.LBUpdate(CFG,stat!==false)}catch(e){}}
 function refresh(){DIRTY=true;upd(true);draw()}
 function draw(){

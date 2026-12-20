@@ -37,6 +37,8 @@
 .st-opt:active{transform:scale(.97)}
 .st-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--glass-strong);backdrop-filter:blur(14px);border-top:1px solid var(--border)}
 .st-bar .btn{padding:13px 14px}
+@media(min-width:620px){.st-bar{padding-left:calc((100% - 560px)/2 + 18px);padding-right:calc((100% - 560px)/2 + 18px)}}
+.st-bar .btn{width:auto;min-width:0}.st-bar .btn.ghost{flex:0 0 auto}.st-bar #bPub{flex:1 1 auto}
 .st-full{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}
 .st-full header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0b0b14;color:#fff;font:700 14px 'Figtree',sans-serif}
 .st-full header button{border:1px solid #fff4;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font:700 13px 'Figtree',sans-serif}
@@ -46,6 +48,14 @@
 .st-price{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--border);font:600 13.5px 'Figtree',sans-serif}
 .st-price b{font-size:16px}
 .st-tip{font-size:13px;color:var(--muted);margin:8px 0 0}
+.st-adv{margin-top:16px;border:1px solid var(--border);border-radius:14px;padding:0 14px}
+.st-adv summary{cursor:pointer;padding:13px 0;font:700 14px 'Figtree',sans-serif;list-style:none;display:flex;align-items:center;gap:8px}
+.st-adv summary::-webkit-details-marker{display:none}
+.st-adv summary::after{content:'+';margin-left:auto;color:var(--pink);font-size:18px}.st-adv[open] summary::after{content:'–'}
+.st-opt-tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgb(var(--t-w) / .08);color:var(--muted)}
+.st-advb{padding:0 0 14px}
+.st-sw{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font:700 13.5px 'Figtree',sans-serif;cursor:pointer}.st-sw input{width:20px;height:20px;accent-color:var(--pink)}
+.st-date{display:flex;align-items:center;gap:8px;margin-top:6px;font:600 12.5px 'Figtree',sans-serif;color:var(--muted)}.st-date input{flex:1;padding:6px 8px;font-size:13px;margin:0}
 </style>
 <script src="protection.js"></script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"></head>
@@ -91,7 +101,7 @@
       '<p class="muted">' + (isCal ? 'Cada día abre un diseño distinto de Link Emocional, y tú personalizas cada uno.' : 'Une varios diseños de Link Emocional en una sola experiencia, en el orden que tú quieras.') + '</p></div>';
     h += '<div class="card st-card"><h2><span class="st-n">1</span> Datos generales</h2><div id="gen"></div></div>';
     h += '<div class="card st-card"><h2><span class="st-n">2</span> ' + (isCal ? 'Los días' : 'Las escenas') + '</h2>' +
-      '<p class="hint" style="margin:0">' + (isCal ? 'Elige un diseño para cada día (mínimo ' + min + ', máximo ' + max + ').' : 'Mínimo ' + min + ', máximo ' + max + '. Se ven en este orden.') + '</p>' +
+      '<p class="hint" style="margin:0">' + (isCal ? (G.modo === 'fecha' ? 'Elige un diseño para cada día y, si quieres, la fecha en que se abre (vacía = un día después del anterior). ' : 'Elige un diseño para cada día. ') + 'Mínimo ' + min + ', máximo ' + max + '.' : 'Mínimo ' + min + ', máximo ' + max + '. Se ven en este orden.') + '</p>' +
       '<div class="st-list" id="list"></div>' +
       '<button class="btn ghost" id="bAdd" type="button" style="margin-top:12px">＋ ' + (isCal ? 'Agregar un día' : 'Agregar una escena') + '</button></div>';
     h += '<div class="card st-card"><h2><span class="st-n">3</span> ' + (editId ? 'Guarda y listo' : 'Publica') + '</h2>' +
@@ -105,8 +115,24 @@
 
   function buildGen() {
     var box = $('gen'); box.innerHTML = '';
-    T.groups[0].fields.forEach(function (f) {
+    var fields = T.groups[0].fields.slice(), extra = (T.groups[1] && T.groups[1].fields) || [];
+    if (extra.length) {
+      var det = document.createElement('details'); det.className = 'st-adv'; det.id = 'advBox';
+      det.innerHTML = '<summary>' + E(T.groups[1].title) + ' <span class="st-opt-tag">Opcional</span></summary><div class="st-advb"></div>';
+      var wasOpen = window.__advOpen; if (wasOpen) det.open = true;
+      det.addEventListener('toggle', function () { window.__advOpen = det.open; });
+      box._extra = det;
+    }
+    function build(f, into) {
       if (f.key === 'inicio' && G.modo !== 'fecha') return;
+      if (f.key === 'lockOn') {
+        var sw = document.createElement('label'); sw.className = 'st-sw'; sw.innerHTML = '<input type="checkbox"><span>' + E(f.label) + '</span>';
+        var ck = sw.querySelector('input'); ck.checked = !!G.lockOn; ck.onchange = function () { G.lockOn = ck.checked; save(); }; into.appendChild(sw); return;
+      }
+      if (f.key === 'code' || f.key === 'hint') { /* se muestran siempre; el candado solo cuenta si está activado */ }
+      buildOne(f, into);
+    }
+    function buildOne(f, box) {
       if (f.type === 'audio') {
         var w = document.createElement('div');
         w.innerHTML = '<label class="st-lbl">' + E(f.label) + '</label>';
@@ -135,10 +161,11 @@
       else ctl = '<input class="in" type="text" maxlength="' + (f.max || 120) + '">';
       w2.innerHTML = lab + ctl;
       var el = w2.querySelector('.in'); el.value = G[f.key] == null ? '' : G[f.key];
-      el.oninput = el.onchange = function () { G[f.key] = el.value; if (f.key === 'modo') { buildGen(); } save(); };
-      if (f.showIf && G[f.showIf.key] !== f.showIf.v) { /* sin condicion en esta version */ }
+      el.oninput = el.onchange = function () { G[f.key] = el.value; if (f.key === 'modo') { save(); draw(); return; } save(); };
       box.appendChild(w2);
-    });
+    }
+    fields.forEach(function (f) { build(f, box); });
+    if (box._extra) { var ab = box._extra.querySelector('.st-advb'); extra.forEach(function (f) { build(f, ab); }); box.appendChild(box._extra); }
   }
 
   function labelPh(i) { return isCal ? 'Título del día ' + (i + 1) + ' (opcional)' : 'Título de la escena (opcional)'; }
@@ -152,6 +179,11 @@
         (isCal ? '' : '<button type="button" data-a="up" title="Subir">↑</button><button type="button" data-a="down" title="Bajar">↓</button>') +
         '<button type="button" data-a="del" title="Quitar">✕</button></div></div>';
       r.querySelector('.in').oninput = function (e) { s.label = e.target.value; save(); };
+      if (isCal && G.modo === 'fecha') {
+        var dd = document.createElement('div'); dd.className = 'st-date'; dd.innerHTML = '<span>Se abre el</span><input class="in" type="date" value="' + E(s.fecha || '') + '">';
+        dd.querySelector('input').onchange = function (e) { s.fecha = e.target.value; save(); };
+        r.querySelector('.st-mid').appendChild(dd);
+      }
       [].forEach.call(r.querySelectorAll('button'), function (b) {
         b.onclick = function () {
           var a = b.dataset.a;
@@ -209,7 +241,7 @@
   function meta() {
     var m = clone(G); delete m.escenas;
     m.tipo = T.power.mode; m.local = true; m.id = 'preview';
-    m.escenas = SC.map(function (s) { var t = bySlug(s.slug) || {}; return { slug: s.slug, name: t.name || '', emoji: t.emoji || '', label: s.label || '' }; });
+    m.escenas = SC.map(function (s) { var t = bySlug(s.slug) || {}; return { slug: s.slug, name: t.name || '', emoji: t.emoji || '', label: s.label || '', fecha: s.fecha || '' }; });
     return m;
   }
   function preview() {
@@ -230,7 +262,7 @@
 
   /* ---------------- guardar / publicar ---------------- */
   function save() { if (editId) return; try { localStorage.setItem(DKEY, JSON.stringify({ t: T.slug, G: G, SC: SC })); } catch (e) { } }
-  function payload() { var c = clone(G); c.escenas = SC.map(function (s) { return { slug: s.slug, label: s.label || '', cfg: s.cfg }; }); return c; }
+  function payload() { var c = clone(G); c.escenas = SC.map(function (s) { return { slug: s.slug, label: s.label || '', fecha: s.fecha || '', cfg: s.cfg }; }); return c; }
   function publish() {
     if (SC.length < T.power.min) return LE.toast('Necesitas al menos ' + T.power.min + (isCal ? ' días.' : ' escenas.'), true);
     var b = $('bPub'), txt = b.innerHTML; b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Guardando…';
@@ -251,7 +283,7 @@
     isCal = T.power.mode === 'calendario';
     G = clone(T.defaults); delete G.escenas;
     if (cfg) { Object.keys(G).forEach(function (k) { if (k in cfg) G[k] = cfg[k]; }); }
-    if (cfg && cfg.escenas) SC = cfg.escenas.map(function (e) { return { slug: e.slug, label: e.label || '', cfg: e.cfg }; });
+    if (cfg && cfg.escenas) SC = cfg.escenas.map(function (e) { return { slug: e.slug, label: e.label || '', fecha: e.fecha || '', cfg: e.cfg }; });
     if (!SC.length) {
       var seeds = isCal ? ['nuestro-arbolito', 'nuestro-acuario', 'nuestro-tren', 'nuestra-casita'] : ['diseno-libre'];
       SC = seeds.filter(function (s) { var t = bySlug(s); return t && allowed().indexOf(t) >= 0; }).map(function (s) { return { slug: s, label: '', cfg: clone(bySlug(s).defaults) }; });

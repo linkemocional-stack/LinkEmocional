@@ -100,6 +100,7 @@
 
     /* ---------------- motor de respuestas ---------------- */
     var FAQ = D.faq, IDF = {}, TITLES = {
+      'seccion': 'Para qué sirve esta sección', 'guia-diseno': 'Guía de este diseño', 'candado': 'Candado', 'cuenta-regresiva': 'Cuenta regresiva', 'qr-personalizado': 'QR personalizado y tarjeta', 'mis-paginas-guia': 'Qué pasa con mis páginas', 'pagos-paises': 'Países y pagos', 'cal-tema': 'Temas del calendario',
       'que-es': 'Qué es Link Emocional', 'como-creo': 'Cómo creo mi página', 'gratis': 'La prueba gratis', 'expira': 'Qué pasa a las 16 horas', 'permanente': 'Cómo hago permanente', 'precios': 'Cuánto cuesta', 'niveles': 'Qué incluye cada nivel', 'enlace-nombre': 'Enlace con mi nombre', 'compartir': 'Cómo comparto', 'editar': 'Cómo edito después', 'fotos': 'Fotos', 'musica': 'Música', 'diseno': '¿Qué diseño elijo?', '2d3d': '2D o 3D', 'celular': 'Celular o PC', 'cuenta': 'Cuenta', 'limite': 'Límite de páginas', 'reembolso': 'Reembolsos', 'privacidad': 'Privacidad', 'contacto': 'Hablar con una persona', 'error': 'Algo no funciona', 'regalo-nombre': 'Ideas de regalo', 'cal-que': 'Calendario Pro', 'cal-ideas': 'Ideas para los días', 'cal-fecha': 'Apertura por fecha', 'pow-que': 'Power Link', 'pow-libre': 'Cómo uso el Diseño libre', 'pow-contador': 'El contador', 'pow-boton': 'Botón sorpresa', 'pow-efectos': 'Efectos de partículas', 'pow-ideas': 'Ideas para armar mi Power Link', 'pro-precio': 'Precio de los Pro', 'pro-activar': 'Cómo se activa un Pro', 'pro-musica': 'Música y fotos en los Pro', 'cal-personalizar': 'Guíame con el Calendario Pro', 'pow-personalizar': 'Guíame con el Power Link', 'pro-diferencia': 'Calendario o Power Link', 'pro-editar': 'Editar mi Pro después', 'pro-compartir': 'Cómo comparto un Pro', 'pow-animacion': 'Animaciones', 'pow-plantillas': 'Plantillas del Diseño libre', 'pow-capas': 'Capas y deshacer', 'cuando-enviar': 'Cuándo lo envío', 'musica-elegir': 'Qué canción elijo', 'fotos-tips': 'Consejos de fotos', 'movil-estudio': 'Estudio en el celular'
     };
     var VOC = {};
@@ -262,10 +263,28 @@
         var groups = (t.groups || []).map(function (g) { return g.title; }).filter(Boolean);
         var nf = 0; (t.groups || []).forEach(function (g) { nf += (g.fields || []).length; });
         var txt = '**' + t.name + '**' + (t.desc ? ': ' + t.desc : '') + '\n\n';
-        if (groups.length) txt += 'Tiene estas secciones para personalizar: ' + groups.join(', ') + '.\n\n';
+        if (groups.length) txt += 'Esto puedes personalizar:\n' + (t.groups || []).filter(function (g) { return g.title; }).map(function (g) { var fl = (g.fields || []).map(function (f) { return f.label; }).filter(Boolean).slice(0, 5).join(', '); return '- **' + g.title + '**' + (fl ? ': ' + fl : '') + (g.prem ? ' (Premium, se activa al hacerla permanente)' : ''); }).join('\n') + '\n\n';
         txt += 'Mi consejo:\n1. Empieza por los **textos principales** (título y mensaje).\n2. Luego sube tus **fotos** (mejor verticales y con buena luz).\n3. Cambia la **música** al final.\n4. Toca **Vista previa** antes de crear.';
         say(txt, ['Ideas de mensaje', 'Fotos', 'Música', 'Cómo publico']);
       });
+    }
+
+    var SECC = [
+      [/candado/, 'El **Candado** pide un código antes de abrir tu página. Tú eliges el código y una pista (por ejemplo «nuestra fecha especial»). Es **Premium**: funciona cuando tu página es permanente, sin costo extra. En la prueba gratis no se ve.'],
+      [/cuenta regresiva/, 'La **Cuenta regresiva** bloquea tu página hasta una fecha y hora. Antes de esa hora, quien abra el enlace solo ve el reloj y tu mensaje de espera; el contenido ni siquiera se envía. Perfecto para un cumpleaños a medianoche. Es **Premium** (página permanente).'],
+      [/musica|cancion|audio/, 'Aquí eliges la **música de fondo**. En la prueba gratis se usa la del diseño; al hacerla permanente puedes subir tu propia canción. Elige una que signifique algo para ustedes.'],
+      [/foto|imagen|galeria|recuerdo/, 'Aquí van tus **fotos**. Mejor verticales, con buena luz y de momentos que se recuerden con cariño. En la prueba gratis puedes subir hasta 3.'],
+      [/enlace|link|boton/, 'En esta sección puedes poner un **enlace o botón** (por ejemplo a una canción de Spotify o YouTube). Es Premium: se activa al hacer permanente tu página.'],
+      [/color|tema|estilo|fondo|apariencia/, 'Aquí cambias el **estilo visual**: colores, fondo y apariencia. Elige uno que combine con la persona y con la ocasión.'],
+      [/dato|general|titulo|nombre|texto|mensaje|carta|final|portada/, 'Aquí van los **textos principales**: para quién es, el título y tu mensaje. Escríbelo como si hablaras con esa persona; las frases cortas y sinceras emocionan más.']
+    ];
+    function flowSeccion() {
+      var el = LAST && LAST.el && LAST.el.isConnected ? LAST.el : null, g = el && el.closest('details,.grp,.st-sec,fieldset');
+      if (!g) { var o = document.querySelector('details[open] > summary'); g = o ? o.parentNode : null; }
+      var tt = g ? ((g.querySelector('summary,legend,h2,h3') || {}).textContent || '') : '';
+      var n = norm(tt), r = null; SECC.forEach(function (x) { if (!r && x[0].test(n)) r = x[1]; });
+      if (!g || !r) return say('Toca un campo o abre una sección y te explico para qué sirve y qué poner. También puedes pedirme **Guía de este diseño** para ver todo lo que se puede personalizar.', ['Guía de este diseño', 'Ideas de mensaje']);
+      say('**' + tt.replace(/Premium|Opcional/gi, '').trim() + '**\n\n' + r, ['Ideas de mensaje', 'Fotos', 'Música', 'Cómo publico']);
     }
     function flowCampo() {
       if (!LAST || !LAST.el || !LAST.el.isConnected) return say('Toca primero un campo de texto y te doy ideas para ese campo.', ['Ideas de mensaje']);
@@ -371,6 +390,8 @@
       if (f.act === 'disenos') { return askMotivo('diseno', f.a); }
       if (f.act === 'estructuras') { return askMotivo('estructura', f.a); }
       if (f.act === 'calideas') { return flowCalIdeas(); }
+      if (f.act === 'guia') { return flowGuia(); }
+      if (f.act === 'seccion') { return flowSeccion(); }
       say(f.a, f.chips, f.act === 'wa' ? waBtn : null);
     }
 
@@ -381,7 +402,7 @@
       if (PAGE === 'crear' && curSlug()) {
         tpls().then(function () {
           var t = tplBy(curSlug()), nm = t ? t.name : 'tu diseño';
-          say('¡Hola! Soy **Linky**. Estás armando **' + nm + '**. Te ayudo con ideas de textos, consejos para fotos y música, o lo que no entiendas.', ['Ideas de mensaje', 'Guía de este diseño', 'Fotos', 'Música', 'Cómo publico']);
+          say('¡Hola! Soy **Linky**. Estás armando **' + nm + '**. Te explico qué lleva cada sección, te doy ideas para tus textos y te digo qué poner en cada campo. Toca cualquier campo y pídeme ideas, o abre una sección y pregúntame para qué sirve.', ['Guía de este diseño', 'Para qué sirve esta sección', 'Ideas de mensaje', 'Candado', 'Cómo publico']);
         });
         return;
       }
@@ -390,7 +411,8 @@
         say('¡Hola! Soy **Linky**. Estás en el estudio del **' + (pw ? 'Power Link' : 'Calendario Pro') + '**. Te ayudo a decidir qué poner, con ideas de mensajes y estructuras.', pw ? ['Ideas para armar mi Power Link', 'Cómo uso el Diseño libre', 'Ideas de mensaje', 'Cómo se activa un Pro'] : ['Ideas para los días del calendario', 'Ideas de mensaje', 'Cómo funciona el calendario', 'Cómo se activa un Pro']);
         return;
       }
-      if (PAGE === 'listo') return say('¡Hola! Soy **Linky**. Tu página está lista. ¿Te ayudo a compartirla o a hacerla permanente?', ['Cómo comparto', 'Qué pasa a las 16 horas', 'Cómo hago permanente']);
+      if (PAGE === 'listo') return say('¡Hola! Soy **Linky**. Tu página está lista. Te ayudo a compartirla, a personalizar tu QR o a hacerla permanente.', ['Cómo comparto', 'QR personalizado y tarjeta', 'Qué pasa a las 16 horas', 'Cómo hago permanente']);
+      if (PAGE === 'mis') return say('¡Hola! Soy **Linky**. Aquí ves tus páginas: gratis (16 h), pendientes de pago y permanentes. Te explico qué hacer con cada una.', ['Qué pasa con mis páginas', 'Cómo hago permanente', 'Cómo edito después']);
       say('¡Hola! Soy **Linky**, tu guía en Link Emocional. Te ayudo con **ideas de mensajes**, a **elegir el diseño** perfecto y a resolver cualquier duda.', ['Ideas para un mensaje', '¿Qué diseño elijo?', 'Cuánto cuesta', 'Cómo funciona', 'Calendario Pro y Power Link']);
     }
     function open() {

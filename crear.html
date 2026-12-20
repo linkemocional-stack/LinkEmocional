@@ -596,8 +596,12 @@
     f.innerHTML = '';
     tpl.groups.forEach(function (g, gi) {
       var d = h('details', 'grp'); d.open = was ? !!was[gi] : gi === 0;
-      d.appendChild(h('summary', '', E(g.title) + '<span class="gst" hidden></span>' + ((!PERM && !EMBED && g.fields.some(function (x) { return x.type === 'audio'; })) ? '<span class="gprem">Premium</span>' : '')));
+      d.appendChild(h('summary', '', E(g.title) + '<span class="gst" hidden></span>' + ((!PERM && !EMBED && (g.prem || g.fields.some(function (x) { return x.type === 'audio'; }))) ? '<span class="gprem">Premium</span>' : '')));
       var body = h('div', 'body');
+      if (g.prem) body.appendChild(h('p', 'muted', (g.title === 'Candado'
+        ? 'Quien abra tu enlace tendrá que escribir el código para ver la sorpresa. '
+        : 'Hasta la fecha elegida, quien abra tu enlace verá una cuenta regresiva en lugar de la sorpresa. ') +
+        (PERM ? 'Aquí no se muestra: solo funciona en tu enlace final.' : 'Se activa al hacer permanente tu página, sin costo extra. Aquí no se muestra: solo en tu enlace final.')));
       g.fields.forEach(function (sp) { body.appendChild(field(sp, sp.obj && cfg[sp.obj] && typeof cfg[sp.obj] === 'object' ? cfg[sp.obj] : cfg, sp.key)); });
       var rb = h('button', 'restore', 'Restaurar esta sección'); rb.type = 'button'; rb.hidden = true;
       rb.onclick = function () {
