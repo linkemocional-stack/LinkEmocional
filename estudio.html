@@ -31,6 +31,9 @@
 .st-act .on{background:var(--grad);color:var(--on-brand);border-color:transparent}
 .st-mini{display:flex;gap:5px}
 .st-mini button{flex:1;padding:5px 0}
+.st-q{grid-column:1/-1;display:grid;gap:7px;margin-top:2px}.st-q textarea.in{min-height:76px;resize:vertical;font-size:14px;margin:0}.st-q .in{margin:0;font-size:13.5px}
+.st-kind{display:inline-flex;align-items:center;gap:6px;font:800 11px 'Figtree',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.st-ideas{justify-self:start;border:1px dashed var(--border);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:700 12px 'Figtree',sans-serif;cursor:pointer}
 .st-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px;max-height:56vh;overflow:auto}
 .st-opt{border:1px solid var(--border);border-radius:14px;padding:12px 10px;text-align:center;cursor:pointer;background:transparent;color:var(--ink);font:700 13px 'Figtree',sans-serif}
 .st-opt b{display:block;font-size:26px;margin-bottom:4px}
@@ -168,6 +171,16 @@
     if (box._extra) { var ab = box._extra.querySelector('.st-advb'); extra.forEach(function (f) { build(f, ab); }); box.appendChild(box._extra); }
   }
 
+  var QK = {
+    carta: { i: '✉️', n: 'Carta', d: 'Una carta para ese día', ph: 'Querida Valeria: gracias por…' },
+    vale: { i: '🎟️', n: 'Vale', d: 'Un vale para canjear', ph: 'Vale por un masaje de espalda' },
+    mensaje: { i: '💬', n: 'Mensaje', d: 'Una frase corta', ph: 'Hoy quiero recordarte que…' }
+  };
+  var QIDEAS = {
+    carta: ['Querida persona especial: gracias por hacer que cada día se sienta como en casa. Cada puerta de este calendario es algo que quería decirte.\n\nCon cariño.', 'Hoy me acordé de la primera vez que nos reímos juntos. Desde ahí supe que contigo todo se siente más fácil.', 'No sé cómo agradecerte todo lo que haces sin que te lo pida. Esta carta es solo una parte de lo que siento.', 'Si pudiera guardar un día contigo en una cajita, sería este. Gracias por estar.', 'Quiero que sepas que cuando todo se complica, pensar en ti me calma. Eso vale más que cualquier regalo.'],
+    vale: ['Vale por un abrazo largo, sin prisa', 'Vale por una cena cocinada por mí', 'Vale por un masaje de espalda', 'Vale por una película que tú elijas, sin quejas', 'Vale por un desayuno en la cama', 'Vale por una tarde sin celular, solo tú y yo', 'Vale por un deseo: tú lo pides, yo lo cumplo'],
+    mensaje: ['Hoy quiero recordarte lo mucho que vales.', 'Gracias por existir en mi vida.', 'Eres mi persona favorita en el mundo.', 'Que tu día sea tan lindo como tú.', 'Contigo, hasta lo simple se vuelve especial.', 'Pensé en ti y sonreí. Así de fácil.', 'Falta poco para vernos. Ya lo estoy contando.']
+  };
   function labelPh(i) { return isCal ? 'Título del día ' + (i + 1) + ' (opcional)' : 'Título de la escena (opcional)'; }
   function buildList() {
     var L = $('list'); L.innerHTML = '';
@@ -179,6 +192,27 @@
         (isCal ? '' : '<button type="button" data-a="up" title="Subir">↑</button><button type="button" data-a="down" title="Bajar">↓</button>') +
         '<button type="button" data-a="del" title="Quitar">✕</button></div></div>';
       r.querySelector('.in').oninput = function (e) { s.label = e.target.value; save(); };
+      var QUICK = !!s.tipo;
+      if (QUICK) {
+        r.querySelector('.st-des').innerHTML = '<span class="st-kind">' + (QK[s.tipo] || {}).i + ' ' + (QK[s.tipo] || {}).n + '</span>';
+        var ea = r.querySelector('[data-a="edit"]'); ea.textContent = '💡 Frase'; ea.dataset.a = 'idea';
+        var sw = r.querySelector('[data-a="swap"]'); if (sw) sw.remove();
+        var q = document.createElement('div'); q.className = 'st-q';
+        q.innerHTML = '<textarea class="in" maxlength="900" placeholder="' + E((QK[s.tipo] || {}).ph || '') + '">' + E(s.texto || '') + '</textarea>';
+        q.querySelector('textarea').oninput = function (e) { s.texto = e.target.value; save(); };
+        r.appendChild(q);
+      }
+      if (isCal) {
+        var q2 = r.querySelector('.st-q') || (function () { var z = document.createElement('div'); z.className = 'st-q'; r.appendChild(z); return z; })();
+        var li = document.createElement('input'); li.className = 'in'; li.type = 'url'; li.placeholder = 'Enlace de YouTube o Spotify (opcional)'; li.value = s.enlace || '';
+        li.onchange = function (e) { s.enlace = e.target.value.trim(); save(); };
+        if (!QUICK && !s.enlace) {
+          li.style.display = 'none';
+          var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'st-ideas'; tg.textContent = '＋ Enlace de YouTube o Spotify';
+          tg.onclick = function () { tg.remove(); li.style.display = ''; li.focus(); }; q2.appendChild(tg);
+        }
+        q2.appendChild(li);
+      }
       if (isCal && G.modo === 'fecha') {
         var dd = document.createElement('div'); dd.className = 'st-date'; dd.innerHTML = '<span>Se abre el</span><input class="in" type="date" value="' + E(s.fecha || '') + '">';
         dd.querySelector('input').onchange = function (e) { s.fecha = e.target.value; save(); };
@@ -188,6 +222,7 @@
         b.onclick = function () {
           var a = b.dataset.a;
           if (a === 'edit') return editScene(i);
+          if (a === 'idea') { var IDS = QIDEAS[s.tipo] || []; s.texto = IDS[Math.floor(Math.random() * IDS.length)]; save(); return buildList(); }
           if (a === 'swap') return pickDesign(function (slug) { s.slug = slug; s.cfg = clone(bySlug(slug).defaults); save(); buildList(); });
           if (a === 'up' && i > 0) { SC.splice(i - 1, 0, SC.splice(i, 1)[0]); }
           if (a === 'down' && i < SC.length - 1) { SC.splice(i + 1, 0, SC.splice(i, 1)[0]); }
@@ -205,7 +240,15 @@
 
   function addScene() {
     if (SC.length >= T.power.max) return;
-    pickDesign(function (slug) { SC.push({ slug: slug, label: '', cfg: clone(bySlug(slug).defaults) }); save(); buildList(); });
+    var addDesign = function () { pickDesign(function (slug) { SC.push({ slug: slug, label: '', cfg: clone(bySlug(slug).defaults) }); save(); buildList(); }); };
+    if (!isCal) return addDesign();
+    var m = LE.modal('<h2>¿Qué hay en este día?</h2><div class="st-pick" id="kg"></div>'), g = m.querySelector('#kg');
+    [['carta'], ['vale'], ['mensaje']].forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'st-opt'; b.innerHTML = '<b>' + QK[k[0]].i + '</b>' + QK[k[0]].n + '<small style="display:block;font-weight:600;color:var(--muted);margin-top:3px">' + QK[k[0]].d + '</small>';
+      b.onclick = function () { m.closeModal(); SC.push({ tipo: k[0], slug: '', label: '', texto: '', enlace: '' }); save(); buildList(); }; g.appendChild(b);
+    });
+    var bd = document.createElement('button'); bd.type = 'button'; bd.className = 'st-opt'; bd.style.gridColumn = '1 / -1'; bd.innerHTML = '<b>🎨</b>Un diseño de Link Emocional<small style="display:block;font-weight:600;color:var(--muted);margin-top:3px">Una escena animada y personalizable</small>';
+    bd.onclick = function () { m.closeModal(); addDesign(); }; g.appendChild(bd);
   }
 
   function pickDesign(done) {
@@ -241,14 +284,14 @@
   function meta() {
     var m = clone(G); delete m.escenas;
     m.tipo = T.power.mode; m.local = true; m.id = 'preview';
-    m.escenas = SC.map(function (s) { var t = bySlug(s.slug) || {}; return { slug: s.slug, name: t.name || '', emoji: t.emoji || '', label: s.label || '', fecha: s.fecha || '' }; });
+    m.escenas = SC.map(function (s) { var t = bySlug(s.slug) || {}; return { slug: s.slug, name: t.name || '', emoji: t.emoji || '', label: s.label || '', fecha: s.fecha || '', tipo: s.tipo || '', texto: s.texto || '', enlace: s.enlace || '' }; });
     return m;
   }
   function preview() {
     var b = $('bPrev'), old = b.innerHTML; b.disabled = true; b.textContent = 'Preparando…';
-    var slugs = SC.map(function (s) { return s.slug; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var slugs = SC.map(function (s) { return s.slug; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
     Promise.all([getHtml('power-player')].concat(slugs.map(getHtml))).then(function (r) {
-      var html = r[0], rendered = SC.map(function (s) { var t = bySlug(s.slug); return LE_RENDER.render(HTML[s.slug], t.kind, s.cfg); });
+      var html = r[0], rendered = SC.map(function (s) { var t = bySlug(s.slug); if (!t) return ''; return LE_RENDER.render(HTML[s.slug], t.kind, s.cfg); });
       window.LE_STUDIO_SCENE = function (i) { return rendered[i] || ''; };
       var box = document.createElement('div'); box.className = 'st-full';
       box.innerHTML = '<header><span>Vista previa</span><button type="button">Cerrar ✕</button></header>';
@@ -262,7 +305,7 @@
 
   /* ---------------- guardar / publicar ---------------- */
   function save() { if (editId) return; try { localStorage.setItem(DKEY, JSON.stringify({ t: T.slug, G: G, SC: SC })); } catch (e) { } }
-  function payload() { var c = clone(G); c.escenas = SC.map(function (s) { return { slug: s.slug, label: s.label || '', fecha: s.fecha || '', cfg: s.cfg }; }); return c; }
+  function payload() { var c = clone(G); c.escenas = SC.map(function (s) { return s.tipo ? { tipo: s.tipo, slug: '', label: s.label || '', fecha: s.fecha || '', texto: s.texto || '', enlace: s.enlace || '' } : { slug: s.slug, label: s.label || '', fecha: s.fecha || '', enlace: s.enlace || '', cfg: s.cfg }; }); return c; }
   function publish() {
     if (SC.length < T.power.min) return LE.toast('Necesitas al menos ' + T.power.min + (isCal ? ' días.' : ' escenas.'), true);
     var b = $('bPub'), txt = b.innerHTML; b.disabled = true; b.textContent = editId ? 'Guardando…' : 'Guardando…';
@@ -283,7 +326,7 @@
     isCal = T.power.mode === 'calendario';
     G = clone(T.defaults); delete G.escenas;
     if (cfg) { Object.keys(G).forEach(function (k) { if (k in cfg) G[k] = cfg[k]; }); }
-    if (cfg && cfg.escenas) SC = cfg.escenas.map(function (e) { return { slug: e.slug, label: e.label || '', fecha: e.fecha || '', cfg: e.cfg }; });
+    if (cfg && cfg.escenas) SC = cfg.escenas.map(function (e) { return { tipo: e.tipo || '', slug: e.slug || '', label: e.label || '', fecha: e.fecha || '', texto: e.texto || '', enlace: e.enlace || '', cfg: e.cfg }; });
     if (!SC.length) {
       var seeds = isCal ? ['nuestro-arbolito', 'nuestro-acuario', 'nuestro-tren', 'nuestra-casita'] : ['diseno-libre'];
       SC = seeds.filter(function (s) { var t = bySlug(s); return t && allowed().indexOf(t) >= 0; }).map(function (s) { return { slug: s, label: '', cfg: clone(bySlug(s).defaults) }; });

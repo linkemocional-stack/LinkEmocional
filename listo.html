@@ -14,6 +14,9 @@
 <script src="protection.js"></script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><style>
 .qprev{display:flex;justify-content:center;margin:4px 0 14px}.qprev canvas{width:210px;max-width:70%;height:auto;border-radius:18px;background:transparent;filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}
+.qtabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgb(var(--t-w) / .07);margin:2px 0 4px}.qtabs button{flex:1;font:700 13px inherit;font-family:inherit;border:0;background:none;color:inherit;opacity:.65;padding:9px 6px;border-radius:11px;cursor:pointer}.qtabs button.on{background:var(--surface,#fff);opacity:1;box-shadow:0 1px 6px rgb(0 0 0 / .12)}
+.qpn{display:none}.qpn.on{display:block}.qctl.locked .qpn{opacity:.4;pointer-events:none;filter:saturate(.5)}
+.qlk{display:flex;gap:11px;align-items:flex-start;margin:10px 0 2px;padding:11px 13px;border-radius:14px;background:rgb(232 185 35 / .12);border:1px solid rgb(232 185 35 / .35);font-size:13px;line-height:1.35}.qlk>span{font-size:18px}.qlk b{display:block;font-size:13.5px}.qlk small{opacity:.75;font-size:12.5px}
 .qg{margin-top:12px}.qg>b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:7px}
 .qseg,.qpre{display:flex;flex-wrap:wrap;gap:7px}.qseg button,.qpre button{font:inherit;font-size:13px;padding:8px 12px;border-radius:11px;border:1.5px solid rgb(var(--t-w) / .2);background:transparent;color:inherit;cursor:pointer}
 .qseg button.on,.qpre button.on{border-color:var(--pink,#ff4d79);background:rgba(255,77,121,.14)}
@@ -66,21 +69,24 @@
       '<p class="sub" style="margin-top:8px">' + (pend ? 'Actívala con el pago y tu enlace queda listo para compartir. Mientras tanto puedes seguir editándola.' : exp ? 'Reactívala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
 
       '<section class="card qrs"><h2>Tu código QR' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
-        '<p class="hint" style="margin-bottom:12px">' + (perm ? 'Personalízalo a tu gusto y descárgalo para imprimirlo o mandarlo.' : 'Pruébalo a tu gusto. El QR personalizado se desbloquea al hacer permanente tu página, sin costo extra.') + '</p>' +
+        '<p class="hint" style="margin-bottom:12px">' + (perm ? 'Personalízalo a tu gusto y descárgalo para imprimirlo o mandarlo.' : 'Este es tu QR básico: ya funciona y lo puedes descargar gratis. Al hacer permanente tu página desbloqueas colores, formas, centro y marco.') + '</p>' +
         '<div class="qprev"><canvas id="qcv" width="400" height="400"></canvas></div>' +
-        '<div class="qg"><b>Estilo</b><div class="qpre" id="qPre"></div></div>' +
+        '<div class="qtabs" id="qTabs"><button type="button" data-p="a" class="on">Estilo</button><button type="button" data-p="b">Forma y centro</button><button type="button" data-p="c">Marco</button></div>' +
+        (perm ? '' : '<div class="qlk"><span>🔒</span><div><b>Personalización Premium</b><small>Se desbloquea al hacer permanente tu página, sin costo extra. Mientras tanto tienes un QR básico que funciona.</small></div></div>') +
+        '<div class="qctl' + (perm ? '' : ' locked') + '">' +
+        '<div class="qpn on" data-p="a"><div class="qg"><b>Estilo</b><div class="qpre" id="qPre"></div></div>' +
         '<div class="qg"><b>Colores</b><div class="colors" id="pal"></div></div>' +
-        '<div class="qg"><b>Forma</b><div class="qseg" id="qDots"></div></div>' +
-        '<div class="qg"><b>Centro</b><div class="qseg" id="qCen"></div><input class="in" id="qTxt" maxlength="2" placeholder="Letra o emoji" style="display:none;margin-top:8px;max-width:160px"></div>' +
-        '<div class="qg"><b>Marco</b><div class="qseg" id="qFr"></div><input class="in" id="qLbl" maxlength="28" value="Escanea tu sorpresa 💌" style="display:none;margin-top:8px"></div>' +
-        '<div class="qg"><b>Fondo</b><div class="colors" id="qBg"></div></div>' +
+        '<div class="qg"><b>Fondo</b><div class="colors" id="qBg"></div></div></div>' +
+        '<div class="qpn" data-p="b"><div class="qg"><b>Forma</b><div class="qseg" id="qDots"></div></div>' +
+        '<div class="qg"><b>Centro</b><div class="qseg" id="qCen"></div><input class="in" id="qTxt" maxlength="2" placeholder="Letra o emoji" style="display:none;margin-top:8px;max-width:160px"></div></div>' +
+        '<div class="qpn" data-p="c"><div class="qg"><b>Marco</b><div class="qseg" id="qFr"></div><input class="in" id="qLbl" maxlength="28" value="Escanea tu sorpresa 💌" style="display:none;margin-top:8px"></div></div></div>' +
         '<div class="stack" style="margin-top:14px" id="qAct"></div></section>' +
 
       '<section class="card qrs"><h2>Tarjeta para imprimir' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
         '<p class="hint" style="margin-bottom:12px">Ideal para regalos físicos: flores, peluches o una carta. La persona apunta la cámara al código y abre tu sorpresa.</p>' +
         '<div class="qprev"><canvas id="ccv" width="300" height="444" style="width:200px;max-width:62%"></canvas></div>' +
-        '<div class="qg"><b>Título</b><input class="in" id="cT1" maxlength="34" value="Una sorpresa para ti"></div>' +
-        '<div class="qg"><b>Mensaje</b><input class="in" id="cT2" maxlength="60" value="Apunta la cámara de tu celular al código"></div>' +
+        '<div class="qg"><b>Título</b><input class="in" id="cT1" maxlength="34" value="Una sorpresa para ti"' + (perm ? '' : ' disabled') + '></div>' +
+        '<div class="qg"><b>Mensaje</b><input class="in" id="cT2" maxlength="60" value="Apunta la cámara de tu celular al código"' + (perm ? '' : ' disabled') + '></div>' +
         '<div class="stack" style="margin-top:14px" id="cAct"></div></section>' +
 
       '<section class="card"><div class="linkrow"><input class="in" id="lnk" readonly value="' + LE.esc(customUrl || url) + '"><button class="btn sm" id="bCopy" style="flex:none">Copiar</button></div>' +
@@ -127,7 +133,9 @@
       else { x.font = '110px sans-serif'; x.fillText(t, 100, 108); }
       return c.toDataURL('image/png');
     }
+    var LOCK = !perm;
     function opts(plain) {
+      plain = plain || LOCK;
       var p = PAL[plain ? 3 : st.pal], img = plain ? null : centerImg();
       return { image: img || undefined, dotsOptions: { type: plain ? 'square' : st.dots, color: p.dots }, backgroundOptions: { color: plain ? '#ffffff' : st.bg },
         cornersSquareOptions: { type: plain ? 'square' : 'extra-rounded', color: p.c }, cornersDotOptions: { type: plain ? 'square' : 'dot', color: p.d } };
@@ -158,7 +166,7 @@
     function draw() {
       if (busy) { again = true; return; } busy = true;
       qr.update(opts(false)); qr.getRawData('png').then(function (bl) {
-        var im = new Image(); im.onload = function () { compose(im, cv, 400); if (!perm) wmark(cv); busy = false; drawCard(); if (again) { again = false; draw(); } }; im.src = URL.createObjectURL(bl);
+        var im = new Image(); im.onload = function () { compose(im, cv, 400); busy = false; drawCard(); if (again) { again = false; draw(); } }; im.src = URL.createObjectURL(bl);
       }).catch(function () { busy = false; });
     }
     function seg(id, items, key, after) {
@@ -194,10 +202,12 @@
       var b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = p.n;
       b.onclick = function () { st.pre = i; Object.keys(p.s).forEach(function (k) { st[k] = p.s[k]; }); st.ctext = ''; $('qTxt').value = ''; sync(); draw(); }; $('qPre').appendChild(b);
     });
+    Array.prototype.forEach.call($('qTabs').children, function (b) { b.onclick = function () { Array.prototype.forEach.call($('qTabs').children, function (x) { x.classList.toggle('on', x === b); }); Array.prototype.forEach.call(document.querySelectorAll('.qpn'), function (p) { p.classList.toggle('on', p.dataset.p === b.dataset.p); }); }; });
     $('qTxt').oninput = function () { st.ctext = this.value; draw(); };
     $('qLbl').oninput = function () { st.lbl = this.value; draw(); };
     // el estilo "Romántico" de entrada
-    st.pre = 1; Object.keys(PRE[1].s).forEach(function (k) { st[k] = PRE[1].s[k]; });
+    var P0 = perm ? 1 : 0; st.pre = P0; Object.keys(PRE[P0].s).forEach(function (k) { st[k] = PRE[P0].s[k]; });
+    if (LOCK) st.pre = null;
     function dl(cvs, name) { cvs.toBlob(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); }, 'image/png'); }
     function dlBasic() {
       var q2 = new QRCodeStyling({ width: 1000, height: 1000, type: 'canvas', data: customUrl || url, margin: 20, qrOptions: { errorCorrectionLevel: 'H' }, dotsOptions: { type: 'square', color: '#111111' }, backgroundOptions: { color: '#ffffff' } });
@@ -207,7 +217,7 @@
       $('qAct').innerHTML = '<button class="btn" id="bQr">⬇ Descargar QR (alta calidad)</button>';
       $('bQr').onclick = function () {
         qr.update(opts(false)); qr.getRawData('png').then(function (bl) {
-          var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); compose(im, c, QS); dl(c, 'link-emocional-qr.png'); }; im.src = URL.createObjectURL(bl);
+          var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); compose(im, c, QS); dl(c, 'mi-qr.png'); }; im.src = URL.createObjectURL(bl);
         });
       };
     } else {
@@ -231,7 +241,7 @@
       x.fillStyle = g; x.fillRect(0, 0, W, 26); x.fillRect(0, H - 26, W, 26);
       x.textAlign = 'center'; x.textBaseline = 'alphabetic';
       x.fillStyle = p.c; x.font = '700 30px system-ui,sans-serif'; if (x.letterSpacing !== undefined) x.letterSpacing = '8px';
-      x.fillText('LINK EMOCIONAL', W / 2 + 4, 120); if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
+      x.fillStyle = g; x.fillRect(W / 2 - 60, 104, 120, 5); if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
       x.fillStyle = p.dots; var t1 = ($('cT1').value || '').trim() || 'Una sorpresa para ti', fs = 84;
       x.font = '700 ' + fs + 'px Georgia,"Times New Roman",serif'; while (x.measureText(t1).width > W - 150 && fs > 40) { fs -= 4; x.font = '700 ' + fs + 'px Georgia,serif'; }
       x.fillText(t1, W / 2, 260);
@@ -255,10 +265,10 @@
     }
     function drawCard() {
       if (cardBusy) { cardAgain = true; return; } cardBusy = true;
-      qrRaw().then(function (im) { cardImg = im; var c = cardDraw(300, im, !perm); ccv.width = c.width; ccv.height = c.height; ccv.getContext('2d').drawImage(c, 0, 0); })
+      qrRaw().then(function (im) { cardImg = im; var c = cardDraw(300, im, false); ccv.width = c.width; ccv.height = c.height; ccv.getContext('2d').drawImage(c, 0, 0); })
         .catch(function () {}).then(function () { cardBusy = false; if (cardAgain) { cardAgain = false; drawCard(); } qr.update(opts(false)); });
     }
-    ['cT1', 'cT2'].forEach(function (i) { $(i).oninput = function () { if (cardImg) { var c = cardDraw(300, cardImg, !perm); ccv.width = c.width; ccv.height = c.height; ccv.getContext('2d').drawImage(c, 0, 0); } }; });
+    ['cT1', 'cT2'].forEach(function (i) { $(i).oninput = function () { if (cardImg) { var c = cardDraw(300, cardImg, false); ccv.width = c.width; ccv.height = c.height; ccv.getContext('2d').drawImage(c, 0, 0); } }; });
     function pdfOf(canvas) {
       var jpg = atob(canvas.toDataURL('image/jpeg', 0.93).split(',')[1]), n = jpg.length, bin = new Uint8Array(n);
       for (var i = 0; i < n; i++) bin[i] = jpg.charCodeAt(i);
@@ -279,8 +289,8 @@
     function saveBlob(bl, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 800); }
     if (perm) {
       $('cAct').innerHTML = '<button class="btn" id="bCpdf">⬇ Descargar PDF para imprimir</button><button class="btn ghost" id="bCpng">⬇ Descargar imagen (PNG)</button>';
-      $('bCpdf').onclick = function () { if (!cardImg) return; saveBlob(pdfOf(cardDraw(1050, cardImg, false)), 'tarjeta-link-emocional.pdf'); };
-      $('bCpng').onclick = function () { if (!cardImg) return; cardDraw(1050, cardImg, false).toBlob(function (bl) { saveBlob(bl, 'tarjeta-link-emocional.png'); }, 'image/png'); };
+      $('bCpdf').onclick = function () { if (!cardImg) return; saveBlob(pdfOf(cardDraw(1050, cardImg, false)), 'tarjeta-qr.pdf'); };
+      $('bCpng').onclick = function () { if (!cardImg) return; cardDraw(1050, cardImg, false).toBlob(function (bl) { saveBlob(bl, 'tarjeta-qr.png'); }, 'image/png'); };
     } else {
       $('cAct').innerHTML = '<button class="btn" id="bCu">🔒 Desbloquear mi tarjeta</button>';
       $('bCu').onclick = function () { LE.openPermanent({ id: id, url: url, expired: exp, price: info.price, name: info.template_name }); };

@@ -41121,7 +41121,8 @@
     "gateDate": "",
     "gateTime": "00:00",
     "gateTz": "-4",
-    "gateMsg": ""
+    "gateMsg": "",
+    "sobre": "estrellas"
    },
    "groups": [
     {
@@ -41144,6 +41145,37 @@
        "label": "Tu firma",
        "type": "text",
        "max": 30
+      },
+      {
+       "key": "sobre",
+       "label": "Sobre de bienvenida",
+       "type": "select",
+       "options": [
+        {
+         "v": "papel",
+         "l": "Papel y lazo (crema)"
+        },
+        {
+         "v": "estrellas",
+         "l": "Noche de estrellas (azul)"
+        },
+        {
+         "v": "verde",
+         "l": "Manto verde"
+        },
+        {
+         "v": "terciopelo",
+         "l": "Terciopelo rojo"
+        },
+        {
+         "v": "rosa",
+         "l": "Rosa con corazones"
+        },
+        {
+         "v": "ninguno",
+         "l": "Sin sobre"
+        }
+       ]
       },
       {
        "key": "tema",

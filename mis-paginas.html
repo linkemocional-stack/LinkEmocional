@@ -14,11 +14,15 @@
 <link rel="stylesheet" href="css/editor.css">
 <style>
 .page.wide{max-width:1040px}
-.mp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
-.mp-tabs button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--glass);color:var(--ink,inherit);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
-.mp-tabs button b{font-size:11.5px;min-width:20px;padding:1px 6px;border-radius:99px;background:rgb(var(--t-w) / .1);text-align:center}
-.mp-tabs button.on{background:var(--ink-dk,#1d1b3a);color:#fff;border-color:transparent}.mp-tabs button.on b{background:rgba(255,255,255,.2)}
+.mp-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;margin:6px 0 20px;border-radius:16px;background:rgb(var(--t-w) / .07);border:1px solid var(--border)}
+.mp-tabs button{font:inherit;font-size:13px;font-weight:700;padding:10px 6px;border-radius:12px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15;text-align:center;transition:.15s}
+.mp-tabs button b{font-size:11px;min-width:22px;padding:1px 7px;border-radius:99px;background:rgb(var(--t-w) / .1)}
+.mp-tabs button.on{background:var(--ink-dk,#1d1b3a);color:#fff;opacity:1;box-shadow:0 4px 12px rgb(0 0 0 / .18)}.mp-tabs button.on b{background:rgba(255,255,255,.2)}
 .mp-tabs button[hidden]{display:none}
+@media(max-width:640px){.mp-tabs{grid-template-columns:repeat(3,1fr)}.mp-tabs button{font-size:12.5px}}
+.pg-card .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pg-card .actions .btn{flex:none;min-width:0;padding:10px 4px;font-size:12.5px;display:flex;flex-direction:column;gap:2px;height:auto;line-height:1.2}
+.pg-card .actions.two{grid-template-columns:1fr auto}.pg-card .actions.two .btn{flex-direction:row;gap:7px;padding:12px 16px;font-size:14px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
 #list>.card.center,#list>.spin,#list>.alert{grid-column:1/-1}
 .pg-top{display:flex;gap:14px;align-items:flex-start}
@@ -73,7 +77,7 @@
     return '<article class="card pg-card" data-id="' + p.id + '"><div class="pg-top">' +
       '<div class="pg-th" data-id="' + p.id + '"><div class="ph">' + E(p.emoji) + '</div>' + (thumbTag(p) ? '<span class="tag">' + thumbTag(p) + '</span>' : '') + '</div>' +
       '<div class="pg-info"><div><h3>' + E(p.titulo || p.template_name) + '</h3>' +
-      '<small>' + E(p.template_name) + ' · creada ' + new Date(p.created_at).toLocaleDateString('es', { day: 'numeric', month: 'short' }) + '</small></div>' +
+      '<small>' + (E(p.titulo || '') === E(p.template_name) ? '' : E(p.template_name) + ' · ') + 'creada ' + new Date(p.created_at).toLocaleDateString('es', { day: 'numeric', month: 'short' }) + '</small></div>' +
       '<div>' + stateChip(p) + (p.slug ? ' <span class="chip">/s/' + E(p.slug) + '</span>' : '') + '</div>' +
       (p.state !== 'permanent' && p.state !== 'expired' && !p.pending ? '<div class="ex" data-exp="' + new Date(p.expires_at).getTime() + '" data-start="' + new Date(p.created_at).getTime() + '"><div class="ex-bar"><i></i></div><p class="ex-msg" hidden>⚠️ ¡Se vence pronto! Hazla permanente para no perderla.</p></div>' : '') +
       '</div></div>' +
@@ -83,9 +87,9 @@
         '<a class="btn ghost sm" href="' + (/^(calendario-pro|power-link)$/.test(p.plantilla || '') ? 'estudio.html' : 'crear.html') + '?edit=' + p.id + '">✏️ Editar</a>' +
         '<a class="btn ghost sm" href="listo.html?id=' + p.id + '">📱 QR</a>' +
       '</div>' +
-      '<div class="actions">' +
+      '<div class="actions two">' +
         (perm ? '' : '<button class="btn sm" data-a="perm" data-exp="' + (exp ? 1 : 0) + '" data-price="' + (p.price || '') + '" data-name="' + E(p.template_name) + '">' + (p.pending ? '💳 Pagar y activar' : exp ? '🔁 Reactivar' : '💫 Hacer permanente') + '</button>') +
-        '<button class="btn danger sm" data-a="del">🗑 Eliminar</button>' +
+        '<button class="btn danger sm" data-a="del" aria-label="Eliminar">🗑 Eliminar</button>' +
       '</div></article>';
   }
   /* ---- miniaturas: lo que personalizó cada persona, cargado solo cuando se ve ---- */
@@ -112,7 +116,7 @@
   function watchThumbs() {
     Array.prototype.forEach.call(document.querySelectorAll('.pg-th'), function (el) { if (thIO) thIO.observe(el); else thQ.push(el); }); thPump();
   }
-  var TABS = [['todas', 'Todas'], ['free', 'Gratis 16 h'], ['pend', 'Pendientes de pago'], ['perm', 'Permanentes'], ['exp', 'Expiradas']];
+  var TABS = [['todas', 'Todas'], ['free', 'Gratis 16 h'], ['pend', 'Por pagar'], ['perm', 'Permanentes'], ['exp', 'Expiradas']];
   function drawTabs() {
     var box = $('tabs'); if (!pages.length) { box.hidden = true; return; }
     box.hidden = false;

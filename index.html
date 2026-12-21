@@ -118,7 +118,7 @@
 <h2>Experiencias <em>Pro</em></h2>
 <p class="lp-sub">Para cuando una sola página se queda corta. Armas una experiencia completa uniendo varios diseños de Link Emocional, cada uno personalizado por ti.</p>
 <div class="pro-grid">
-<a class="pro-card" href="estudio.html?t=calendario-pro"><span class="pro-new">Nuevo</span><span class="pro-vis cal" aria-hidden="true"><span class="pv-top"><em>Diciembre</em></span><span class="pv-grid"><i>1</i><i>2</i><i>3</i><i class="n">4</i><i class="l"><small>24 dic</small></i><i class="l"><small>25 dic</small></i><i class="l"><small>26 dic</small></i><i class="l"><small>27 dic</small></i></span></span><b>Calendario Pro</b><span class="pro-d">Hasta 31 puertas y detrás de cada una un diseño distinto de Link Emocional, personalizado por ti. Se abren cuando quieras o en su fecha.</span><ul class="pro-l"><li>Cada día es un diseño completo, personalizado por ti</li><li>Apertura libre, o una fecha para cada puerta</li><li>8 temas, bienvenida propia, música y carta final</li><li>Candado con código y cuenta regresiva opcionales</li></ul><span class="pro-f"><em data-pro="calendario-pro">$14.99</em><i>Armar mi calendario →</i></span></a>
+<a class="pro-card" href="estudio.html?t=calendario-pro"><span class="pro-new">Nuevo</span><span class="pro-vis cal" aria-hidden="true"><span class="pv-top"><em>Diciembre</em></span><span class="pv-grid"><i>1</i><i>2</i><i>3</i><i class="n">4</i><i class="l"><small>24 dic</small></i><i class="l"><small>25 dic</small></i><i class="l"><small>26 dic</small></i><i class="l"><small>27 dic</small></i></span></span><b>Calendario Pro</b><span class="pro-d">Hasta 31 puertas y detrás de cada una un diseño distinto de Link Emocional, personalizado por ti. Se abren cuando quieras o en su fecha.</span><ul class="pro-l"><li>Cada puerta: carta, vale, mensaje o un diseño animado</li><li>Enlace de YouTube o Spotify en cada día</li><li>5 sobres ilustrados, 8 temas y fecha para cada puerta</li><li>Candado con código y cuenta regresiva opcionales</li></ul><span class="pro-f"><em data-pro="calendario-pro">$14.99</em><i>Armar mi calendario →</i></span></a>
 <a class="pro-card" href="estudio.html?t=power-link"><span class="pro-new">Nuevo</span><span class="pro-vis pow" aria-hidden="true"><span class="ph p1"><b>Para ti</b><s></s></span><span class="ph p2"><b>Nuestra<br>historia</b><s></s></span><span class="ph p3"><b>♥</b><s></s></span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></span><b>Power Link</b><span class="pro-d">Tu experiencia armada escena por escena, como una presentación. Diseña desde cero con el editor libre (textos, fotos, stickers y animaciones que tú acomodas) o combina cualquiera de nuestros diseños.</span><ul class="pro-l"><li>Editor libre: arrastra, gira y anima</li><li>Hasta 12 escenas en el orden que quieras</li><li>Temas, bienvenida propia, música y mensaje final</li><li>Candado con código y cuenta regresiva opcionales</li></ul><span class="pro-f"><em data-pro="power-link">$11.99</em><i>Crear mi Power Link →</i></span></a>
 </div></div></section>
 <section class="lp-sec" id="precios"><div class="lp-in"><div class="pz-teaser">
@@ -281,15 +281,6 @@ set('lpLink',Number(lk).toFixed(2));set('lpLinkBs','≈ Bs '+(lk*fx).toFixed(2))
 <div class="pz-swipe" aria-hidden="true">Desliza para ver todos los niveles →</div>
 
 <div class="pz-duo">
-<div class="pz-card" id="pzLinkCard">
-<span class="pz-ib"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span>
-<h3>Dale tu nombre al regalo</h3>
-<p>Cambia el enlace largo por uno corto, fácil de recordar y de decir en voz alta. Se suma a cualquier diseño.</p>
-<div class="pz-bar" aria-hidden="true"><svg class="ic"><use href="#i-link"/></svg><span class="pz-dom">link-emocional.vercel.app/s/</span><b id="pzTyped"></b><span class="pz-caret"></span><span class="pz-ok" id="pzOk">Disponible</span></div>
-<ul class="pz-bl"><li>Se escribe y se dicta fácil por WhatsApp o en persona</li><li>Queda bonito en el QR y en tus historias</li><li>Elige el nombre que quieras mientras esté libre</li></ul>
-<div class="pz-lab">Ideas de nombres</div><div class="pz-ideas"><span>/mi-familia</span><span>/te-amo-sofi</span><span>/nuestro-dia</span><span>/para-ti</span><span>/feliz-cumple-ana</span></div>
-<div class="pz-lp"><s id="pzLinkOld">Bs 10</s><strong id="pzLinkNew">Bs 5</strong><small>incluido con tu página permanente</small></div>
-</div>
 <div class="pz-card b pz-calc" id="pzCalcCard" hidden style="display:none">
 <span class="pz-ib"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span>
 <h3>Regala más, paga menos</h3>
@@ -462,7 +453,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderLink() {
-    $('pzLinkOld').textContent = main(LINK); $('pzLinkNew').textContent = COMBO > 0 ? main(COMBO) : 'Gratis';
   }
 
   function renderEarn() {
@@ -500,27 +490,8 @@ document.addEventListener('DOMContentLoaded', function () {
   $('pzCL').addEventListener('change', function () { withLink = this.checked; renderCalc(); });
 
   /* la calculadora se oculta si PACKS_ACTIVOS = false */
-  if (true) { $('pzCalcCard').hidden = true; $('pzLinkCard').parentNode.style.gridTemplateColumns = '1fr'; }
+  if (true) { $('pzCalcCard').hidden = true; $('pzCalcCard').parentNode.style.display = 'none'; }
 
-  /* animación de escritura del enlace */
-  (function () {
-    var names = ['maria-te-amo', 'para-mi-familia', 'nuestro-aniversario', 'feliz-cumple-mi-vida'], i = 0, j = 0, dir = 1, el = $('pzTyped'), vis = true;
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-    var ok = $('pzOk');
-    if (still) { el.textContent = names[1]; ok.className = 'pz-ok on'; return; }
-    var card = $('pzLinkCard');
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(card);
-    (function tick() {
-      var d = 110;
-      if (vis && !document.hidden) {
-        j += dir; el.textContent = names[i].slice(0, j);
-        if (dir === 1 && j >= names[i].length) { dir = -1; d = 2200; ok.className = 'pz-ok on'; }
-        else if (dir === -1 && j <= 0) { dir = 1; i = (i + 1) % names.length; d = 400; }
-        else if (dir === -1) { d = 45; ok.className = 'pz-ok'; }
-      }
-      setTimeout(tick, d);
-    })();
-  })();
 
   renderEarn(); build(); renderAll();
   fetch('templates.json').then(function (r) { return r.json(); }).then(function (d) {

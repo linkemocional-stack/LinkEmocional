@@ -202,7 +202,7 @@
       '<p class="muted" style="margin:0 0 14px">Se queda online para siempre, sin cuenta regresiva y sin la etiqueta de Link Emocional.</p>' +
       '<div class="ck-sum"><div><b>' + LE.esc(o.name || 'Tu página') + '</b><small>Pago único · sin suscripción</small></div><div class="ck-p"><strong id="ckBase"></strong><small id="ckBaseB"></small></div></div>' +
       '<ul class="ticks"><li>Nunca expira</li><li>Sigues pudiendo editarla</li><li>Sin marca de Link Emocional</li><li>Enlace y QR personalizado</li></ul>' +
-      '<label class="ck-opt"><input type="checkbox" id="ckLink"><span><b>Enlace con tu nombre <em>Premium</em></b><small>Un enlace corto y fácil de decir: <i>/s/tu-nombre</i> · <span id="ckLinkP"></span></small></span></label>' +
+      '<label class="ck-opt"><input type="checkbox" id="ckLink"><span><b>Enlace con tu nombre <em>Incluido</em></b><small>Un enlace corto y fácil de decir: <i>/s/tu-nombre</i> · <span id="ckLinkP"></span></small></span></label>' +
       '<div class="ck-slug" id="ckSlugRow" hidden><span class="mono">/s/</span><input class="in" id="ckSlug" maxlength="32" placeholder="tu-nombre" autocapitalize="off" autocomplete="off" spellcheck="false"></div>' +
       '<p class="ck-err" id="ckErr" hidden></p>' +
       '<div class="ck-total"><span>Total</span><div><strong id="ckTot"></strong><small id="ckTotB"></small></div></div>' +
