@@ -111,13 +111,13 @@ function countdownPage(openAt, cfg, serverNow) {
     'function tick(){var s=Math.max(0,Math.floor((T-(Date.now()+off))/1000));if(s<=0){location.reload();return}' +
     'var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,a=document.querySelectorAll(".cd b");' +
     'a[0].textContent=d;a[1].textContent=p(h);a[2].textContent=p(m);a[3].textContent=p(x)}tick();setInterval(tick,1000)})();</script>';
-  return shell('Una sorpresa en camino · Link Emocional',
+  return shell('Una sorpresa en camino',
     '<main class="card"><div class="ico">' + ic('clock', '#fff') + '</div>' +
     '<h1>Tu sorpresa se abre <em>pronto</em></h1><p style="margin:0">Alguien preparó algo especial para ti. Todavía no es el momento.</p>' +
     '<div class="cd"><div><b>0</b><span>días</span></div><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>' +
     '<div class="when">Se abre el ' + esc(when) + ' (hora de Bolivia)</div>' +
     (msg ? '<div class="msg">“' + esc(msg) + '”</div>' : '') +
-    '<div class="small">Hecho con <a href="/">Link Emocional</a></div></main>' + js, GATE_CSS);
+    '</main>' + js, GATE_CSS);
 }
 // Candado genérico para los diseños que no traen el suyo
 function lockOverlay(cfg) {
@@ -166,10 +166,11 @@ module.exports = L.wrap(async function (req, res) {
   if (perm && cfg && cfg.lockOn && cfg.code && html.indexOf('id="lockIn"') < 0) {
     out = out.replace('</body>', function () { return lockOverlay(cfg) + '</body>'; });
   }
+  if (perm) out = out.replace('<div class="made">Hecho con Link Emocional</div>', '');
   const base = L.baseUrl(req);
   const head = '<meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website">' +
     '<meta property="og:title" content="Alguien te preparó una sorpresa 💗">' +
-    '<meta property="og:description" content="Abre este regalo digital hecho con Link Emocional.">' +
+    '<meta property="og:description" content="' + (perm ? 'Abre este regalo digital.' : 'Abre este regalo digital hecho con Link Emocional.') + '">' +
     '<meta property="og:image" content="' + esc(base) + '/og-image.jpg">';
   out = out.replace('</head>', function () { return head + '</head>'; });
   if (!row.is_permanent) out = out.replace('</body>', function () { return badgeScript(row, now) + '</body>'; });

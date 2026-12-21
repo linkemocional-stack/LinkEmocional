@@ -311,6 +311,13 @@ function powerAllowed(tpl, ct) {
   const a = tpl.power && tpl.power.allow;
   return a === 'all' || (Array.isArray(a) && a.indexOf(ct.slug) >= 0);
 }
+/* solo enlaces de YouTube o Spotify */
+function cleanLink(u) {
+  u = String(u || '').trim().slice(0, 300);
+  try { const x = new URL(u); if (x.protocol !== 'https:') return '';
+    if (/^(www\.|m\.|music\.)?(youtube\.com|youtu\.be)$|^open\.spotify\.com$|^spotify\.link$/i.test(x.hostname)) return x.href; } catch (e) {}
+  return '';
+}
 function sanitizePower(tpl, cfg) {
   if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) throw new HttpError(400, 'bad_config', 'Configuración inválida.');
   if (JSON.stringify(cfg).length > MAX_BODY_CHARS) throw new HttpError(413, 'too_big', 'Pesa demasiado. Prueba con menos fotos.');
@@ -320,23 +327,29 @@ function sanitizePower(tpl, cfg) {
   if (list.length < P.min) throw new HttpError(400, 'few_scenes', 'Agrega al menos ' + P.min + (P.min === 1 ? ' escena.' : ' escenas.'));
   out.escenas = list.map(e => {
     e = e && typeof e === 'object' ? e : {};
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha || '')) ? String(e.fecha) : '';
+    const enlace = cleanLink(e.enlace);
+    /* puertas rápidas del calendario: carta, vale o mensaje (sin diseño) */
+    if (tpl.power.mode === 'calendario' && ['carta', 'vale', 'mensaje'].indexOf(String(e.tipo)) >= 0) {
+      return { tipo: String(e.tipo), slug: '', label: cleanStr(e.label, 40), fecha, texto: cleanStr(e.texto, 900), enlace };
+    }
     const ct = templateBySlug(String(e.slug || ''));
     if (!powerAllowed(tpl, ct)) throw new HttpError(400, 'bad_scene', 'Una de las escenas usa un diseño que no está disponible aquí.');
-    return { slug: ct.slug, label: cleanStr(e.label, 40), fecha: /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha || '')) ? String(e.fecha) : '', cfg: stripAudio(sanitizeConfig(ct, e.cfg || {})) };
+    return { slug: ct.slug, label: cleanStr(e.label, 40), fecha, enlace, cfg: stripAudio(sanitizeConfig(ct, e.cfg || {})) };
   });
   if (JSON.stringify(out).length > MAX_BODY_CHARS) throw new HttpError(413, 'too_big', 'Pesa demasiado. Prueba con menos fotos.');
   return out;
 }
 function trialClampPower(out) {
   const ctr = { n: 0 };
-  out.escenas.forEach(e => { e.cfg = trialClamp(templateBySlug(e.slug), e.cfg, ctr); });
+  out.escenas.forEach(e => { if (e.slug) e.cfg = trialClamp(templateBySlug(e.slug), e.cfg, ctr); });
   return out;
 }
 /* Lo que necesita el reproductor (sin las configuraciones pesadas) */
 function powerMeta(row, tpl) {
   const c = row.config || {}, m = Object.assign({}, c);
   m.id = row.id; m.tipo = tpl.power ? tpl.power.mode : 'power';
-  m.escenas = (c.escenas || []).map(e => { const t = templateBySlug(e.slug) || {}; return { slug: e.slug, name: t.name || '', emoji: t.emoji || '', label: e.label || '', fecha: e.fecha || '' }; });
+  m.escenas = (c.escenas || []).map(e => { const t = templateBySlug(e.slug) || {}; return { slug: e.slug, name: t.name || '', emoji: t.emoji || '', label: e.label || '', fecha: e.fecha || '', tipo: e.tipo || '', enlace: e.tipo ? '' : (e.enlace || '') }; });
   return m;
 }
 
