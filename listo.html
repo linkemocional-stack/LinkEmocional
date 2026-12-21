@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="css/fx.css">
 <script src="protection.js"></script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><style>
-.qprev{display:flex;justify-content:center;margin:4px 0 14px}.qprev canvas{width:210px;max-width:70%;height:auto;border-radius:18px;background:transparent;filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}
+.qprev{display:flex;justify-content:center;margin:4px 0 14px}.qprev canvas{width:176px;max-width:56%;height:auto;border-radius:18px;background:transparent;filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}
+.qmore{margin-top:4px}.qmore>summary{cursor:pointer;list-style:none;font:700 13.5px inherit;font-family:inherit;padding:11px 14px;border-radius:12px;background:rgb(var(--t-w) / .06);text-align:center}.qmore>summary::-webkit-details-marker{display:none}.qmore[open]>summary{margin-bottom:10px}
 .qtabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgb(var(--t-w) / .07);margin:2px 0 4px}.qtabs button{flex:1;font:700 13px inherit;font-family:inherit;border:0;background:none;color:inherit;opacity:.65;padding:9px 6px;border-radius:11px;cursor:pointer}.qtabs button.on{background:var(--surface,#fff);opacity:1;box-shadow:0 1px 6px rgb(0 0 0 / .12)}
 .qpn{display:none}.qpn.on{display:block}.qctl.locked .qpn{opacity:.4;pointer-events:none;filter:saturate(.5)}
 .qlk{display:flex;gap:11px;align-items:flex-start;margin:10px 0 2px;padding:11px 13px;border-radius:14px;background:rgb(232 185 35 / .12);border:1px solid rgb(232 185 35 / .35);font-size:13px;line-height:1.35}.qlk>span{font-size:18px}.qlk b{display:block;font-size:13.5px}.qlk small{opacity:.75;font-size:12.5px}
@@ -68,9 +69,18 @@
       '<div class="hero-gift"><div class="g">🎁</div><h1>' + (pend ? 'Tu creación está <span style="color:var(--pink)">guardada</span>' : exp ? 'Tu página <span style="color:var(--bad)">expiró</span>' : '¡Tu página está lista!') + '</h1></div>' +
       '<p class="sub" style="margin-top:8px">' + (pend ? 'Actívala con el pago y tu enlace queda listo para compartir. Mientras tanto puedes seguir editándola.' : exp ? 'Reactívala para que vuelva a abrirse con tu enlace.' : 'Comparte el enlace con esa persona especial.') + '</p>' +
 
+      '<section class="card"><div class="linkrow"><input class="in" id="lnk" readonly value="' + LE.esc(customUrl || url) + '"><button class="btn sm" id="bCopy" style="flex:none">Copiar</button></div>' +
+        (customUrl ? '<p class="hint" style="margin:10px 0 0">Enlace original: <span class="mono">' + LE.esc(url) + '</span></p>' : '') + '</section>' +
+
+      '<div class="stack" style="margin-bottom:14px">' +
+        '<div class="row"><a class="btn" id="bView" href="' + LE.esc(customUrl || url) + '" target="_blank" rel="noopener">👁 Ver página</a>' +
+        '<a class="btn wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Mira lo que preparé para ti 💗 ' + (customUrl || url)) + '">Enviar por WhatsApp</a></div>' +
+        '<div class="row"><a class="btn ghost" href="' + (/^(calendario-pro|power-link)$/.test(info.plantilla || '') ? 'estudio.html' : 'crear.html') + '?edit=' + id + '">✏️ Editar</a><a class="btn ghost" href="mis-paginas.html">📂 Mis páginas</a></div></div>' +
+
       '<section class="card qrs"><h2>Tu código QR' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
         '<p class="hint" style="margin-bottom:12px">' + (perm ? 'Personalízalo a tu gusto y descárgalo para imprimirlo o mandarlo.' : 'Este es tu QR básico: ya funciona y lo puedes descargar gratis. Al hacer permanente tu página desbloqueas colores, formas, centro y marco.') + '</p>' +
         '<div class="qprev"><canvas id="qcv" width="400" height="400"></canvas></div>' +
+        (perm ? '' : '<details class="qmore"><summary>🔒 Ver opciones Premium</summary>') +
         '<div class="qtabs" id="qTabs"><button type="button" data-p="a" class="on">Estilo</button><button type="button" data-p="b">Forma y centro</button><button type="button" data-p="c">Marco</button></div>' +
         (perm ? '' : '<div class="qlk"><span>🔒</span><div><b>Personalización Premium</b><small>Se desbloquea al hacer permanente tu página, sin costo extra. Mientras tanto tienes un QR básico que funciona.</small></div></div>') +
         '<div class="qctl' + (perm ? '' : ' locked') + '">' +
@@ -80,26 +90,21 @@
         '<div class="qpn" data-p="b"><div class="qg"><b>Forma</b><div class="qseg" id="qDots"></div></div>' +
         '<div class="qg"><b>Centro</b><div class="qseg" id="qCen"></div><input class="in" id="qTxt" maxlength="2" placeholder="Letra o emoji" style="display:none;margin-top:8px;max-width:160px"></div></div>' +
         '<div class="qpn" data-p="c"><div class="qg"><b>Marco</b><div class="qseg" id="qFr"></div><input class="in" id="qLbl" maxlength="28" value="Escanea tu sorpresa 💌" style="display:none;margin-top:8px"></div></div></div>' +
+        (perm ? '' : '</details>') +
         '<div class="stack" style="margin-top:14px" id="qAct"></div></section>' +
 
       '<section class="card qrs"><h2>Tarjeta para imprimir' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
         '<p class="hint" style="margin-bottom:12px">Ideal para regalos físicos: flores, peluches o una carta. La persona apunta la cámara al código y abre tu sorpresa.</p>' +
+        (perm ? '' : '<details class="qmore"><summary>Ver ejemplo de la tarjeta</summary>') +
         '<div class="qprev"><canvas id="ccv" width="300" height="444" style="width:200px;max-width:62%"></canvas></div>' +
         '<div class="qg"><b>Título</b><input class="in" id="cT1" maxlength="34" value="Una sorpresa para ti"' + (perm ? '' : ' disabled') + '></div>' +
         '<div class="qg"><b>Mensaje</b><input class="in" id="cT2" maxlength="60" value="Apunta la cámara de tu celular al código"' + (perm ? '' : ' disabled') + '></div>' +
+        (perm ? '' : '</details>') +
         '<div class="stack" style="margin-top:14px" id="cAct"></div></section>' +
-
-      '<section class="card"><div class="linkrow"><input class="in" id="lnk" readonly value="' + LE.esc(customUrl || url) + '"><button class="btn sm" id="bCopy" style="flex:none">Copiar</button></div>' +
-        (customUrl ? '<p class="hint" style="margin:10px 0 0">Enlace original: <span class="mono">' + LE.esc(url) + '</span></p>' : '') + '</section>' +
-
-      '<div class="stack" style="margin-bottom:14px">' +
-        '<a class="btn" id="bView" href="' + LE.esc(customUrl || url) + '" target="_blank" rel="noopener">👁 Ver página</a>' +
-        '<a class="btn wa" id="bWa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Mira lo que preparé para ti 💗 ' + (customUrl || url)) + '">Enviar por WhatsApp</a>' +
-        '<div class="row"><a class="btn ghost" href="' + (/^(calendario-pro|power-link)$/.test(info.plantilla || '') ? 'estudio.html' : 'crear.html') + '?edit=' + id + '">✏️ Editar</a><a class="btn ghost" href="mis-paginas.html">📂 Mis páginas</a></div></div>' +
 
       '<section class="card center" id="cdCard"></section>' +
 
-      '<section class="card"><h2>🔗 Enlace personalizado' + (perm ? '' : ' <span class="chip">PREMIUM</span>') + '</h2>' +
+      '<section class="card"><h2>🔗 Enlace con tu nombre' + (perm ? '' : ' <span class="chip">GRATIS CON PERMANENTE</span>') + '</h2>' +
         (customUrl
           ? '<p class="hint">Tu enlace personalizado está activo.</p>'
           : '<p class="hint">Elige un nombre fácil de recordar, por ejemplo <span class="mono">/s/ParaMiAmor</span>.</p>' +
